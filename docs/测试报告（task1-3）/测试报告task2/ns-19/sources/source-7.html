@@ -1,0 +1,161 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > UriSource</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">org.junit.platform.engine.support.descriptor</a>
+</div>
+
+<h1>Coverage Summary for Class: UriSource (org.junit.platform.engine.support.descriptor)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">UriSource</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/9)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;//
+&nbsp;// Source code recreated from a .class file by IntelliJ IDEA
+&nbsp;// (powered by FernFlower decompiler)
+&nbsp;//
+&nbsp;
+&nbsp;package org.junit.platform.engine.support.descriptor;
+&nbsp;
+&nbsp;import java.net.URI;
+&nbsp;import java.nio.file.Files;
+&nbsp;import java.nio.file.LinkOption;
+&nbsp;import java.nio.file.Path;
+&nbsp;import java.nio.file.Paths;
+&nbsp;import org.apiguardian.api.API;
+&nbsp;import org.apiguardian.api.API.Status;
+&nbsp;import org.junit.platform.commons.logging.LoggerFactory;
+&nbsp;import org.junit.platform.commons.util.Preconditions;
+&nbsp;import org.junit.platform.engine.TestSource;
+&nbsp;
+&nbsp;@API(
+&nbsp;    status = Status.STABLE,
+&nbsp;    since = &quot;1.0&quot;
+&nbsp;)
+&nbsp;public interface UriSource extends TestSource {
+&nbsp;    URI getUri();
+&nbsp;
+&nbsp;    static UriSource from(URI uri) {
+&nbsp;        Preconditions.notNull(uri, &quot;URI must not be null&quot;);
+&nbsp;
+&nbsp;        try {
+&nbsp;            URI uriWithoutQuery = ResourceUtils.stripQueryComponent(uri);
+&nbsp;            Path path = Paths.get(uriWithoutQuery);
+&nbsp;            if (Files.isRegularFile(path, new LinkOption[0])) {
+&nbsp;                return FileSource.from(path.toFile(), (FilePosition)FilePosition.fromQuery(uri.getQuery()).orElse((Object)null));
+&nbsp;            }
+&nbsp;
+&nbsp;            if (Files.isDirectory(path, new LinkOption[0])) {
+&nbsp;                return DirectorySource.from(path.toFile());
+&nbsp;            }
+&nbsp;        } catch (RuntimeException ex) {
+&nbsp;            LoggerFactory.getLogger(UriSource.class).debug(ex, () -&gt; String.format(&quot;The supplied URI [%s] is not path-based. Falling back to default UriSource implementation.&quot;, uri));
+&nbsp;        }
+&nbsp;
+&nbsp;        return new DefaultUriSource(uri);
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-06-10 19:25</div>
+</div>
+</body>
+</html>

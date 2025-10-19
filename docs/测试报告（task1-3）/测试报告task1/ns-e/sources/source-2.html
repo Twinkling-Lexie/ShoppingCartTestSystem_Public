@@ -1,0 +1,165 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > ConditionEvaluator</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">org.junit.jupiter.engine.execution</a>
+</div>
+
+<h1>Coverage Summary for Class: ConditionEvaluator (org.junit.jupiter.engine.execution)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">ConditionEvaluator</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    71.4%
+  </span>
+  <span class="absValue">
+    (5/7)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    72.2%
+  </span>
+  <span class="absValue">
+    (13/18)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;//
+&nbsp;// Source code recreated from a .class file by IntelliJ IDEA
+&nbsp;// (powered by FernFlower decompiler)
+&nbsp;//
+&nbsp;
+&nbsp;package org.junit.jupiter.engine.execution;
+&nbsp;
+&nbsp;import org.apiguardian.api.API;
+&nbsp;import org.apiguardian.api.API.Status;
+&nbsp;import org.junit.jupiter.api.extension.ConditionEvaluationResult;
+&nbsp;import org.junit.jupiter.api.extension.ExecutionCondition;
+&nbsp;import org.junit.jupiter.api.extension.ExtensionContext;
+&nbsp;import org.junit.jupiter.engine.config.JupiterConfiguration;
+&nbsp;import org.junit.jupiter.engine.extension.ExtensionRegistry;
+&nbsp;import org.junit.platform.commons.logging.Logger;
+&nbsp;import org.junit.platform.commons.logging.LoggerFactory;
+&nbsp;import org.junit.platform.commons.util.StringUtils;
+&nbsp;
+&nbsp;@API(
+&nbsp;    status = Status.INTERNAL,
+&nbsp;    since = &quot;5.0&quot;
+&nbsp;)
+&nbsp;public class ConditionEvaluator {
+&nbsp;    private static final Logger logger = LoggerFactory.getLogger(ConditionEvaluator.class);
+&nbsp;    private static final ConditionEvaluationResult ENABLED = ConditionEvaluationResult.enabled(&quot;No &#39;disabled&#39; conditions encountered&quot;);
+&nbsp;
+&nbsp;    public ConditionEvaluationResult evaluate(ExtensionRegistry extensionRegistry, JupiterConfiguration configuration, ExtensionContext context) {
+&nbsp;        return (ConditionEvaluationResult)extensionRegistry.stream(ExecutionCondition.class).filter(configuration.getExecutionConditionFilter()).map((condition) -&gt; this.evaluate(condition, context)).filter(ConditionEvaluationResult::isDisabled).findFirst().orElse(ENABLED);
+&nbsp;    }
+&nbsp;
+&nbsp;    private ConditionEvaluationResult evaluate(ExecutionCondition condition, ExtensionContext context) {
+&nbsp;        try {
+<b class="fc">&nbsp;            ConditionEvaluationResult result = condition.evaluateExecutionCondition(context);</b>
+&nbsp;            this.logResult(condition.getClass(), result, context);
+<b class="fc">&nbsp;            return result;</b>
+&nbsp;        } catch (Exception ex) {
+<b class="fc">&nbsp;            throw this.evaluationException(condition.getClass(), ex);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    private void logResult(Class&lt;?&gt; conditionType, ConditionEvaluationResult result, ExtensionContext context) {
+&nbsp;        logger.trace(() -&gt; String.format(&quot;Evaluation of condition [%s] on [%s] resulted in: %s&quot;, conditionType.getName(), context.getElement().get(), result));
+&nbsp;    }
+&nbsp;
+&nbsp;    private ConditionEvaluationException evaluationException(Class&lt;?&gt; conditionType, Exception ex) {
+&nbsp;        String cause = StringUtils.isNotBlank(ex.getMessage()) ? &quot;: &quot; + ex.getMessage() : &quot;&quot;;
+&nbsp;        return new ConditionEvaluationException(String.format(&quot;Failed to evaluate condition [%s]%s&quot;, conditionType.getName(), cause), ex);
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-06-10 17:04</div>
+</div>
+</body>
+</html>

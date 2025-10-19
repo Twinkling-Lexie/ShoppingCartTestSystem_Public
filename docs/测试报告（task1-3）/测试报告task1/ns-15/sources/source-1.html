@@ -1,0 +1,370 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > AnnotationUtils</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">org.junit.platform.commons.util</a>
+</div>
+
+<h1>Coverage Summary for Class: AnnotationUtils (org.junit.platform.commons.util)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">AnnotationUtils</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    66.7%
+  </span>
+  <span class="absValue">
+    (16/24)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    55.6%
+  </span>
+  <span class="absValue">
+    (50/90)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    63.4%
+  </span>
+  <span class="absValue">
+    (78/123)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;//
+&nbsp;// Source code recreated from a .class file by IntelliJ IDEA
+&nbsp;// (powered by FernFlower decompiler)
+&nbsp;//
+&nbsp;
+&nbsp;package org.junit.platform.commons.util;
+&nbsp;
+&nbsp;import java.lang.annotation.Annotation;
+&nbsp;import java.lang.annotation.Inherited;
+&nbsp;import java.lang.annotation.Repeatable;
+&nbsp;import java.lang.reflect.AnnotatedElement;
+&nbsp;import java.lang.reflect.Constructor;
+&nbsp;import java.lang.reflect.Executable;
+&nbsp;import java.lang.reflect.Field;
+&nbsp;import java.lang.reflect.Method;
+&nbsp;import java.lang.reflect.Parameter;
+&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.Arrays;
+&nbsp;import java.util.Collections;
+&nbsp;import java.util.HashSet;
+&nbsp;import java.util.LinkedHashSet;
+&nbsp;import java.util.List;
+&nbsp;import java.util.Optional;
+&nbsp;import java.util.Set;
+&nbsp;import java.util.concurrent.ConcurrentHashMap;
+&nbsp;import java.util.function.Predicate;
+&nbsp;import org.apiguardian.api.API;
+&nbsp;import org.apiguardian.api.API.Status;
+&nbsp;import org.junit.platform.commons.JUnitException;
+&nbsp;import org.junit.platform.commons.util.ReflectionUtils.HierarchyTraversalMode;
+&nbsp;
+&nbsp;@API(
+&nbsp;    status = Status.INTERNAL,
+&nbsp;    since = &quot;1.0&quot;
+&nbsp;)
+&nbsp;public final class AnnotationUtils {
+&nbsp;    private static final ConcurrentHashMap&lt;Class&lt;? extends Annotation&gt;, Boolean&gt; repeatableAnnotationContainerCache = new ConcurrentHashMap(16);
+&nbsp;
+&nbsp;    private AnnotationUtils() {
+&nbsp;    }
+&nbsp;
+&nbsp;    public static boolean isAnnotated(Optional&lt;? extends AnnotatedElement&gt; element, Class&lt;? extends Annotation&gt; annotationType) {
+&nbsp;        return findAnnotation(element, annotationType).isPresent();
+&nbsp;    }
+&nbsp;
+&nbsp;    public static boolean isAnnotated(Parameter parameter, int index, Class&lt;? extends Annotation&gt; annotationType) {
+&nbsp;        return findAnnotation(parameter, index, annotationType).isPresent();
+&nbsp;    }
+&nbsp;
+&nbsp;    public static boolean isAnnotated(AnnotatedElement element, Class&lt;? extends Annotation&gt; annotationType) {
+&nbsp;        return findAnnotation(element, annotationType).isPresent();
+&nbsp;    }
+&nbsp;
+&nbsp;    public static &lt;A extends Annotation&gt; Optional&lt;A&gt; findAnnotation(Optional&lt;? extends AnnotatedElement&gt; element, Class&lt;A&gt; annotationType) {
+&nbsp;        return element != null &amp;&amp; element.isPresent() ? findAnnotation((AnnotatedElement)element.get(), annotationType) : Optional.empty();
+&nbsp;    }
+&nbsp;
+&nbsp;    public static &lt;A extends Annotation&gt; Optional&lt;A&gt; findAnnotation(Parameter parameter, int index, Class&lt;A&gt; annotationType) {
+&nbsp;        return findAnnotation(getEffectiveAnnotatedParameter(parameter, index), annotationType);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static &lt;A extends Annotation&gt; Optional&lt;A&gt; findAnnotation(AnnotatedElement element, Class&lt;A&gt; annotationType) {
+&nbsp;        Preconditions.notNull(annotationType, &quot;annotationType must not be null&quot;);
+&nbsp;        boolean inherited = annotationType.isAnnotationPresent(Inherited.class);
+&nbsp;        return findAnnotation(element, annotationType, inherited, new HashSet());
+&nbsp;    }
+<b class="fc">&nbsp;</b>
+&nbsp;    private static &lt;A extends Annotation&gt; Optional&lt;A&gt; findAnnotation(AnnotatedElement element, Class&lt;A&gt; annotationType, boolean inherited, Set&lt;Annotation&gt; visited) {
+&nbsp;        Preconditions.notNull(annotationType, &quot;annotationType must not be null&quot;);
+&nbsp;        if (element == null) {
+&nbsp;            return Optional.empty();
+&nbsp;        } else {
+&nbsp;            A annotation = element.getDeclaredAnnotation(annotationType);
+&nbsp;            if (annotation != null) {
+&nbsp;                return Optional.of(annotation);
+&nbsp;            } else {
+&nbsp;                Optional&lt;A&gt; directMetaAnnotation = findMetaAnnotation(annotationType, element.getDeclaredAnnotations(), inherited, visited);
+&nbsp;                if (directMetaAnnotation.isPresent()) {
+&nbsp;                    return directMetaAnnotation;
+&nbsp;                } else {
+<b class="nc">&nbsp;                    if (element instanceof Class) {</b>
+&nbsp;                        Class&lt;?&gt; clazz = (Class)element;
+&nbsp;
+&nbsp;                        for(Class&lt;?&gt; ifc : clazz.getInterfaces()) {
+&nbsp;                            if (ifc != Annotation.class) {
+&nbsp;                                Optional&lt;A&gt; annotationOnInterface = findAnnotation(ifc, annotationType, inherited, visited);
+&nbsp;                                if (annotationOnInterface.isPresent()) {
+&nbsp;                                    return annotationOnInterface;
+<b class="nc">&nbsp;                                }</b>
+&nbsp;                            }
+&nbsp;                        }
+&nbsp;
+&nbsp;                        if (inherited) {
+&nbsp;                            Class&lt;?&gt; superclass = clazz.getSuperclass();
+&nbsp;                            if (superclass != null &amp;&amp; superclass != Object.class) {
+&nbsp;                                Optional&lt;A&gt; annotationOnSuperclass = findAnnotation(superclass, annotationType, inherited, visited);
+&nbsp;                                if (annotationOnSuperclass.isPresent()) {
+&nbsp;                                    return annotationOnSuperclass;
+&nbsp;                                }
+&nbsp;                            }
+&nbsp;                        }
+&nbsp;                    }
+&nbsp;
+&nbsp;                    return findMetaAnnotation(annotationType, element.getAnnotations(), inherited, visited);
+<b class="fc">&nbsp;                }</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    private static &lt;A extends Annotation&gt; Optional&lt;A&gt; findMetaAnnotation(Class&lt;A&gt; annotationType, Annotation[] candidates, boolean inherited, Set&lt;Annotation&gt; visited) {
+&nbsp;        for(Annotation candidateAnnotation : candidates) {
+&nbsp;            Class&lt;? extends Annotation&gt; candidateAnnotationType = candidateAnnotation.annotationType();
+&nbsp;            if (!isInJavaLangAnnotationPackage(candidateAnnotationType) &amp;&amp; visited.add(candidateAnnotation)) {
+<b class="pc">&nbsp;                Optional&lt;A&gt; metaAnnotation = findAnnotation(candidateAnnotationType, annotationType, inherited, visited);</b>
+<b class="nc">&nbsp;                if (metaAnnotation.isPresent()) {</b>
+&nbsp;                    return metaAnnotation;
+&nbsp;                }
+<b class="fc">&nbsp;            }</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        return Optional.empty();
+&nbsp;    }
+&nbsp;
+&nbsp;    public static &lt;A extends Annotation&gt; Optional&lt;A&gt; findAnnotation(Class&lt;?&gt; clazz, Class&lt;A&gt; annotationType, boolean searchEnclosingClasses) {
+&nbsp;        Preconditions.notNull(annotationType, &quot;annotationType must not be null&quot;);
+&nbsp;        if (!searchEnclosingClasses) {
+&nbsp;            return findAnnotation(clazz, annotationType);
+<b class="nc">&nbsp;        } else {</b>
+&nbsp;            for(Class&lt;?&gt; candidate = clazz; candidate != null; candidate = ReflectionUtils.isInnerClass(candidate) ? candidate.getEnclosingClass() : null) {
+&nbsp;                Optional&lt;A&gt; annotation = findAnnotation(candidate, annotationType);
+&nbsp;                if (annotation.isPresent()) {
+&nbsp;                    return annotation;
+&nbsp;                }
+&nbsp;            }
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;            return Optional.empty();</b>
+<b class="fc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public static &lt;A extends Annotation&gt; List&lt;A&gt; findRepeatableAnnotations(Optional&lt;? extends AnnotatedElement&gt; element, Class&lt;A&gt; annotationType) {
+&nbsp;        return element != null &amp;&amp; element.isPresent() ? findRepeatableAnnotations((AnnotatedElement)element.get(), annotationType) : Collections.emptyList();
+&nbsp;    }
+<b class="fc">&nbsp;</b>
+&nbsp;    public static &lt;A extends Annotation&gt; List&lt;A&gt; findRepeatableAnnotations(Parameter parameter, int index, Class&lt;A&gt; annotationType) {
+<b class="pc">&nbsp;        return findRepeatableAnnotations(getEffectiveAnnotatedParameter(parameter, index), annotationType);</b>
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public static &lt;A extends Annotation&gt; List&lt;A&gt; findRepeatableAnnotations(AnnotatedElement element, Class&lt;A&gt; annotationType) {
+&nbsp;        Preconditions.notNull(annotationType, &quot;annotationType must not be null&quot;);
+<b class="fc">&nbsp;        Repeatable repeatable = (Repeatable)annotationType.getAnnotation(Repeatable.class);</b>
+<b class="fc">&nbsp;        Preconditions.notNull(repeatable, () -&gt; annotationType.getName() + &quot; must be @Repeatable&quot;);</b>
+<b class="fc">&nbsp;        Class&lt;? extends Annotation&gt; containerType = repeatable.value();</b>
+&nbsp;        boolean inherited = containerType.isAnnotationPresent(Inherited.class);
+&nbsp;        if (element == null) {
+&nbsp;            return Collections.emptyList();
+<b class="fc">&nbsp;        } else {</b>
+&nbsp;            Set&lt;A&gt; found = new LinkedHashSet(16);
+<b class="pc">&nbsp;            findRepeatableAnnotations((AnnotatedElement)element, annotationType, containerType, inherited, found, new HashSet(16));</b>
+<b class="nc">&nbsp;            return Collections.unmodifiableList(new ArrayList(found));</b>
+&nbsp;        }
+&nbsp;    }
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;    private static &lt;A extends Annotation&gt; void findRepeatableAnnotations(AnnotatedElement element, Class&lt;A&gt; annotationType, Class&lt;? extends Annotation&gt; containerType, boolean inherited, Set&lt;A&gt; found, Set&lt;Annotation&gt; visited) {</b>
+&nbsp;        if (element instanceof Class) {
+&nbsp;            Class&lt;?&gt; clazz = (Class)element;
+<b class="fc">&nbsp;            if (inherited) {</b>
+<b class="pc">&nbsp;                Class&lt;?&gt; superclass = clazz.getSuperclass();</b>
+<b class="nc">&nbsp;                if (superclass != null &amp;&amp; superclass != Object.class) {</b>
+<b class="nc">&nbsp;                    findRepeatableAnnotations((AnnotatedElement)superclass, annotationType, containerType, inherited, found, visited);</b>
+<b class="nc">&nbsp;                }</b>
+&nbsp;            }
+&nbsp;
+&nbsp;            for(Class&lt;?&gt; ifc : clazz.getInterfaces()) {
+&nbsp;                if (ifc != Annotation.class) {
+&nbsp;                    findRepeatableAnnotations((AnnotatedElement)ifc, annotationType, containerType, inherited, found, visited);
+&nbsp;                }
+<b class="fc">&nbsp;            }</b>
+<b class="fc">&nbsp;        }</b>
+<b class="pc">&nbsp;</b>
+<b class="nc">&nbsp;        findRepeatableAnnotations(element.getDeclaredAnnotations(), annotationType, containerType, inherited, found, visited);</b>
+<b class="nc">&nbsp;        findRepeatableAnnotations(element.getAnnotations(), annotationType, containerType, inherited, found, visited);</b>
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    private static &lt;A extends Annotation&gt; void findRepeatableAnnotations(Annotation[] candidates, Class&lt;A&gt; annotationType, Class&lt;? extends Annotation&gt; containerType, boolean inherited, Set&lt;A&gt; found, Set&lt;Annotation&gt; visited) {
+&nbsp;        for(Annotation candidate : candidates) {
+&nbsp;            Class&lt;? extends Annotation&gt; candidateAnnotationType = candidate.annotationType();
+&nbsp;            if (!isInJavaLangAnnotationPackage(candidateAnnotationType) &amp;&amp; visited.add(candidate)) {
+&nbsp;                if (candidateAnnotationType.equals(annotationType)) {
+<b class="fc">&nbsp;                    found.add((Annotation)annotationType.cast(candidate));</b>
+&nbsp;                } else if (candidateAnnotationType.equals(containerType)) {
+&nbsp;                    Method method = (Method)ReflectionUtils.tryToGetMethod(containerType, &quot;value&quot;, new Class[0]).getOrThrow((cause) -&gt; new JUnitException(String.format(&quot;Container annotation type &#39;%s&#39; must declare a &#39;value&#39; attribute of type %s[].&quot;, containerType, annotationType), cause));
+&nbsp;                    Annotation[] containedAnnotations = (Annotation[])ReflectionUtils.invokeMethod(method, candidate, new Object[0]);
+&nbsp;                    found.addAll(Arrays.asList(containedAnnotations));
+&nbsp;                } else if (isRepeatableAnnotationContainer(candidateAnnotationType)) {
+<b class="fc">&nbsp;                    Method method = (Method)ReflectionUtils.tryToGetMethod(candidateAnnotationType, &quot;value&quot;, new Class[0]).toOptional().get();</b>
+<b class="fc">&nbsp;                    Annotation[] containedAnnotations = (Annotation[])ReflectionUtils.invokeMethod(method, candidate, new Object[0]);</b>
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;                    for(Annotation containedAnnotation : containedAnnotations) {</b>
+&nbsp;                        findRepeatableAnnotations((AnnotatedElement)containedAnnotation.getClass(), annotationType, containerType, inherited, found, visited);
+<b class="pc">&nbsp;                    }</b>
+<b class="nc">&nbsp;                } else {</b>
+&nbsp;                    findRepeatableAnnotations((AnnotatedElement)candidateAnnotationType, annotationType, containerType, inherited, found, visited);
+&nbsp;                }
+&nbsp;            }
+<b class="fc">&nbsp;        }</b>
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;    private static boolean isRepeatableAnnotationContainer(Class&lt;? extends Annotation&gt; candidateContainerType) {
+&nbsp;        return (Boolean)repeatableAnnotationContainerCache.computeIfAbsent(candidateContainerType, (candidate) -&gt; {
+&nbsp;            Repeatable repeatable = (Repeatable)Arrays.stream(candidate.getMethods()).filter((attribute) -&gt; attribute.getName().equals(&quot;value&quot;) &amp;&amp; attribute.getReturnType().isArray()).findFirst().map((attribute) -&gt; (Repeatable)attribute.getReturnType().getComponentType().getAnnotation(Repeatable.class)).orElse((Object)null);
+&nbsp;            return repeatable != null &amp;&amp; candidate.equals(repeatable.value());
+&nbsp;        });
+&nbsp;    }
+&nbsp;
+&nbsp;    private static AnnotatedElement getEffectiveAnnotatedParameter(Parameter parameter, int index) {
+&nbsp;        Preconditions.notNull(parameter, &quot;Parameter must not be null&quot;);
+&nbsp;        Executable executable = parameter.getDeclaringExecutable();
+&nbsp;        if (executable instanceof Constructor &amp;&amp; ReflectionUtils.isInnerClass(executable.getDeclaringClass()) &amp;&amp; executable.getParameterAnnotations().length == executable.getParameterCount() - 1) {
+&nbsp;            return index == 0 ? null : executable.getParameters()[index - 1];
+&nbsp;        } else {
+&nbsp;            return parameter;
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    public static List&lt;Field&gt; findPublicAnnotatedFields(Class&lt;?&gt; clazz, Class&lt;?&gt; fieldType, Class&lt;? extends Annotation&gt; annotationType) {
+&nbsp;        Preconditions.notNull(clazz, &quot;Class must not be null&quot;);
+&nbsp;        Preconditions.notNull(fieldType, &quot;fieldType must not be null&quot;);
+&nbsp;        Preconditions.notNull(annotationType, &quot;annotationType must not be null&quot;);
+<b class="fc">&nbsp;        return (List)Arrays.stream(clazz.getFields()).filter((field) -&gt; fieldType.isAssignableFrom(field.getType()) &amp;&amp; isAnnotated(field, annotationType)).collect(CollectionUtils.toUnmodifiableList());</b>
+&nbsp;    }
+<b class="pc">&nbsp;</b>
+<b class="nc">&nbsp;    public static List&lt;Field&gt; findAnnotatedFields(Class&lt;?&gt; clazz, Class&lt;? extends Annotation&gt; annotationType, Predicate&lt;Field&gt; predicate) {</b>
+&nbsp;        return findAnnotatedFields(clazz, annotationType, predicate, HierarchyTraversalMode.TOP_DOWN);
+&nbsp;    }
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;    public static List&lt;Field&gt; findAnnotatedFields(Class&lt;?&gt; clazz, Class&lt;? extends Annotation&gt; annotationType, Predicate&lt;Field&gt; predicate, ReflectionUtils.HierarchyTraversalMode traversalMode) {</b>
+<b class="fc">&nbsp;        Preconditions.notNull(clazz, &quot;Class must not be null&quot;);</b>
+<b class="pc">&nbsp;        Preconditions.notNull(annotationType, &quot;annotationType must not be null&quot;);</b>
+<b class="nc">&nbsp;        Preconditions.notNull(predicate, &quot;Predicate must not be null&quot;);</b>
+&nbsp;        Predicate&lt;Field&gt; annotated = (field) -&gt; isAnnotated(field, annotationType);
+<b class="pc">&nbsp;        return ReflectionUtils.findFields(clazz, annotated.and(predicate), traversalMode);</b>
+&nbsp;    }
+<b class="fc">&nbsp;</b>
+&nbsp;    public static List&lt;Method&gt; findAnnotatedMethods(Class&lt;?&gt; clazz, Class&lt;? extends Annotation&gt; annotationType, ReflectionUtils.HierarchyTraversalMode traversalMode) {
+&nbsp;        Preconditions.notNull(clazz, &quot;Class must not be null&quot;);
+&nbsp;        Preconditions.notNull(annotationType, &quot;annotationType must not be null&quot;);
+&nbsp;        return ReflectionUtils.findMethods(clazz, (method) -&gt; isAnnotated(method, annotationType), traversalMode);
+&nbsp;    }
+&nbsp;
+&nbsp;    private static boolean isInJavaLangAnnotationPackage(Class&lt;? extends Annotation&gt; annotationType) {
+&nbsp;        return annotationType != null &amp;&amp; annotationType.getName().startsWith(&quot;java.lang.annotation&quot;);
+&nbsp;    }
+<b class="nc">&nbsp;}</b>
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-06-10 17:04</div>
+</div>
+</body>
+</html>

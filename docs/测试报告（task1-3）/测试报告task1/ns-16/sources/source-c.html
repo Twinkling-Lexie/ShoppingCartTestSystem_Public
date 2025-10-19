@@ -1,0 +1,190 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > TestExecutionResult</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">org.junit.platform.engine</a>
+</div>
+
+<h1>Coverage Summary for Class: TestExecutionResult (org.junit.platform.engine)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">TestExecutionResult</td>
+<td class="coverageStat">
+  <span class="percent">
+    62.5%
+  </span>
+  <span class="absValue">
+    (5/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    53.8%
+  </span>
+  <span class="absValue">
+    (7/13)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">TestExecutionResult$Status</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (2/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (4/4)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    70%
+  </span>
+  <span class="absValue">
+    (7/10)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    64.7%
+  </span>
+  <span class="absValue">
+    (11/17)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;//
+&nbsp;// Source code recreated from a .class file by IntelliJ IDEA
+&nbsp;// (powered by FernFlower decompiler)
+&nbsp;//
+&nbsp;
+&nbsp;package org.junit.platform.engine;
+&nbsp;
+&nbsp;import java.util.Optional;
+&nbsp;import org.apiguardian.api.API;
+&nbsp;import org.junit.platform.commons.util.Preconditions;
+&nbsp;import org.junit.platform.commons.util.ToStringBuilder;
+&nbsp;
+&nbsp;@API(
+&nbsp;    status = org.apiguardian.api.API.Status.STABLE,
+&nbsp;    since = &quot;1.0&quot;
+&nbsp;)
+&nbsp;public class TestExecutionResult {
+&nbsp;    private static final TestExecutionResult SUCCESSFUL_RESULT;
+&nbsp;    private final Status status;
+&nbsp;    private final Throwable throwable;
+&nbsp;
+&nbsp;    public static TestExecutionResult successful() {
+&nbsp;        return SUCCESSFUL_RESULT;
+&nbsp;    }
+&nbsp;
+&nbsp;    public static TestExecutionResult aborted(Throwable throwable) {
+&nbsp;        return new TestExecutionResult(TestExecutionResult.Status.ABORTED, throwable);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static TestExecutionResult failed(Throwable throwable) {
+&nbsp;        return new TestExecutionResult(TestExecutionResult.Status.FAILED, throwable);
+&nbsp;    }
+&nbsp;
+&nbsp;    private TestExecutionResult(Status status, Throwable throwable) {
+&nbsp;        this.status = (Status)Preconditions.notNull(status, &quot;Status must not be null&quot;);
+&nbsp;        this.throwable = throwable;
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    public Status getStatus() {</b>
+&nbsp;        return this.status;
+&nbsp;    }
+&nbsp;
+&nbsp;    public Optional&lt;Throwable&gt; getThrowable() {
+&nbsp;        return Optional.ofNullable(this.throwable);
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public String toString() {
+&nbsp;        return (new ToStringBuilder(this)).append(&quot;status&quot;, this.status).append(&quot;throwable&quot;, this.throwable).toString();
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    static {</b>
+&nbsp;        SUCCESSFUL_RESULT = new TestExecutionResult(TestExecutionResult.Status.SUCCESSFUL, (Throwable)null);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static enum Status {
+<b class="fc">&nbsp;        SUCCESSFUL,</b>
+&nbsp;        ABORTED,
+&nbsp;        FAILED;
+&nbsp;    }
+<b class="fc">&nbsp;}</b>
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-06-10 17:04</div>
+</div>
+</body>
+</html>

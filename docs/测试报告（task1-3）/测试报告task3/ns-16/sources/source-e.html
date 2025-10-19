@@ -1,0 +1,361 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > UniqueId</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">org.junit.platform.engine</a>
+</div>
+
+<h1>Coverage Summary for Class: UniqueId (org.junit.platform.engine)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">UniqueId</td>
+<td class="coverageStat">
+  <span class="percent">
+    61.1%
+  </span>
+  <span class="absValue">
+    (11/18)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (10/20)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    69.6%
+  </span>
+  <span class="absValue">
+    (32/46)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">UniqueId$Segment</td>
+<td class="coverageStat">
+  <span class="percent">
+    83.3%
+  </span>
+  <span class="absValue">
+    (5/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (4/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    66.7%
+  </span>
+  <span class="absValue">
+    (12/18)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    66.7%
+  </span>
+  <span class="absValue">
+    (16/24)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (14/28)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    68.8%
+  </span>
+  <span class="absValue">
+    (44/64)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;//
+&nbsp;// Source code recreated from a .class file by IntelliJ IDEA
+&nbsp;// (powered by FernFlower decompiler)
+&nbsp;//
+&nbsp;
+&nbsp;package org.junit.platform.engine;
+&nbsp;
+&nbsp;import java.io.Serializable;
+&nbsp;import java.lang.ref.SoftReference;
+&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.Collections;
+&nbsp;import java.util.List;
+&nbsp;import java.util.Objects;
+&nbsp;import java.util.Optional;
+&nbsp;import org.apiguardian.api.API;
+&nbsp;import org.apiguardian.api.API.Status;
+&nbsp;import org.junit.platform.commons.JUnitException;
+&nbsp;import org.junit.platform.commons.util.Preconditions;
+&nbsp;import org.junit.platform.commons.util.ToStringBuilder;
+&nbsp;
+&nbsp;@API(
+&nbsp;    status = Status.STABLE,
+&nbsp;    since = &quot;1.0&quot;
+&nbsp;)
+&nbsp;public class UniqueId implements Cloneable, Serializable {
+&nbsp;    private static final long serialVersionUID = 1L;
+&nbsp;    private static final String ENGINE_SEGMENT_TYPE = &quot;engine&quot;;
+&nbsp;    private final UniqueIdFormat uniqueIdFormat;
+&nbsp;    private final List&lt;Segment&gt; segments;
+&nbsp;    private transient int hashCode;
+&nbsp;    private transient SoftReference&lt;String&gt; toString;
+&nbsp;
+&nbsp;    public static UniqueId parse(String uniqueId) throws JUnitException {
+&nbsp;        Preconditions.notBlank(uniqueId, &quot;Unique ID string must not be null or blank&quot;);
+&nbsp;        return UniqueIdFormat.getDefault().parse(uniqueId);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static UniqueId forEngine(String engineId) {
+&nbsp;        Preconditions.notBlank(engineId, &quot;engineId must not be null or blank&quot;);
+&nbsp;        return root(&quot;engine&quot;, engineId);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static UniqueId root(String segmentType, String value) {
+&nbsp;        return new UniqueId(UniqueIdFormat.getDefault(), new Segment(segmentType, value));
+&nbsp;    }
+&nbsp;
+&nbsp;    private UniqueId(UniqueIdFormat uniqueIdFormat, Segment segment) {
+&nbsp;        this(uniqueIdFormat, Collections.singletonList(segment));
+&nbsp;    }
+&nbsp;
+&nbsp;    UniqueId(UniqueIdFormat uniqueIdFormat, List&lt;Segment&gt; segments) {
+&nbsp;        this.uniqueIdFormat = uniqueIdFormat;
+&nbsp;        this.segments = segments;
+<b class="fc">&nbsp;    }</b>
+<b class="fc">&nbsp;</b>
+&nbsp;    final Optional&lt;Segment&gt; getRoot() {
+&nbsp;        return this.segments.isEmpty() ? Optional.empty() : Optional.of((Segment)this.segments.get(0));
+&nbsp;    }
+&nbsp;
+&nbsp;    public final Optional&lt;String&gt; getEngineId() {
+&nbsp;        return this.getRoot().filter((segment) -&gt; segment.getType().equals(&quot;engine&quot;)).map(Segment::getValue);
+&nbsp;    }
+&nbsp;
+&nbsp;    public final List&lt;Segment&gt; getSegments() {
+&nbsp;        return Collections.unmodifiableList(this.segments);
+&nbsp;    }
+&nbsp;
+&nbsp;    public final UniqueId append(String segmentType, String value) {
+<b class="fc">&nbsp;        return this.append(new Segment(segmentType, value));</b>
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;1.1&quot;
+&nbsp;    )
+&nbsp;    public final UniqueId append(Segment segment) {
+&nbsp;        Preconditions.notNull(segment, &quot;segment must not be null&quot;);
+&nbsp;        List&lt;Segment&gt; baseSegments = new ArrayList(this.segments.size() + 1);
+&nbsp;        baseSegments.addAll(this.segments);
+&nbsp;        baseSegments.add(segment);
+&nbsp;        return new UniqueId(this.uniqueIdFormat, baseSegments);
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.EXPERIMENTAL,
+&nbsp;        since = &quot;1.8&quot;
+&nbsp;    )
+&nbsp;    public UniqueId appendEngine(String engineId) {
+&nbsp;        return this.append(new Segment(&quot;engine&quot;, engineId));
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+<b class="fc">&nbsp;        status = Status.STABLE,</b>
+&nbsp;        since = &quot;1.1&quot;
+&nbsp;    )
+&nbsp;    public boolean hasPrefix(UniqueId potentialPrefix) {
+&nbsp;        Preconditions.notNull(potentialPrefix, &quot;potentialPrefix must not be null&quot;);
+&nbsp;        int size = this.segments.size();
+&nbsp;        int prefixSize = potentialPrefix.segments.size();
+&nbsp;        return size &gt;= prefixSize &amp;&amp; this.segments.subList(0, prefixSize).equals(potentialPrefix.segments);
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    @API(</b>
+<b class="fc">&nbsp;        status = Status.STABLE,</b>
+<b class="fc">&nbsp;        since = &quot;1.5&quot;</b>
+&nbsp;    )
+&nbsp;    public UniqueId removeLastSegment() {
+&nbsp;        Preconditions.condition(this.segments.size() &gt; 1, &quot;Cannot remove last remaining segment&quot;);
+<b class="nc">&nbsp;        return new UniqueId(this.uniqueIdFormat, new ArrayList(this.segments.subList(0, this.segments.size() - 1)));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;1.5&quot;
+&nbsp;    )
+&nbsp;    public Segment getLastSegment() {
+&nbsp;        return (Segment)this.segments.get(this.segments.size() - 1);
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    protected Object clone() throws CloneNotSupportedException {
+&nbsp;        return super.clone();
+&nbsp;    }
+&nbsp;
+&nbsp;    public boolean equals(Object o) {
+&nbsp;        if (this == o) {
+<b class="fc">&nbsp;            return true;</b>
+&nbsp;        } else if (o != null &amp;&amp; this.getClass() == o.getClass()) {
+&nbsp;            UniqueId that = (UniqueId)o;
+&nbsp;            return this.segments.equals(that.segments);
+&nbsp;        } else {
+&nbsp;            return false;
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    public int hashCode() {
+&nbsp;        int value = this.hashCode;
+&nbsp;        if (value == 0) {
+&nbsp;            value = this.segments.hashCode();
+&nbsp;            if (value == 0) {
+&nbsp;                value = 1;
+&nbsp;            }
+&nbsp;
+&nbsp;            this.hashCode = value;
+<b class="fc">&nbsp;        }</b>
+&nbsp;
+&nbsp;        return value;
+&nbsp;    }
+&nbsp;
+&nbsp;    public String toString() {
+&nbsp;        SoftReference&lt;String&gt; s = this.toString;
+&nbsp;        String value = s == null ? null : (String)s.get();
+&nbsp;        if (value == null) {
+&nbsp;            value = this.uniqueIdFormat.format(this);
+&nbsp;            this.toString = new SoftReference(value);
+&nbsp;        }
+&nbsp;
+&nbsp;        return value;
+&nbsp;    }
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;    @API(</b>
+<b class="fc">&nbsp;        status = Status.STABLE,</b>
+<b class="fc">&nbsp;        since = &quot;1.0&quot;</b>
+<b class="fc">&nbsp;    )</b>
+&nbsp;    public static class Segment implements Serializable {
+&nbsp;        private static final long serialVersionUID = 1L;
+&nbsp;        private final String type;
+&nbsp;        private final String value;
+&nbsp;
+&nbsp;        Segment(String type, String value) {
+&nbsp;            Preconditions.notBlank(type, &quot;type must not be null or blank&quot;);
+&nbsp;            Preconditions.notBlank(value, &quot;value must not be null or blank&quot;);
+&nbsp;            this.type = type;
+&nbsp;            this.value = value;
+&nbsp;        }
+&nbsp;
+&nbsp;        public String getType() {
+&nbsp;            return this.type;
+&nbsp;        }
+&nbsp;
+&nbsp;        public String getValue() {
+<b class="nc">&nbsp;            return this.value;</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        public int hashCode() {
+&nbsp;            return Objects.hash(new Object[]{this.type, this.value});
+&nbsp;        }
+&nbsp;
+&nbsp;        public boolean equals(Object o) {
+&nbsp;            if (this == o) {
+&nbsp;                return true;
+&nbsp;            } else if (o != null &amp;&amp; this.getClass() == o.getClass()) {
+&nbsp;                Segment that = (Segment)o;
+&nbsp;                return Objects.equals(this.type, that.type) &amp;&amp; Objects.equals(this.value, that.value);
+<b class="nc">&nbsp;            } else {</b>
+<b class="nc">&nbsp;                return false;</b>
+<b class="nc">&nbsp;            }</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;
+&nbsp;        public String toString() {
+&nbsp;            return (new ToStringBuilder(this)).append(&quot;type&quot;, this.type).append(&quot;value&quot;, this.value).toString();
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-06-10 21:54</div>
+</div>
+</body>
+</html>

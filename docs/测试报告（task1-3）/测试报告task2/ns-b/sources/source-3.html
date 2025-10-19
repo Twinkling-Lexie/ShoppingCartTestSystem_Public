@@ -1,0 +1,174 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > ClassExtensionContext</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">org.junit.jupiter.engine.descriptor</a>
+</div>
+
+<h1>Coverage Summary for Class: ClassExtensionContext (org.junit.jupiter.engine.descriptor)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">ClassExtensionContext</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    54.5%
+  </span>
+  <span class="absValue">
+    (6/11)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    61.5%
+  </span>
+  <span class="absValue">
+    (8/13)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;//
+&nbsp;// Source code recreated from a .class file by IntelliJ IDEA
+&nbsp;// (powered by FernFlower decompiler)
+&nbsp;//
+&nbsp;
+&nbsp;package org.junit.jupiter.engine.descriptor;
+&nbsp;
+&nbsp;import java.lang.reflect.AnnotatedElement;
+&nbsp;import java.lang.reflect.Method;
+&nbsp;import java.util.Optional;
+&nbsp;import org.junit.jupiter.api.TestInstance;
+&nbsp;import org.junit.jupiter.api.TestInstance.Lifecycle;
+&nbsp;import org.junit.jupiter.api.extension.ExtensionContext;
+&nbsp;import org.junit.jupiter.api.extension.TestInstances;
+&nbsp;import org.junit.jupiter.engine.config.JupiterConfiguration;
+&nbsp;import org.junit.platform.engine.EngineExecutionListener;
+&nbsp;import org.junit.platform.engine.support.hierarchical.Node;
+&nbsp;import org.junit.platform.engine.support.hierarchical.ThrowableCollector;
+&nbsp;
+&nbsp;final class ClassExtensionContext extends AbstractExtensionContext&lt;ClassBasedTestDescriptor&gt; {
+&nbsp;    private final TestInstance.Lifecycle lifecycle;
+&nbsp;    private final ThrowableCollector throwableCollector;
+&nbsp;    private TestInstances testInstances;
+&nbsp;
+&nbsp;    ClassExtensionContext(ExtensionContext parent, EngineExecutionListener engineExecutionListener, ClassBasedTestDescriptor testDescriptor, JupiterConfiguration configuration, ThrowableCollector throwableCollector) {
+&nbsp;        this(parent, engineExecutionListener, testDescriptor, Lifecycle.PER_METHOD, configuration, throwableCollector);
+&nbsp;    }
+&nbsp;
+&nbsp;    ClassExtensionContext(ExtensionContext parent, EngineExecutionListener engineExecutionListener, ClassBasedTestDescriptor testDescriptor, TestInstance.Lifecycle lifecycle, JupiterConfiguration configuration, ThrowableCollector throwableCollector) {
+&nbsp;        super(parent, engineExecutionListener, testDescriptor, configuration);
+&nbsp;        this.lifecycle = lifecycle;
+&nbsp;        this.throwableCollector = throwableCollector;
+&nbsp;    }
+&nbsp;
+&nbsp;    public Optional&lt;AnnotatedElement&gt; getElement() {
+&nbsp;        return Optional.of(((ClassBasedTestDescriptor)this.getTestDescriptor()).getTestClass());
+&nbsp;    }
+&nbsp;
+&nbsp;    public Optional&lt;Class&lt;?&gt;&gt; getTestClass() {
+&nbsp;        return Optional.of(((ClassBasedTestDescriptor)this.getTestDescriptor()).getTestClass());
+&nbsp;    }
+&nbsp;
+&nbsp;    public Optional&lt;TestInstance.Lifecycle&gt; getTestInstanceLifecycle() {
+&nbsp;        return Optional.of(this.lifecycle);
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public Optional&lt;Object&gt; getTestInstance() {
+&nbsp;        return this.getTestInstances().map(TestInstances::getInnermostInstance);
+&nbsp;    }
+&nbsp;
+&nbsp;    public Optional&lt;TestInstances&gt; getTestInstances() {
+<b class="fc">&nbsp;        return Optional.ofNullable(this.testInstances);</b>
+&nbsp;    }
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;    void setTestInstances(TestInstances testInstances) {</b>
+&nbsp;        this.testInstances = testInstances;
+&nbsp;    }
+&nbsp;
+&nbsp;    public Optional&lt;Method&gt; getTestMethod() {
+<b class="fc">&nbsp;        return Optional.empty();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public Optional&lt;Throwable&gt; getExecutionException() {
+&nbsp;        return Optional.ofNullable(this.throwableCollector.getThrowable());
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    protected Node.ExecutionMode getPlatformExecutionMode() {
+&nbsp;        return ((ClassBasedTestDescriptor)this.getTestDescriptor()).getExecutionMode();
+&nbsp;    }
+<b class="fc">&nbsp;}</b>
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-06-10 19:25</div>
+</div>
+</body>
+</html>

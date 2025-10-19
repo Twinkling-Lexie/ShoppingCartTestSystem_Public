@@ -1,0 +1,145 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > ClassOrderer</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">org.junit.jupiter.api</a>
+</div>
+
+<h1>Coverage Summary for Class: ClassOrderer (org.junit.jupiter.api)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+</tr>
+<tr>
+  <td class="name">ClassOrderer</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;//
+&nbsp;// Source code recreated from a .class file by IntelliJ IDEA
+&nbsp;// (powered by FernFlower decompiler)
+&nbsp;//
+&nbsp;
+&nbsp;package org.junit.jupiter.api;
+&nbsp;
+&nbsp;import java.util.Collections;
+&nbsp;import java.util.Comparator;
+&nbsp;import java.util.Optional;
+&nbsp;import org.apiguardian.api.API;
+&nbsp;import org.apiguardian.api.API.Status;
+&nbsp;import org.junit.platform.commons.logging.Logger;
+&nbsp;import org.junit.platform.commons.logging.LoggerFactory;
+&nbsp;
+&nbsp;@API(
+&nbsp;    status = Status.EXPERIMENTAL,
+&nbsp;    since = &quot;5.8&quot;
+&nbsp;)
+&nbsp;public interface ClassOrderer {
+&nbsp;    void orderClasses(ClassOrdererContext var1);
+&nbsp;
+&nbsp;    public static class ClassName implements ClassOrderer {
+&nbsp;        private static final Comparator&lt;ClassDescriptor&gt; comparator = Comparator.comparing((descriptor) -&gt; descriptor.getTestClass().getName());
+&nbsp;
+&nbsp;        public void orderClasses(ClassOrdererContext context) {
+&nbsp;            context.getClassDescriptors().sort(comparator);
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    public static class DisplayName implements ClassOrderer {
+&nbsp;        private static final Comparator&lt;ClassDescriptor&gt; comparator = Comparator.comparing(ClassDescriptor::getDisplayName);
+&nbsp;
+&nbsp;        public void orderClasses(ClassOrdererContext context) {
+&nbsp;            context.getClassDescriptors().sort(comparator);
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    public static class OrderAnnotation implements ClassOrderer {
+&nbsp;        public void orderClasses(ClassOrdererContext context) {
+&nbsp;            context.getClassDescriptors().sort(Comparator.comparingInt(OrderAnnotation::getOrder));
+&nbsp;        }
+&nbsp;
+&nbsp;        private static int getOrder(ClassDescriptor descriptor) {
+&nbsp;            return (Integer)descriptor.findAnnotation(Order.class).map(Order::value).orElse(1073741823);
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    public static class Random implements ClassOrderer {
+&nbsp;        private static final Logger logger = LoggerFactory.getLogger(Random.class);
+&nbsp;        private static final long DEFAULT_SEED = System.nanoTime();
+&nbsp;        public static final String RANDOM_SEED_PROPERTY_NAME = &quot;junit.jupiter.execution.order.random.seed&quot;;
+&nbsp;
+&nbsp;        public void orderClasses(ClassOrdererContext context) {
+&nbsp;            Collections.shuffle(context.getClassDescriptors(), new java.util.Random((Long)this.getCustomSeed(context).orElse(DEFAULT_SEED)));
+&nbsp;        }
+&nbsp;
+&nbsp;        private Optional&lt;Long&gt; getCustomSeed(ClassOrdererContext context) {
+&nbsp;            return context.getConfigurationParameter(&quot;junit.jupiter.execution.order.random.seed&quot;).map((configurationParameter) -&gt; {
+&nbsp;                Long seed = null;
+&nbsp;
+&nbsp;                try {
+&nbsp;                    seed = Long.valueOf(configurationParameter);
+&nbsp;                    logger.config(() -&gt; String.format(&quot;Using custom seed for configuration parameter [%s] with value [%s].&quot;, &quot;junit.jupiter.execution.order.random.seed&quot;, configurationParameter));
+&nbsp;                } catch (NumberFormatException ex) {
+&nbsp;                    logger.warn(ex, () -&gt; String.format(&quot;Failed to convert configuration parameter [%s] with value [%s] to a long. Using default seed [%s] as fallback.&quot;, &quot;junit.jupiter.execution.order.random.seed&quot;, configurationParameter, DEFAULT_SEED));
+&nbsp;                }
+&nbsp;
+&nbsp;                return seed;
+&nbsp;            });
+&nbsp;        }
+&nbsp;
+&nbsp;        static {
+&nbsp;            logger.config(() -&gt; &quot;ClassOrderer.Random default seed: &quot; + DEFAULT_SEED);
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-06-10 17:04</div>
+</div>
+</body>
+</html>

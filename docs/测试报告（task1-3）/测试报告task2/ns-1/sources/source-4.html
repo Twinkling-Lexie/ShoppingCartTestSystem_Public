@@ -1,0 +1,169 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > ShoppingCartCalculator</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">&lt;empty package name&gt;</a>
+</div>
+
+<h1>Coverage Summary for Class: ShoppingCartCalculator (&lt;empty package name&gt;)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">ShoppingCartCalculator</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (3/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (14/14)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (22/22)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;import java.util.*;
+&nbsp;
+&nbsp;// 定义ShoppingCartCalculator类
+<b class="fc">&nbsp;public class ShoppingCartCalculator {</b>
+&nbsp;    // 成员变量
+<b class="fc">&nbsp;    public Map&lt;String, CartItem&gt; cartItems = new HashMap&lt;&gt;();</b>
+<b class="fc">&nbsp;    private double total = 0.0;</b>
+&nbsp;
+&nbsp;    // addItem方法：添加商品
+&nbsp;    public void addItem(Product product, int quantity) {
+<b class="fc">&nbsp;        if (cartItems.containsKey(product.getId())) {</b>
+<b class="fc">&nbsp;            CartItem item = cartItems.get(product.getId());</b>
+<b class="fc">&nbsp;            item.setQuantity(item.getQuantity() + quantity);</b>
+&nbsp;        } else {
+<b class="fc">&nbsp;            cartItems.put(product.getId(), new CartItem(product, quantity));</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    // checkout方法：结账
+&nbsp;    public boolean checkout(PaymentMethod paymentMethod) {
+&nbsp;        // 计算总价
+<b class="fc">&nbsp;        for (CartItem item : cartItems.values()) {</b>
+<b class="fc">&nbsp;            if(item.getProduct().isDiscountEligible()){</b>
+&nbsp;                // 如果有折扣，统一为九折
+<b class="fc">&nbsp;                total += 0.9 * item.getQuantity() * item.getPrice();</b>
+&nbsp;            }else {
+&nbsp;                // 无折扣时
+<b class="fc">&nbsp;                total += item.getQuantity() * item.getPrice();</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;
+&nbsp;        // System.out.println(cartItems.size());
+&nbsp;        // 包含 3 个子句的判断（用于软件测试谓词/子句覆盖分析）
+<b class="fc">&nbsp;        if (paymentMethod != null &amp;&amp;</b>
+<b class="fc">&nbsp;                cartItems.size() &gt; 0 &amp;&amp;</b>
+&nbsp;                total &gt; 0
+&nbsp;        ) {
+<b class="fc">&nbsp;            boolean success = paymentMethod.pay(total);</b>
+<b class="fc">&nbsp;            if (success) {</b>
+<b class="fc">&nbsp;                cartItems.clear();</b>
+<b class="fc">&nbsp;                System.out.println(&quot;Checkout successful. Total paid: &quot; + total);</b>
+<b class="fc">&nbsp;                return true;</b>
+&nbsp;            } else {
+<b class="fc">&nbsp;                System.out.println(&quot;Payment failed.&quot;);</b>
+<b class="fc">&nbsp;                return false;</b>
+&nbsp;            }
+&nbsp;
+&nbsp;        }else{
+<b class="fc">&nbsp;            System.out.println(&quot;Cannot proceed with checkout: Invalid payment or cart state.&quot;);</b>
+<b class="fc">&nbsp;            return false;</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-06-10 19:25</div>
+</div>
+</body>
+</html>

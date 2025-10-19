@@ -1,0 +1,342 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > JupiterEngineExecutionContext</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">org.junit.jupiter.engine.execution</a>
+</div>
+
+<h1>Coverage Summary for Class: JupiterEngineExecutionContext (org.junit.jupiter.engine.execution)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">JupiterEngineExecutionContext</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (16/16)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (1/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    95.5%
+  </span>
+  <span class="absValue">
+    (21/22)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">JupiterEngineExecutionContext$Builder</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (8/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    75%
+  </span>
+  <span class="absValue">
+    (3/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (19/19)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">JupiterEngineExecutionContext$State</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (2/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    80%
+  </span>
+  <span class="absValue">
+    (4/5)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (26/26)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    66.7%
+  </span>
+  <span class="absValue">
+    (4/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    95.7%
+  </span>
+  <span class="absValue">
+    (44/46)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;//
+&nbsp;// Source code recreated from a .class file by IntelliJ IDEA
+&nbsp;// (powered by FernFlower decompiler)
+&nbsp;//
+&nbsp;
+&nbsp;package org.junit.jupiter.engine.execution;
+&nbsp;
+&nbsp;import org.apiguardian.api.API;
+&nbsp;import org.apiguardian.api.API.Status;
+&nbsp;import org.junit.jupiter.api.extension.ExtensionContext;
+&nbsp;import org.junit.jupiter.engine.config.JupiterConfiguration;
+&nbsp;import org.junit.jupiter.engine.extension.MutableExtensionRegistry;
+&nbsp;import org.junit.platform.commons.JUnitException;
+&nbsp;import org.junit.platform.commons.logging.Logger;
+&nbsp;import org.junit.platform.commons.logging.LoggerFactory;
+&nbsp;import org.junit.platform.engine.EngineExecutionListener;
+&nbsp;import org.junit.platform.engine.support.hierarchical.EngineExecutionContext;
+&nbsp;import org.junit.platform.engine.support.hierarchical.ThrowableCollector;
+&nbsp;
+&nbsp;@API(
+&nbsp;    status = Status.INTERNAL,
+&nbsp;    since = &quot;5.0&quot;
+&nbsp;)
+&nbsp;public class JupiterEngineExecutionContext implements EngineExecutionContext {
+&nbsp;    private static final Logger logger = LoggerFactory.getLogger(JupiterEngineExecutionContext.class);
+&nbsp;    private final State state;
+&nbsp;    private boolean beforeAllCallbacksExecuted;
+&nbsp;    private boolean beforeAllMethodsExecuted;
+&nbsp;
+<b class="fc">&nbsp;    public JupiterEngineExecutionContext(EngineExecutionListener executionListener, JupiterConfiguration configuration) {</b>
+&nbsp;        this(new State(executionListener, configuration));
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    private JupiterEngineExecutionContext(State state) {
+&nbsp;        this.beforeAllCallbacksExecuted = false;
+&nbsp;        this.beforeAllMethodsExecuted = false;
+<b class="fc">&nbsp;        this.state = state;</b>
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public void close() throws Exception {
+&nbsp;        ExtensionContext extensionContext = this.getExtensionContext();
+<b class="fc">&nbsp;        if (extensionContext instanceof AutoCloseable) {</b>
+&nbsp;            try {
+&nbsp;                ((AutoCloseable)extensionContext).close();
+<b class="fc">&nbsp;            } catch (Exception e) {</b>
+<b class="fc">&nbsp;                logger.error(e, () -&gt; &quot;Caught exception while closing extension context: &quot; + extensionContext);</b>
+&nbsp;                throw e;
+&nbsp;            }
+&nbsp;        }
+<b class="fc">&nbsp;</b>
+<b class="pc">&nbsp;    }</b>
+&nbsp;
+<b class="fc">&nbsp;    public EngineExecutionListener getExecutionListener() {</b>
+&nbsp;        return this.state.executionListener;
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+&nbsp;    public JupiterConfiguration getConfiguration() {
+&nbsp;        return this.state.configuration;
+&nbsp;    }
+&nbsp;
+&nbsp;    public TestInstancesProvider getTestInstancesProvider() {
+&nbsp;        return this.state.testInstancesProvider;
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public MutableExtensionRegistry getExtensionRegistry() {
+&nbsp;        return this.state.extensionRegistry;
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public ExtensionContext getExtensionContext() {
+&nbsp;        return this.state.extensionContext;
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public ThrowableCollector getThrowableCollector() {
+&nbsp;        return this.state.throwableCollector;
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public void beforeAllCallbacksExecuted(boolean beforeAllCallbacksExecuted) {
+&nbsp;        this.beforeAllCallbacksExecuted = beforeAllCallbacksExecuted;
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public boolean beforeAllCallbacksExecuted() {
+&nbsp;        return this.beforeAllCallbacksExecuted;
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public void beforeAllMethodsExecuted(boolean beforeAllMethodsExecuted) {
+&nbsp;        this.beforeAllMethodsExecuted = beforeAllMethodsExecuted;
+&nbsp;    }
+&nbsp;
+&nbsp;    public boolean beforeAllMethodsExecuted() {
+&nbsp;        return this.beforeAllMethodsExecuted;
+&nbsp;    }
+<b class="fc">&nbsp;</b>
+&nbsp;    public Builder extend() {
+&nbsp;        return new Builder(this.state);
+&nbsp;    }
+&nbsp;
+&nbsp;    private static final class State implements Cloneable {
+&nbsp;        final EngineExecutionListener executionListener;
+&nbsp;        final JupiterConfiguration configuration;
+&nbsp;        TestInstancesProvider testInstancesProvider;
+<b class="fc">&nbsp;        MutableExtensionRegistry extensionRegistry;</b>
+&nbsp;        ExtensionContext extensionContext;
+&nbsp;        ThrowableCollector throwableCollector;
+&nbsp;
+&nbsp;        State(EngineExecutionListener executionListener, JupiterConfiguration configuration) {
+&nbsp;            this.executionListener = executionListener;
+&nbsp;            this.configuration = configuration;
+<b class="fc">&nbsp;        }</b>
+&nbsp;
+&nbsp;        public State clone() {
+&nbsp;            try {
+&nbsp;                return (State)super.clone();
+&nbsp;            } catch (CloneNotSupportedException e) {
+&nbsp;                throw new JUnitException(&quot;State could not be cloned&quot;, e);
+&nbsp;            }
+<b class="fc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public static class Builder {
+<b class="fc">&nbsp;        private State originalState;</b>
+&nbsp;        private State newState;
+&nbsp;
+&nbsp;        private Builder(State originalState) {
+&nbsp;            this.newState = null;
+&nbsp;            this.originalState = originalState;
+&nbsp;        }
+&nbsp;
+&nbsp;        public Builder withTestInstancesProvider(TestInstancesProvider testInstancesProvider) {
+&nbsp;            this.newState().testInstancesProvider = testInstancesProvider;
+&nbsp;            return this;
+&nbsp;        }
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;        public Builder withExtensionRegistry(MutableExtensionRegistry extensionRegistry) {</b>
+<b class="fc">&nbsp;            this.newState().extensionRegistry = extensionRegistry;</b>
+&nbsp;            return this;
+&nbsp;        }
+&nbsp;
+&nbsp;        public Builder withExtensionContext(ExtensionContext extensionContext) {
+&nbsp;            this.newState().extensionContext = extensionContext;
+<b class="fc">&nbsp;            return this;</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        public Builder withThrowableCollector(ThrowableCollector throwableCollector) {</b>
+&nbsp;            this.newState().throwableCollector = throwableCollector;
+&nbsp;            return this;
+&nbsp;        }
+&nbsp;
+&nbsp;        public JupiterEngineExecutionContext build() {
+<b class="fc">&nbsp;            if (this.newState != null) {</b>
+&nbsp;                this.originalState = this.newState;
+&nbsp;                this.newState = null;
+<b class="fc">&nbsp;            }</b>
+&nbsp;
+<b class="fc">&nbsp;            return new JupiterEngineExecutionContext(this.originalState);</b>
+<b class="fc">&nbsp;        }</b>
+&nbsp;
+&nbsp;        private State newState() {
+&nbsp;            if (this.newState == null) {
+<b class="fc">&nbsp;                this.newState = this.originalState.clone();</b>
+<b class="fc">&nbsp;            }</b>
+&nbsp;
+&nbsp;            return this.newState;
+&nbsp;        }
+<b class="fc">&nbsp;    }</b>
+<b class="fc">&nbsp;}</b>
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-06-10 17:04</div>
+</div>
+</body>
+</html>

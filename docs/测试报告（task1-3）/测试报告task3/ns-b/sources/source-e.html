@@ -1,0 +1,367 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > TestMethodTestDescriptor</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">org.junit.jupiter.engine.descriptor</a>
+</div>
+
+<h1>Coverage Summary for Class: TestMethodTestDescriptor (org.junit.jupiter.engine.descriptor)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">TestMethodTestDescriptor</td>
+<td class="coverageStat">
+  <span class="percent">
+    61.1%
+  </span>
+  <span class="absValue">
+    (22/36)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    47.6%
+  </span>
+  <span class="absValue">
+    (10/21)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    75.6%
+  </span>
+  <span class="absValue">
+    (68/90)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">TestMethodTestDescriptor$CallbackInvoker</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    61.1%
+  </span>
+  <span class="absValue">
+    (22/36)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    47.6%
+  </span>
+  <span class="absValue">
+    (10/21)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    75.6%
+  </span>
+  <span class="absValue">
+    (68/90)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;//
+&nbsp;// Source code recreated from a .class file by IntelliJ IDEA
+&nbsp;// (powered by FernFlower decompiler)
+&nbsp;//
+&nbsp;
+&nbsp;package org.junit.jupiter.engine.descriptor;
+&nbsp;
+&nbsp;import java.lang.reflect.Method;
+&nbsp;import org.apiguardian.api.API;
+&nbsp;import org.apiguardian.api.API.Status;
+&nbsp;import org.junit.jupiter.api.TestInstance.Lifecycle;
+&nbsp;import org.junit.jupiter.api.extension.AfterEachCallback;
+&nbsp;import org.junit.jupiter.api.extension.AfterTestExecutionCallback;
+&nbsp;import org.junit.jupiter.api.extension.BeforeEachCallback;
+&nbsp;import org.junit.jupiter.api.extension.BeforeTestExecutionCallback;
+&nbsp;import org.junit.jupiter.api.extension.Extension;
+&nbsp;import org.junit.jupiter.api.extension.ExtensionContext;
+&nbsp;import org.junit.jupiter.api.extension.InvocationInterceptor;
+&nbsp;import org.junit.jupiter.api.extension.LifecycleMethodExecutionExceptionHandler;
+&nbsp;import org.junit.jupiter.api.extension.TestExecutionExceptionHandler;
+&nbsp;import org.junit.jupiter.api.extension.TestInstancePreDestroyCallback;
+&nbsp;import org.junit.jupiter.api.extension.TestInstances;
+&nbsp;import org.junit.jupiter.engine.config.JupiterConfiguration;
+&nbsp;import org.junit.jupiter.engine.execution.AfterEachMethodAdapter;
+&nbsp;import org.junit.jupiter.engine.execution.BeforeEachMethodAdapter;
+&nbsp;import org.junit.jupiter.engine.execution.ExecutableInvoker;
+&nbsp;import org.junit.jupiter.engine.execution.JupiterEngineExecutionContext;
+&nbsp;import org.junit.jupiter.engine.execution.ExecutableInvoker.ReflectiveInterceptorCall;
+&nbsp;import org.junit.jupiter.engine.extension.ExtensionRegistry;
+&nbsp;import org.junit.jupiter.engine.extension.MutableExtensionRegistry;
+&nbsp;import org.junit.jupiter.engine.support.JupiterThrowableCollectorFactory;
+&nbsp;import org.junit.platform.commons.util.UnrecoverableExceptions;
+&nbsp;import org.junit.platform.engine.TestDescriptor;
+&nbsp;import org.junit.platform.engine.TestExecutionResult;
+&nbsp;import org.junit.platform.engine.UniqueId;
+&nbsp;import org.junit.platform.engine.TestDescriptor.Type;
+&nbsp;import org.junit.platform.engine.support.hierarchical.Node;
+&nbsp;import org.junit.platform.engine.support.hierarchical.ThrowableCollector;
+&nbsp;
+&nbsp;@API(
+&nbsp;    status = Status.INTERNAL,
+&nbsp;    since = &quot;5.0&quot;
+&nbsp;)
+&nbsp;public class TestMethodTestDescriptor extends MethodBasedTestDescriptor {
+&nbsp;    public static final String SEGMENT_TYPE = &quot;method&quot;;
+&nbsp;    private static final ExecutableInvoker executableInvoker = new ExecutableInvoker();
+&nbsp;    private static final ExecutableInvoker.ReflectiveInterceptorCall&lt;Method, Void&gt; defaultInterceptorCall = ReflectiveInterceptorCall.ofVoidMethod(InvocationInterceptor::interceptTestMethod);
+&nbsp;    private final ExecutableInvoker.ReflectiveInterceptorCall&lt;Method, Void&gt; interceptorCall;
+&nbsp;
+&nbsp;    public TestMethodTestDescriptor(UniqueId uniqueId, Class&lt;?&gt; testClass, Method testMethod, JupiterConfiguration configuration) {
+&nbsp;        super(uniqueId, testClass, testMethod, configuration);
+&nbsp;        this.interceptorCall = defaultInterceptorCall;
+&nbsp;    }
+&nbsp;
+&nbsp;    TestMethodTestDescriptor(UniqueId uniqueId, String displayName, Class&lt;?&gt; testClass, Method testMethod, JupiterConfiguration configuration, ExecutableInvoker.ReflectiveInterceptorCall&lt;Method, Void&gt; interceptorCall) {
+&nbsp;        super(uniqueId, displayName, testClass, testMethod, configuration);
+&nbsp;        this.interceptorCall = interceptorCall;
+&nbsp;    }
+&nbsp;
+&nbsp;    public TestDescriptor.Type getType() {
+&nbsp;        return Type.TEST;
+&nbsp;    }
+&nbsp;
+&nbsp;    public JupiterEngineExecutionContext prepare(JupiterEngineExecutionContext context) {
+&nbsp;        MutableExtensionRegistry registry = this.populateNewExtensionRegistry(context);
+&nbsp;        ThrowableCollector throwableCollector = JupiterThrowableCollectorFactory.createThrowableCollector();
+&nbsp;        MethodExtensionContext extensionContext = new MethodExtensionContext(context.getExtensionContext(), context.getExecutionListener(), this, context.getConfiguration(), throwableCollector);
+&nbsp;        throwableCollector.execute(() -&gt; {
+&nbsp;            TestInstances testInstances = context.getTestInstancesProvider().getTestInstances(registry, throwableCollector);
+<b class="fc">&nbsp;            extensionContext.setTestInstances(testInstances);</b>
+<b class="fc">&nbsp;        });</b>
+&nbsp;        return context.extend().withExtensionRegistry(registry).withExtensionContext(extensionContext).withThrowableCollector(throwableCollector).build();
+&nbsp;    }
+&nbsp;
+&nbsp;    protected MutableExtensionRegistry populateNewExtensionRegistry(JupiterEngineExecutionContext context) {
+&nbsp;        MutableExtensionRegistry registry = ExtensionUtils.populateNewExtensionRegistryFromExtendWithAnnotation(context.getExtensionRegistry(), this.getTestMethod());
+&nbsp;        ExtensionUtils.registerExtensionsFromExecutableParameters(registry, this.getTestMethod());
+<b class="fc">&nbsp;        return registry;</b>
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public JupiterEngineExecutionContext execute(JupiterEngineExecutionContext context, Node.DynamicTestExecutor dynamicTestExecutor) {
+&nbsp;        ThrowableCollector throwableCollector = context.getThrowableCollector();
+&nbsp;        this.invokeBeforeEachCallbacks(context);
+<b class="nc">&nbsp;        if (throwableCollector.isEmpty()) {</b>
+<b class="nc">&nbsp;            this.invokeBeforeEachMethods(context);</b>
+&nbsp;            if (throwableCollector.isEmpty()) {
+&nbsp;                this.invokeBeforeTestExecutionCallbacks(context);
+&nbsp;                if (throwableCollector.isEmpty()) {
+&nbsp;                    this.invokeTestMethod(context, dynamicTestExecutor);
+<b class="fc">&nbsp;                }</b>
+&nbsp;
+&nbsp;                this.invokeAfterTestExecutionCallbacks(context);
+&nbsp;            }
+&nbsp;
+&nbsp;            this.invokeAfterEachMethods(context);
+&nbsp;        }
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;        this.invokeAfterEachCallbacks(context);</b>
+<b class="fc">&nbsp;        return context;</b>
+<b class="fc">&nbsp;    }</b>
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;    public void cleanUp(JupiterEngineExecutionContext context) throws Exception {</b>
+&nbsp;        if (this.isPerMethodLifecycle(context) &amp;&amp; context.getExtensionContext().getTestInstance().isPresent()) {
+<b class="fc">&nbsp;            this.invokeTestInstancePreDestroyCallbacks(context);</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        context.getThrowableCollector().execute(() -&gt; super.cleanUp(context));
+<b class="fc">&nbsp;        context.getThrowableCollector().assertEmpty();</b>
+<b class="fc">&nbsp;    }</b>
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;    private boolean isPerMethodLifecycle(JupiterEngineExecutionContext context) {</b>
+<b class="fc">&nbsp;        return context.getExtensionContext().getTestInstanceLifecycle().orElse(Lifecycle.PER_CLASS) == Lifecycle.PER_METHOD;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void invokeBeforeEachCallbacks(JupiterEngineExecutionContext context) {
+&nbsp;        this.invokeBeforeMethodsOrCallbacksUntilExceptionOccurs(BeforeEachCallback.class, context, (callback, extensionContext) -&gt; callback.beforeEach(extensionContext));
+<b class="fc">&nbsp;    }</b>
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;    private void invokeBeforeEachMethods(JupiterEngineExecutionContext context) {</b>
+<b class="fc">&nbsp;        ExtensionRegistry registry = context.getExtensionRegistry();</b>
+&nbsp;        this.invokeBeforeMethodsOrCallbacksUntilExceptionOccurs(BeforeEachMethodAdapter.class, context, (adapter, extensionContext) -&gt; {
+&nbsp;            try {
+&nbsp;                adapter.invokeBeforeEachMethod(extensionContext, registry);
+&nbsp;            } catch (Throwable throwable) {
+&nbsp;                this.invokeBeforeEachExecutionExceptionHandlers(extensionContext, registry, throwable);
+<b class="fc">&nbsp;            }</b>
+&nbsp;
+&nbsp;        });
+<b class="fc">&nbsp;    }</b>
+<b class="pc">&nbsp;</b>
+<b class="fc">&nbsp;    private void invokeBeforeEachExecutionExceptionHandlers(ExtensionContext context, ExtensionRegistry registry, Throwable throwable) {</b>
+<b class="pc">&nbsp;        this.invokeExecutionExceptionHandlers(LifecycleMethodExecutionExceptionHandler.class, registry, throwable, (handler, handledThrowable) -&gt; handler.handleBeforeEachMethodExecutionException(context, handledThrowable));</b>
+<b class="fc">&nbsp;    }</b>
+<b class="pc">&nbsp;</b>
+<b class="fc">&nbsp;    private void invokeBeforeTestExecutionCallbacks(JupiterEngineExecutionContext context) {</b>
+&nbsp;        this.invokeBeforeMethodsOrCallbacksUntilExceptionOccurs(BeforeTestExecutionCallback.class, context, (callback, extensionContext) -&gt; callback.beforeTestExecution(extensionContext));
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+<b class="fc">&nbsp;    private &lt;T extends Extension&gt; void invokeBeforeMethodsOrCallbacksUntilExceptionOccurs(Class&lt;T&gt; type, JupiterEngineExecutionContext context, CallbackInvoker&lt;T&gt; callbackInvoker) {</b>
+&nbsp;        ExtensionRegistry registry = context.getExtensionRegistry();
+<b class="fc">&nbsp;        ExtensionContext extensionContext = context.getExtensionContext();</b>
+&nbsp;        ThrowableCollector throwableCollector = context.getThrowableCollector();
+&nbsp;
+<b class="fc">&nbsp;        for(T callback : registry.getExtensions(type)) {</b>
+&nbsp;            throwableCollector.execute(() -&gt; callbackInvoker.invoke(callback, extensionContext));
+&nbsp;            if (throwableCollector.isNotEmpty()) {
+&nbsp;                break;
+&nbsp;            }
+<b class="pc">&nbsp;        }</b>
+<b class="fc">&nbsp;</b>
+&nbsp;    }
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;    protected void invokeTestMethod(JupiterEngineExecutionContext context, Node.DynamicTestExecutor dynamicTestExecutor) {</b>
+&nbsp;        ExtensionContext extensionContext = context.getExtensionContext();
+&nbsp;        ThrowableCollector throwableCollector = context.getThrowableCollector();
+&nbsp;        throwableCollector.execute(() -&gt; {
+<b class="pc">&nbsp;            try {</b>
+&nbsp;                Method testMethod = this.getTestMethod();
+&nbsp;                Object instance = extensionContext.getRequiredTestInstance();
+&nbsp;                executableInvoker.invoke(testMethod, instance, extensionContext, context.getExtensionRegistry(), this.interceptorCall);
+&nbsp;            } catch (Throwable throwable) {
+<b class="fc">&nbsp;                UnrecoverableExceptions.rethrowIfUnrecoverable(throwable);</b>
+<b class="fc">&nbsp;                this.invokeTestExecutionExceptionHandlers(context.getExtensionRegistry(), extensionContext, throwable);</b>
+&nbsp;            }
+&nbsp;
+&nbsp;        });
+<b class="fc">&nbsp;    }</b>
+<b class="fc">&nbsp;</b>
+&nbsp;    private void invokeTestExecutionExceptionHandlers(ExtensionRegistry registry, ExtensionContext context, Throwable throwable) {
+&nbsp;        this.invokeExecutionExceptionHandlers(TestExecutionExceptionHandler.class, registry, throwable, (handler, handledThrowable) -&gt; handler.handleTestExecutionException(context, handledThrowable));
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    private void invokeAfterTestExecutionCallbacks(JupiterEngineExecutionContext context) {
+<b class="nc">&nbsp;        this.invokeAllAfterMethodsOrCallbacks(AfterTestExecutionCallback.class, context, (callback, extensionContext) -&gt; callback.afterTestExecution(extensionContext));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private void invokeAfterEachMethods(JupiterEngineExecutionContext context) {
+&nbsp;        ExtensionRegistry registry = context.getExtensionRegistry();
+&nbsp;        this.invokeAllAfterMethodsOrCallbacks(AfterEachMethodAdapter.class, context, (adapter, extensionContext) -&gt; {
+&nbsp;            try {
+&nbsp;                adapter.invokeAfterEachMethod(extensionContext, registry);
+<b class="nc">&nbsp;            } catch (Throwable throwable) {</b>
+<b class="nc">&nbsp;                this.invokeAfterEachExecutionExceptionHandlers(extensionContext, registry, throwable);</b>
+&nbsp;            }
+&nbsp;
+&nbsp;        });
+<b class="fc">&nbsp;    }</b>
+<b class="nc">&nbsp;</b>
+&nbsp;    private void invokeAfterEachExecutionExceptionHandlers(ExtensionContext context, ExtensionRegistry registry, Throwable throwable) {
+&nbsp;        this.invokeExecutionExceptionHandlers(LifecycleMethodExecutionExceptionHandler.class, registry, throwable, (handler, handledThrowable) -&gt; handler.handleAfterEachMethodExecutionException(context, handledThrowable));
+&nbsp;    }
+&nbsp;
+&nbsp;    private void invokeAfterEachCallbacks(JupiterEngineExecutionContext context) {
+<b class="fc">&nbsp;        this.invokeAllAfterMethodsOrCallbacks(AfterEachCallback.class, context, (callback, extensionContext) -&gt; callback.afterEach(extensionContext));</b>
+<b class="fc">&nbsp;    }</b>
+<b class="fc">&nbsp;</b>
+&nbsp;    private void invokeTestInstancePreDestroyCallbacks(JupiterEngineExecutionContext context) {
+<b class="fc">&nbsp;        this.invokeAllAfterMethodsOrCallbacks(TestInstancePreDestroyCallback.class, context, TestInstancePreDestroyCallback::preDestroyTestInstance);</b>
+<b class="fc">&nbsp;    }</b>
+<b class="pc">&nbsp;</b>
+&nbsp;    private &lt;T extends Extension&gt; void invokeAllAfterMethodsOrCallbacks(Class&lt;T&gt; type, JupiterEngineExecutionContext context, CallbackInvoker&lt;T&gt; callbackInvoker) {
+&nbsp;        ExtensionRegistry registry = context.getExtensionRegistry();
+&nbsp;        ExtensionContext extensionContext = context.getExtensionContext();
+&nbsp;        ThrowableCollector throwableCollector = context.getThrowableCollector();
+&nbsp;        registry.getReversedExtensions(type).forEach((callback) -&gt; throwableCollector.execute(() -&gt; callbackInvoker.invoke(callback, extensionContext)));
+&nbsp;    }
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;    public void nodeFinished(JupiterEngineExecutionContext context, TestDescriptor descriptor, TestExecutionResult result) {</b>
+&nbsp;        if (context != null) {
+<b class="fc">&nbsp;            ExtensionContext extensionContext = context.getExtensionContext();</b>
+&nbsp;            TestExecutionResult.Status status = result.getStatus();
+<b class="fc">&nbsp;            this.invokeTestWatchers(context, true, (watcher) -&gt; {</b>
+<b class="fc">&nbsp;                switch (status) {</b>
+<b class="fc">&nbsp;                    case SUCCESSFUL:</b>
+&nbsp;                        watcher.testSuccessful(extensionContext);
+&nbsp;                        break;
+&nbsp;                    case ABORTED:
+<b class="nc">&nbsp;                        watcher.testAborted(extensionContext, (Throwable)result.getThrowable().orElse((Object)null));</b>
+<b class="nc">&nbsp;                        break;</b>
+&nbsp;                    case FAILED:
+&nbsp;                        watcher.testFailed(extensionContext, (Throwable)result.getThrowable().orElse((Object)null));
+&nbsp;                }
+&nbsp;
+&nbsp;            });
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;    }</b>
+<b class="nc">&nbsp;</b>
+&nbsp;    @FunctionalInterface
+&nbsp;    private interface CallbackInvoker&lt;T extends Extension&gt; {
+&nbsp;        void invoke(T var1, ExtensionContext var2) throws Throwable;
+<b class="fc">&nbsp;    }</b>
+<b class="nc">&nbsp;}</b>
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-06-10 21:54</div>
+</div>
+</body>
+</html>

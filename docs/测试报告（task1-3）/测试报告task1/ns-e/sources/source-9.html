@@ -1,0 +1,155 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > MethodInvocation</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">org.junit.jupiter.engine.execution</a>
+</div>
+
+<h1>Coverage Summary for Class: MethodInvocation (org.junit.jupiter.engine.execution)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">MethodInvocation</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (3/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    66.7%
+  </span>
+  <span class="absValue">
+    (6/9)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;//
+&nbsp;// Source code recreated from a .class file by IntelliJ IDEA
+&nbsp;// (powered by FernFlower decompiler)
+&nbsp;//
+&nbsp;
+&nbsp;package org.junit.jupiter.engine.execution;
+&nbsp;
+&nbsp;import java.lang.reflect.Method;
+&nbsp;import java.util.Arrays;
+&nbsp;import java.util.Collections;
+&nbsp;import java.util.List;
+&nbsp;import java.util.Objects;
+&nbsp;import java.util.Optional;
+&nbsp;import org.junit.jupiter.api.extension.InvocationInterceptor;
+&nbsp;import org.junit.jupiter.api.extension.ReflectiveInvocationContext;
+&nbsp;import org.junit.platform.commons.util.ReflectionUtils;
+&nbsp;
+&nbsp;class MethodInvocation&lt;T&gt; implements InvocationInterceptor.Invocation&lt;T&gt;, ReflectiveInvocationContext&lt;Method&gt; {
+&nbsp;    private final Method method;
+&nbsp;    private final Optional&lt;Object&gt; target;
+&nbsp;    private final Object[] arguments;
+&nbsp;
+&nbsp;    MethodInvocation(Method method, Optional&lt;Object&gt; target, Object[] arguments) {
+&nbsp;        this.method = method;
+&nbsp;        this.target = target;
+&nbsp;        this.arguments = arguments;
+&nbsp;    }
+&nbsp;
+&nbsp;    public Class&lt;?&gt; getTargetClass() {
+<b class="fc">&nbsp;        Optional var10000 = this.target.map(Object::getClass);</b>
+<b class="fc">&nbsp;        Method var10001 = this.method;</b>
+<b class="fc">&nbsp;        Objects.requireNonNull(var10001);</b>
+<b class="fc">&nbsp;        return (Class)var10000.orElseGet(var10001::getDeclaringClass);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public Optional&lt;Object&gt; getTarget() {
+&nbsp;        return this.target;
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public Method getExecutable() {
+&nbsp;        return this.method;
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    public List&lt;Object&gt; getArguments() {</b>
+&nbsp;        return Collections.unmodifiableList(Arrays.asList(this.arguments));
+&nbsp;    }
+&nbsp;
+&nbsp;    public T proceed() {
+<b class="fc">&nbsp;        return (T)ReflectionUtils.invokeMethod(this.method, this.target.orElse((Object)null), this.arguments);</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-06-10 17:04</div>
+</div>
+</body>
+</html>

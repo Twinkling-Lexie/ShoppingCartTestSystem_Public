@@ -1,0 +1,388 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > TempDirectory</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">org.junit.jupiter.engine.extension</a>
+</div>
+
+<h1>Coverage Summary for Class: TempDirectory (org.junit.jupiter.engine.extension)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">TempDirectory</td>
+<td class="coverageStat">
+  <span class="percent">
+    46.7%
+  </span>
+  <span class="absValue">
+    (7/15)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/12)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    25%
+  </span>
+  <span class="absValue">
+    (8/32)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">TempDirectory$Scope</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/3)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    41.2%
+  </span>
+  <span class="absValue">
+    (7/17)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/12)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    22.9%
+  </span>
+  <span class="absValue">
+    (8/35)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;//
+&nbsp;// Source code recreated from a .class file by IntelliJ IDEA
+&nbsp;// (powered by FernFlower decompiler)
+&nbsp;//
+&nbsp;
+&nbsp;package org.junit.jupiter.engine.extension;
+&nbsp;
+&nbsp;import java.io.File;
+&nbsp;import java.io.IOException;
+&nbsp;import java.lang.reflect.AnnotatedElement;
+&nbsp;import java.lang.reflect.Constructor;
+&nbsp;import java.lang.reflect.Field;
+&nbsp;import java.nio.file.DirectoryNotEmptyException;
+&nbsp;import java.nio.file.FileVisitResult;
+&nbsp;import java.nio.file.Files;
+&nbsp;import java.nio.file.LinkOption;
+&nbsp;import java.nio.file.NoSuchFileException;
+&nbsp;import java.nio.file.Path;
+&nbsp;import java.nio.file.SimpleFileVisitor;
+&nbsp;import java.nio.file.attribute.BasicFileAttributes;
+&nbsp;import java.util.Collection;
+&nbsp;import java.util.Collections;
+&nbsp;import java.util.Objects;
+&nbsp;import java.util.SortedMap;
+&nbsp;import java.util.TreeMap;
+&nbsp;import java.util.function.Predicate;
+&nbsp;import java.util.stream.Collectors;
+&nbsp;import org.junit.jupiter.api.extension.BeforeAllCallback;
+&nbsp;import org.junit.jupiter.api.extension.BeforeEachCallback;
+&nbsp;import org.junit.jupiter.api.extension.ExtensionConfigurationException;
+&nbsp;import org.junit.jupiter.api.extension.ExtensionContext;
+&nbsp;import org.junit.jupiter.api.extension.ParameterContext;
+&nbsp;import org.junit.jupiter.api.extension.ParameterResolutionException;
+&nbsp;import org.junit.jupiter.api.extension.ParameterResolver;
+&nbsp;import org.junit.jupiter.api.extension.ExtensionContext.Namespace;
+&nbsp;import org.junit.jupiter.api.io.TempDir;
+&nbsp;import org.junit.jupiter.engine.config.EnumConfigurationParameterConverter;
+&nbsp;import org.junit.platform.commons.util.AnnotationUtils;
+&nbsp;import org.junit.platform.commons.util.ExceptionUtils;
+&nbsp;import org.junit.platform.commons.util.ReflectionUtils;
+&nbsp;
+&nbsp;class TempDirectory implements BeforeAllCallback, BeforeEachCallback, ParameterResolver {
+&nbsp;    private static final ExtensionContext.Namespace NAMESPACE = Namespace.create(new Object[]{TempDirectory.class});
+&nbsp;    private static final String KEY = &quot;temp.dir&quot;;
+&nbsp;    private static final String TEMP_DIR_PREFIX = &quot;junit&quot;;
+&nbsp;
+&nbsp;    public void beforeAll(ExtensionContext context) {
+&nbsp;        this.injectStaticFields(context, context.getRequiredTestClass());
+&nbsp;    }
+&nbsp;
+&nbsp;    public void beforeEach(ExtensionContext context) {
+&nbsp;        context.getRequiredTestInstances().getAllInstances().forEach((instance) -&gt; this.injectInstanceFields(context, instance));
+&nbsp;    }
+&nbsp;
+&nbsp;    private void injectStaticFields(ExtensionContext context, Class&lt;?&gt; testClass) {
+&nbsp;        this.injectFields(context, (Object)null, testClass, ReflectionUtils::isStatic);
+&nbsp;    }
+&nbsp;
+&nbsp;    private void injectInstanceFields(ExtensionContext context, Object instance) {
+&nbsp;        this.injectFields(context, instance, instance.getClass(), ReflectionUtils::isNotStatic);
+&nbsp;    }
+<b class="fc">&nbsp;</b>
+&nbsp;    private void injectFields(ExtensionContext context, Object testInstance, Class&lt;?&gt; testClass, Predicate&lt;Field&gt; predicate) {
+<b class="fc">&nbsp;        AnnotationUtils.findAnnotatedFields(testClass, TempDir.class, predicate).forEach((field) -&gt; {</b>
+&nbsp;            this.assertSupportedType(&quot;field&quot;, field.getType());
+&nbsp;
+&nbsp;            try {
+&nbsp;                ((Field)ReflectionUtils.makeAccessible(field)).set(testInstance, this.getPathOrFile(field, field.getType(), context));
+&nbsp;            } catch (Throwable t) {
+&nbsp;                ExceptionUtils.throwAsUncheckedException(t);
+&nbsp;            }
+&nbsp;
+&nbsp;        });
+&nbsp;    }
+<b class="fc">&nbsp;</b>
+&nbsp;    public boolean supportsParameter(ParameterContext parameterContext, ExtensionContext extensionContext) {
+&nbsp;        boolean annotated = parameterContext.isAnnotated(TempDir.class);
+&nbsp;        if (annotated &amp;&amp; parameterContext.getDeclaringExecutable() instanceof Constructor) {
+&nbsp;            throw new ParameterResolutionException(&quot;@TempDir is not supported on constructor parameters. Please use field injection instead.&quot;);
+&nbsp;        } else {
+&nbsp;            return annotated;
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    public Object resolveParameter(ParameterContext parameterContext, ExtensionContext extensionContext) {</b>
+<b class="fc">&nbsp;        Class&lt;?&gt; parameterType = parameterContext.getParameter().getType();</b>
+&nbsp;        this.assertSupportedType(&quot;parameter&quot;, parameterType);
+&nbsp;        return this.getPathOrFile(parameterContext.getParameter(), parameterType, extensionContext);
+&nbsp;    }
+<b class="fc">&nbsp;</b>
+&nbsp;    private void assertSupportedType(String target, Class&lt;?&gt; type) {
+&nbsp;        if (type != Path.class &amp;&amp; type != File.class) {
+&nbsp;            throw new ExtensionConfigurationException(&quot;Can only resolve @TempDir &quot; + target + &quot; of type &quot; + Path.class.getName() + &quot; or &quot; + File.class.getName() + &quot; but was: &quot; + type.getName());
+<b class="fc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private Object getPathOrFile(AnnotatedElement sourceElement, Class&lt;?&gt; type, ExtensionContext extensionContext) {
+&nbsp;        ExtensionContext.Namespace namespace = this.getScope(extensionContext) == TempDirectory.Scope.PER_DECLARATION ? NAMESPACE.append(new Object[]{sourceElement}) : NAMESPACE;
+&nbsp;        Path path = ((CloseablePath)extensionContext.getStore(namespace).getOrComputeIfAbsent(&quot;temp.dir&quot;, (__) -&gt; createTempDir(), CloseablePath.class)).get();
+<b class="fc">&nbsp;        return type == Path.class ? path : path.toFile();</b>
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+<b class="nc">&nbsp;    private Scope getScope(ExtensionContext context) {</b>
+&nbsp;        return (Scope)context.getRoot().getStore(NAMESPACE).getOrComputeIfAbsent(Scope.class, (__) -&gt; {
+&nbsp;            EnumConfigurationParameterConverter var10000 = new EnumConfigurationParameterConverter(Scope.class, &quot;@TempDir scope&quot;);
+<b class="nc">&nbsp;            Objects.requireNonNull(context);</b>
+&nbsp;            return (Scope)var10000.get(&quot;junit.jupiter.tempdir.scope&quot;, context::getConfigurationParameter, TempDirectory.Scope.PER_DECLARATION);
+&nbsp;        }, Scope.class);
+&nbsp;    }
+&nbsp;
+&nbsp;    private static CloseablePath createTempDir() {
+&nbsp;        try {
+&nbsp;            return new CloseablePath(Files.createTempDirectory(&quot;junit&quot;));
+&nbsp;        } catch (Exception ex) {
+&nbsp;            throw new ExtensionConfigurationException(&quot;Failed to create default temp directory&quot;, ex);
+&nbsp;        }
+<b class="nc">&nbsp;    }</b>
+<b class="nc">&nbsp;</b>
+<b class="nc">&nbsp;    private static class CloseablePath implements ExtensionContext.Store.CloseableResource {</b>
+&nbsp;        private final Path dir;
+&nbsp;
+<b class="nc">&nbsp;        CloseablePath(Path dir) {</b>
+&nbsp;            this.dir = dir;
+&nbsp;        }
+&nbsp;
+&nbsp;        Path get() {
+&nbsp;            return this.dir;
+&nbsp;        }
+&nbsp;
+&nbsp;        public void close() throws IOException {
+<b class="nc">&nbsp;            SortedMap&lt;Path, IOException&gt; failures = this.deleteAllFilesAndDirectories();</b>
+<b class="nc">&nbsp;            if (!failures.isEmpty()) {</b>
+<b class="nc">&nbsp;                throw this.createIOExceptionWithAttachedFailures(failures);</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        private SortedMap&lt;Path, IOException&gt; deleteAllFilesAndDirectories() throws IOException {</b>
+<b class="nc">&nbsp;            if (Files.notExists(this.dir, new LinkOption[0])) {</b>
+<b class="nc">&nbsp;                return Collections.emptySortedMap();</b>
+&nbsp;            } else {
+&nbsp;                final SortedMap&lt;Path, IOException&gt; failures = new TreeMap();
+&nbsp;                resetPermissions(this.dir);
+&nbsp;                Files.walkFileTree(this.dir, new SimpleFileVisitor&lt;Path&gt;() {
+<b class="nc">&nbsp;                    public FileVisitResult preVisitDirectory(Path dir, BasicFileAttributes attrs) {</b>
+<b class="nc">&nbsp;                        if (!dir.equals(CloseablePath.this.dir)) {</b>
+<b class="nc">&nbsp;                            TempDirectory.CloseablePath.resetPermissions(dir);</b>
+<b class="nc">&nbsp;                        }</b>
+<b class="nc">&nbsp;</b>
+<b class="nc">&nbsp;                        return FileVisitResult.CONTINUE;</b>
+&nbsp;                    }
+<b class="nc">&nbsp;</b>
+&nbsp;                    public FileVisitResult visitFileFailed(Path file, IOException exc) {
+&nbsp;                        this.resetPermissionsAndTryToDeleteAgain(file, exc);
+&nbsp;                        return FileVisitResult.CONTINUE;
+<b class="nc">&nbsp;                    }</b>
+&nbsp;
+&nbsp;                    public FileVisitResult visitFile(Path file, BasicFileAttributes attributes) {
+<b class="nc">&nbsp;                        return this.deleteAndContinue(file);</b>
+&nbsp;                    }
+&nbsp;
+&nbsp;                    public FileVisitResult postVisitDirectory(Path dir, IOException exc) {
+&nbsp;                        return this.deleteAndContinue(dir);
+&nbsp;                    }
+&nbsp;
+<b class="nc">&nbsp;                    private FileVisitResult deleteAndContinue(Path path) {</b>
+&nbsp;                        try {
+&nbsp;                            Files.delete(path);
+<b class="nc">&nbsp;                        } catch (NoSuchFileException var3) {</b>
+&nbsp;                        } catch (DirectoryNotEmptyException exception) {
+&nbsp;                            failures.put(path, exception);
+&nbsp;                        } catch (IOException exception) {
+&nbsp;                            this.resetPermissionsAndTryToDeleteAgain(path, exception);
+&nbsp;                        }
+&nbsp;
+&nbsp;                        return FileVisitResult.CONTINUE;
+&nbsp;                    }
+&nbsp;
+&nbsp;                    private void resetPermissionsAndTryToDeleteAgain(Path path, IOException exception) {
+&nbsp;                        try {
+&nbsp;                            TempDirectory.CloseablePath.resetPermissions(path);
+&nbsp;                            if (Files.isDirectory(path, new LinkOption[0])) {
+&nbsp;                                Files.walkFileTree(path, this);
+&nbsp;                            } else {
+&nbsp;                                Files.delete(path);
+&nbsp;                            }
+&nbsp;                        } catch (Exception suppressed) {
+&nbsp;                            exception.addSuppressed(suppressed);
+&nbsp;                            failures.put(path, exception);
+&nbsp;                        }
+&nbsp;
+&nbsp;                    }
+&nbsp;                });
+&nbsp;                return failures;
+&nbsp;            }
+&nbsp;        }
+&nbsp;
+&nbsp;        private static void resetPermissions(Path path) {
+&nbsp;            File file = path.toFile();
+&nbsp;            file.setReadable(true);
+&nbsp;            file.setWritable(true);
+&nbsp;            if (Files.isDirectory(path, new LinkOption[0])) {
+&nbsp;                file.setExecutable(true);
+&nbsp;            }
+&nbsp;
+&nbsp;        }
+&nbsp;
+&nbsp;        private IOException createIOExceptionWithAttachedFailures(SortedMap&lt;Path, IOException&gt; failures) {
+&nbsp;            String joinedPaths = (String)failures.keySet().stream().map(this::tryToDeleteOnExit).map(this::relativizeSafely).map(String::valueOf).collect(Collectors.joining(&quot;, &quot;));
+&nbsp;            IOException exception = new IOException(&quot;Failed to delete temp directory &quot; + this.dir.toAbsolutePath() + &quot;. The following paths could not be deleted (see suppressed exceptions for details): &quot; + joinedPaths);
+&nbsp;            Collection var10000 = failures.values();
+&nbsp;            Objects.requireNonNull(exception);
+&nbsp;            var10000.forEach(exception::addSuppressed);
+&nbsp;            return exception;
+&nbsp;        }
+&nbsp;
+&nbsp;        private Path tryToDeleteOnExit(Path path) {
+&nbsp;            try {
+&nbsp;                path.toFile().deleteOnExit();
+&nbsp;            } catch (UnsupportedOperationException var3) {
+&nbsp;            }
+&nbsp;
+&nbsp;            return path;
+&nbsp;        }
+&nbsp;
+&nbsp;        private Path relativizeSafely(Path path) {
+&nbsp;            try {
+&nbsp;                return this.dir.relativize(path);
+&nbsp;            } catch (IllegalArgumentException var3) {
+&nbsp;                return path;
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    static enum Scope {
+&nbsp;        PER_CONTEXT,
+&nbsp;        PER_DECLARATION;
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-06-10 17:04</div>
+</div>
+</body>
+</html>

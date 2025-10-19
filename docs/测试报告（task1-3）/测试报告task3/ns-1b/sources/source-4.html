@@ -1,0 +1,178 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > LockManager</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">org.junit.platform.engine.support.hierarchical</a>
+</div>
+
+<h1>Coverage Summary for Class: LockManager (org.junit.platform.engine.support.hierarchical)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">LockManager</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    62.5%
+  </span>
+  <span class="absValue">
+    (5/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    33.3%
+  </span>
+  <span class="absValue">
+    (2/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    36%
+  </span>
+  <span class="absValue">
+    (9/25)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;//
+&nbsp;// Source code recreated from a .class file by IntelliJ IDEA
+&nbsp;// (powered by FernFlower decompiler)
+&nbsp;//
+&nbsp;
+&nbsp;package org.junit.platform.engine.support.hierarchical;
+&nbsp;
+&nbsp;import java.util.Collection;
+&nbsp;import java.util.Comparator;
+&nbsp;import java.util.LinkedHashMap;
+&nbsp;import java.util.List;
+&nbsp;import java.util.Map;
+&nbsp;import java.util.concurrent.ConcurrentHashMap;
+&nbsp;import java.util.concurrent.locks.Lock;
+&nbsp;import java.util.concurrent.locks.ReadWriteLock;
+&nbsp;import java.util.concurrent.locks.ReentrantReadWriteLock;
+&nbsp;import java.util.stream.Collectors;
+&nbsp;import org.junit.platform.commons.util.CollectionUtils;
+&nbsp;import org.junit.platform.engine.support.hierarchical.ExclusiveResource.LockMode;
+&nbsp;
+&nbsp;class LockManager {
+&nbsp;    private static final Comparator&lt;ExclusiveResource&gt; COMPARATOR = Comparator.comparing(ExclusiveResource::getKey, globalKeyFirst().thenComparing(Comparator.naturalOrder())).thenComparing(ExclusiveResource::getLockMode);
+&nbsp;    private final Map&lt;String, ReadWriteLock&gt; locksByKey = new ConcurrentHashMap();
+&nbsp;
+&nbsp;    private static Comparator&lt;String&gt; globalKeyFirst() {
+&nbsp;        return Comparator.comparing((key) -&gt; !&quot;org.junit.platform.engine.support.hierarchical.ExclusiveResource.GLOBAL_KEY&quot;.equals(key));
+&nbsp;    }
+&nbsp;
+&nbsp;    ResourceLock getLockForResources(Collection&lt;ExclusiveResource&gt; resources) {
+&nbsp;        if (resources.size() == 1) {
+&nbsp;            return this.getLockForResource((ExclusiveResource)CollectionUtils.getOnlyElement(resources));
+&nbsp;        } else {
+&nbsp;            List&lt;Lock&gt; locks = this.getDistinctSortedLocks(resources);
+<b class="fc">&nbsp;            return this.toResourceLock(locks);</b>
+&nbsp;        }
+<b class="fc">&nbsp;    }</b>
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;    ResourceLock getLockForResource(ExclusiveResource resource) {</b>
+&nbsp;        return new SingleLock(this.toLock(resource));
+&nbsp;    }
+<b class="fc">&nbsp;</b>
+&nbsp;    private List&lt;Lock&gt; getDistinctSortedLocks(Collection&lt;ExclusiveResource&gt; resources) {
+&nbsp;        Map&lt;String, List&lt;ExclusiveResource&gt;&gt; resourcesByKey = (Map)resources.stream().sorted(COMPARATOR).distinct().collect(Collectors.groupingBy(ExclusiveResource::getKey, LinkedHashMap::new, Collectors.toList()));
+<b class="fc">&nbsp;        return (List)resourcesByKey.values().stream().map((resourcesWithSameKey) -&gt; (ExclusiveResource)resourcesWithSameKey.get(0)).map(this::toLock).collect(Collectors.toList());</b>
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    private Lock toLock(ExclusiveResource resource) {</b>
+<b class="nc">&nbsp;        ReadWriteLock lock = (ReadWriteLock)this.locksByKey.computeIfAbsent(resource.getKey(), (key) -&gt; new ReentrantReadWriteLock());</b>
+&nbsp;        return resource.getLockMode() == LockMode.READ ? lock.readLock() : lock.writeLock();
+<b class="nc">&nbsp;    }</b>
+<b class="nc">&nbsp;</b>
+&nbsp;    private ResourceLock toResourceLock(List&lt;Lock&gt; locks) {
+&nbsp;        switch (locks.size()) {
+&nbsp;            case 0:
+<b class="fc">&nbsp;                return NopLock.INSTANCE;</b>
+&nbsp;            case 1:
+&nbsp;                return new SingleLock((Lock)locks.get(0));
+&nbsp;            default:
+&nbsp;                return new CompositeLock(locks);
+<b class="nc">&nbsp;        }</b>
+<b class="nc">&nbsp;    }</b>
+<b class="nc">&nbsp;}</b>
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-06-10 21:54</div>
+</div>
+</body>
+</html>

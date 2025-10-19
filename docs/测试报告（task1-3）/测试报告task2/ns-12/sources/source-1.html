@@ -1,0 +1,388 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > Try</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">org.junit.platform.commons.function</a>
+</div>
+
+<h1>Coverage Summary for Class: Try (org.junit.platform.commons.function)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">Try</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (7/7)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (1/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    90.9%
+  </span>
+  <span class="absValue">
+    (10/11)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">Try$Failure</td>
+<td class="coverageStat">
+  <span class="percent">
+    15.4%
+  </span>
+  <span class="absValue">
+    (2/13)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    13%
+  </span>
+  <span class="absValue">
+    (3/23)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">Try$Success</td>
+<td class="coverageStat">
+  <span class="percent">
+    16.7%
+  </span>
+  <span class="absValue">
+    (2/12)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    14.3%
+  </span>
+  <span class="absValue">
+    (3/21)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    34.4%
+  </span>
+  <span class="absValue">
+    (11/32)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    7.1%
+  </span>
+  <span class="absValue">
+    (1/14)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    29.1%
+  </span>
+  <span class="absValue">
+    (16/55)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;//
+&nbsp;// Source code recreated from a .class file by IntelliJ IDEA
+&nbsp;// (powered by FernFlower decompiler)
+&nbsp;//
+&nbsp;
+&nbsp;package org.junit.platform.commons.function;
+&nbsp;
+&nbsp;import java.util.Objects;
+&nbsp;import java.util.Optional;
+&nbsp;import java.util.concurrent.Callable;
+&nbsp;import java.util.function.Consumer;
+&nbsp;import java.util.function.Function;
+&nbsp;import java.util.function.Supplier;
+&nbsp;import org.apiguardian.api.API;
+&nbsp;import org.apiguardian.api.API.Status;
+&nbsp;import org.junit.platform.commons.JUnitException;
+&nbsp;
+&nbsp;@API(
+&nbsp;    status = Status.MAINTAINED,
+&nbsp;    since = &quot;1.4&quot;
+&nbsp;)
+&nbsp;public abstract class Try&lt;V&gt; {
+&nbsp;    public static &lt;V&gt; Try&lt;V&gt; call(Callable&lt;V&gt; action) {
+&nbsp;        checkNotNull(action, &quot;action&quot;);
+&nbsp;        return of(() -&gt; success(action.call()));
+&nbsp;    }
+&nbsp;
+&nbsp;    public static &lt;V&gt; Try&lt;V&gt; success(V value) {
+&nbsp;        return new Success&lt;V&gt;(value);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static &lt;V&gt; Try&lt;V&gt; failure(Exception cause) {
+&nbsp;        return new Failure&lt;V&gt;((Exception)checkNotNull(cause, &quot;cause&quot;));
+&nbsp;    }
+&nbsp;
+&nbsp;    private static &lt;T&gt; T checkNotNull(T input, String title) {
+&nbsp;        if (input == null) {
+&nbsp;            throw new JUnitException(title + &quot; must not be null&quot;);
+&nbsp;        } else {
+&nbsp;            return input;
+&nbsp;        }
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    private static &lt;V&gt; Try&lt;V&gt; of(Callable&lt;Try&lt;V&gt;&gt; action) {
+&nbsp;        try {
+&nbsp;            return (Try)action.call();
+&nbsp;        } catch (Exception e) {
+&nbsp;            return failure(e);
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    private Try() {
+&nbsp;    }
+&nbsp;
+&nbsp;    public abstract &lt;U&gt; Try&lt;U&gt; andThenTry(Transformer&lt;V, U&gt; var1);
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;    public abstract &lt;U&gt; Try&lt;U&gt; andThen(Function&lt;V, Try&lt;U&gt;&gt; var1);</b>
+&nbsp;
+&nbsp;    public abstract Try&lt;V&gt; orElseTry(Callable&lt;V&gt; var1);
+&nbsp;
+&nbsp;    public abstract Try&lt;V&gt; orElse(Supplier&lt;Try&lt;V&gt;&gt; var1);
+&nbsp;
+&nbsp;    public abstract V get() throws Exception;
+&nbsp;
+&nbsp;    public abstract &lt;E extends Exception&gt; V getOrThrow(Function&lt;? super Exception, E&gt; var1) throws E;
+&nbsp;
+&nbsp;    public abstract Try&lt;V&gt; ifSuccess(Consumer&lt;V&gt; var1);
+<b class="fc">&nbsp;</b>
+&nbsp;    public abstract Try&lt;V&gt; ifFailure(Consumer&lt;Exception&gt; var1);
+&nbsp;
+&nbsp;    public abstract Optional&lt;V&gt; toOptional();
+&nbsp;
+&nbsp;    private static class Success&lt;V&gt; extends Try&lt;V&gt; {
+&nbsp;        private final V value;
+&nbsp;
+&nbsp;        Success(V value) {
+&nbsp;            this.value = value;
+&nbsp;        }
+<b class="fc">&nbsp;</b>
+&nbsp;        public &lt;U&gt; Try&lt;U&gt; andThenTry(Transformer&lt;V, U&gt; transformer) {
+&nbsp;            Try.checkNotNull(transformer, &quot;transformer&quot;);
+&nbsp;            return Try.&lt;U&gt;call(() -&gt; transformer.apply(this.value));
+&nbsp;        }
+<b class="pc">&nbsp;</b>
+&nbsp;        public &lt;U&gt; Try&lt;U&gt; andThen(Function&lt;V, Try&lt;U&gt;&gt; function) {
+<b class="nc">&nbsp;            Try.checkNotNull(function, &quot;function&quot;);</b>
+&nbsp;            return Try.&lt;U&gt;of(() -&gt; (Try)function.apply(this.value));
+<b class="fc">&nbsp;        }</b>
+&nbsp;
+&nbsp;        public Try&lt;V&gt; orElseTry(Callable&lt;V&gt; action) {
+&nbsp;            return this;
+&nbsp;        }
+<b class="fc">&nbsp;</b>
+&nbsp;        public Try&lt;V&gt; orElse(Supplier&lt;Try&lt;V&gt;&gt; supplier) {
+&nbsp;            return this;
+<b class="fc">&nbsp;        }</b>
+&nbsp;
+&nbsp;        public V get() {
+&nbsp;            return this.value;
+<b class="fc">&nbsp;        }</b>
+&nbsp;
+&nbsp;        public &lt;E extends Exception&gt; V getOrThrow(Function&lt;? super Exception, E&gt; exceptionTransformer) {
+&nbsp;            return this.value;
+&nbsp;        }
+&nbsp;
+&nbsp;        public Try&lt;V&gt; ifSuccess(Consumer&lt;V&gt; valueConsumer) {
+&nbsp;            Try.checkNotNull(valueConsumer, &quot;valueConsumer&quot;);
+&nbsp;            valueConsumer.accept(this.value);
+&nbsp;            return this;
+&nbsp;        }
+&nbsp;
+&nbsp;        public Try&lt;V&gt; ifFailure(Consumer&lt;Exception&gt; causeConsumer) {
+&nbsp;            return this;
+&nbsp;        }
+&nbsp;
+&nbsp;        public Optional&lt;V&gt; toOptional() {
+&nbsp;            return Optional.ofNullable(this.value);
+&nbsp;        }
+&nbsp;
+&nbsp;        public boolean equals(Object that) {
+&nbsp;            if (this == that) {
+&nbsp;                return true;
+&nbsp;            } else {
+&nbsp;                return that != null &amp;&amp; this.getClass() == that.getClass() ? Objects.equals(this.value, ((Success)that).value) : false;
+&nbsp;            }
+&nbsp;        }
+&nbsp;
+&nbsp;        public int hashCode() {
+&nbsp;            return Objects.hash(new Object[]{this.value});
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    private static class Failure&lt;V&gt; extends Try&lt;V&gt; {
+&nbsp;        private final Exception cause;
+&nbsp;
+&nbsp;        Failure(Exception cause) {
+&nbsp;            this.cause = cause;
+&nbsp;        }
+&nbsp;
+&nbsp;        public &lt;U&gt; Try&lt;U&gt; andThenTry(Transformer&lt;V, U&gt; transformer) {
+&nbsp;            return this.&lt;U&gt;uncheckedCast();
+&nbsp;        }
+&nbsp;
+&nbsp;        public &lt;U&gt; Try&lt;U&gt; andThen(Function&lt;V, Try&lt;U&gt;&gt; function) {
+&nbsp;            return this.&lt;U&gt;uncheckedCast();
+&nbsp;        }
+&nbsp;
+&nbsp;        private &lt;U&gt; Try&lt;U&gt; uncheckedCast() {
+&nbsp;            return this;
+&nbsp;        }
+&nbsp;
+&nbsp;        public Try&lt;V&gt; orElseTry(Callable&lt;V&gt; action) {
+&nbsp;            Try.checkNotNull(action, &quot;action&quot;);
+&nbsp;            return Try.&lt;V&gt;call(action);
+&nbsp;        }
+&nbsp;
+&nbsp;        public Try&lt;V&gt; orElse(Supplier&lt;Try&lt;V&gt;&gt; supplier) {
+&nbsp;            Try.checkNotNull(supplier, &quot;supplier&quot;);
+&nbsp;            Objects.requireNonNull(supplier);
+&nbsp;            return Try.&lt;V&gt;of(supplier::get);
+&nbsp;        }
+&nbsp;
+&nbsp;        public V get() throws Exception {
+&nbsp;            throw this.cause;
+&nbsp;        }
+&nbsp;
+&nbsp;        public &lt;E extends Exception&gt; V getOrThrow(Function&lt;? super Exception, E&gt; exceptionTransformer) throws E {
+&nbsp;            Try.checkNotNull(exceptionTransformer, &quot;exceptionTransformer&quot;);
+&nbsp;            throw (Exception)exceptionTransformer.apply(this.cause);
+&nbsp;        }
+&nbsp;
+&nbsp;        public Try&lt;V&gt; ifSuccess(Consumer&lt;V&gt; valueConsumer) {
+&nbsp;            return this;
+&nbsp;        }
+&nbsp;
+&nbsp;        public Try&lt;V&gt; ifFailure(Consumer&lt;Exception&gt; causeConsumer) {
+&nbsp;            Try.checkNotNull(causeConsumer, &quot;causeConsumer&quot;);
+&nbsp;            causeConsumer.accept(this.cause);
+&nbsp;            return this;
+&nbsp;        }
+&nbsp;
+&nbsp;        public Optional&lt;V&gt; toOptional() {
+&nbsp;            return Optional.empty();
+&nbsp;        }
+&nbsp;
+&nbsp;        public boolean equals(Object that) {
+&nbsp;            if (this == that) {
+&nbsp;                return true;
+&nbsp;            } else {
+&nbsp;                return that != null &amp;&amp; this.getClass() == that.getClass() ? Objects.equals(this.cause, ((Failure)that).cause) : false;
+&nbsp;            }
+&nbsp;        }
+&nbsp;
+&nbsp;        public int hashCode() {
+&nbsp;            return Objects.hash(new Object[]{this.cause});
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    @FunctionalInterface
+&nbsp;    public interface Transformer&lt;S, T&gt; {
+&nbsp;        T apply(S var1) throws Exception;
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-06-10 19:25</div>
+</div>
+</body>
+</html>

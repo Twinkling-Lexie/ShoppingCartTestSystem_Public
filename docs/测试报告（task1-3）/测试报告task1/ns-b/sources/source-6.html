@@ -1,0 +1,210 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > ExtensionUtils</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">org.junit.jupiter.engine.descriptor</a>
+</div>
+
+<h1>Coverage Summary for Class: ExtensionUtils (org.junit.jupiter.engine.descriptor)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">ExtensionUtils</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    69.2%
+  </span>
+  <span class="absValue">
+    (9/13)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    40%
+  </span>
+  <span class="absValue">
+    (4/10)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    71.1%
+  </span>
+  <span class="absValue">
+    (27/38)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;//
+&nbsp;// Source code recreated from a .class file by IntelliJ IDEA
+&nbsp;// (powered by FernFlower decompiler)
+&nbsp;//
+&nbsp;
+&nbsp;package org.junit.jupiter.engine.descriptor;
+&nbsp;
+&nbsp;import java.lang.reflect.AnnotatedElement;
+&nbsp;import java.lang.reflect.Executable;
+&nbsp;import java.lang.reflect.Field;
+&nbsp;import java.util.Arrays;
+&nbsp;import java.util.Comparator;
+&nbsp;import java.util.List;
+&nbsp;import java.util.Objects;
+&nbsp;import java.util.concurrent.atomic.AtomicInteger;
+&nbsp;import java.util.function.Predicate;
+&nbsp;import java.util.stream.Collectors;
+&nbsp;import java.util.stream.Stream;
+&nbsp;import org.junit.jupiter.api.Order;
+&nbsp;import org.junit.jupiter.api.extension.ExtendWith;
+&nbsp;import org.junit.jupiter.api.extension.Extension;
+&nbsp;import org.junit.jupiter.api.extension.RegisterExtension;
+&nbsp;import org.junit.jupiter.engine.extension.ExtensionRegistrar;
+&nbsp;import org.junit.jupiter.engine.extension.MutableExtensionRegistry;
+&nbsp;import org.junit.platform.commons.util.AnnotationUtils;
+&nbsp;import org.junit.platform.commons.util.Preconditions;
+&nbsp;import org.junit.platform.commons.util.ReflectionUtils;
+&nbsp;import org.junit.platform.commons.util.ReflectionUtils.HierarchyTraversalMode;
+&nbsp;
+&nbsp;final class ExtensionUtils {
+&nbsp;    private static final Comparator&lt;Field&gt; orderComparator = Comparator.comparingInt(ExtensionUtils::getOrder);
+&nbsp;
+&nbsp;    private ExtensionUtils() {
+&nbsp;    }
+&nbsp;
+&nbsp;    static MutableExtensionRegistry populateNewExtensionRegistryFromExtendWithAnnotation(MutableExtensionRegistry parentRegistry, AnnotatedElement annotatedElement) {
+&nbsp;        Preconditions.notNull(parentRegistry, &quot;Parent ExtensionRegistry must not be null&quot;);
+&nbsp;        Preconditions.notNull(annotatedElement, &quot;AnnotatedElement must not be null&quot;);
+&nbsp;        return MutableExtensionRegistry.createRegistryFrom(parentRegistry, streamExtensionTypes(annotatedElement));
+&nbsp;    }
+&nbsp;
+&nbsp;    static void registerExtensionsFromFields(ExtensionRegistrar registrar, Class&lt;?&gt; clazz, Object instance) {
+&nbsp;        Preconditions.notNull(registrar, &quot;ExtensionRegistrar must not be null&quot;);
+&nbsp;        Preconditions.notNull(clazz, &quot;Class must not be null&quot;);
+&nbsp;        Predicate&lt;Field&gt; predicate = instance == null ? ReflectionUtils::isStatic : ReflectionUtils::isNotStatic;
+&nbsp;        ReflectionUtils.findFields(clazz, predicate, HierarchyTraversalMode.TOP_DOWN).stream().sorted(orderComparator).forEach((field) -&gt; {
+&nbsp;            List&lt;Class&lt;? extends Extension&gt;&gt; extensionTypes = (List)streamExtensionTypes(field).collect(Collectors.toList());
+&nbsp;            boolean isExtendWithPresent = !extensionTypes.isEmpty();
+&nbsp;            boolean isRegisterExtensionPresent = AnnotationUtils.isAnnotated(field, RegisterExtension.class);
+&nbsp;            if (isExtendWithPresent) {
+&nbsp;                Objects.requireNonNull(registrar);
+&nbsp;                extensionTypes.forEach(registrar::registerExtension);
+&nbsp;            }
+&nbsp;
+&nbsp;            if (isRegisterExtensionPresent) {
+&nbsp;                ReflectionUtils.tryToReadFieldValue(field, instance).ifSuccess((value) -&gt; {
+&nbsp;                    Preconditions.condition(value instanceof Extension, () -&gt; String.format(&quot;Failed to register extension via @RegisterExtension field [%s]: field value&#39;s type [%s] must implement an [%s] API.&quot;, field, value != null ? value.getClass().getName() : null, Extension.class.getName()));
+&nbsp;                    if (isExtendWithPresent) {
+&nbsp;                        Class&lt;?&gt; valueType = value.getClass();
+&nbsp;                        extensionTypes.forEach((extensionType) -&gt; Preconditions.condition(!extensionType.equals(valueType), () -&gt; String.format(&quot;Failed to register extension via field [%s]. The field registers an extension of type [%s] via @RegisterExtension and @ExtendWith, but only one registration of a given extension type is permitted.&quot;, field, valueType.getName())));
+&nbsp;                    }
+&nbsp;
+&nbsp;                    registrar.registerExtension((Extension)value, field);
+&nbsp;                });
+&nbsp;            }
+&nbsp;
+&nbsp;        });
+&nbsp;    }
+&nbsp;
+&nbsp;    static void registerExtensionsFromConstructorParameters(ExtensionRegistrar registrar, Class&lt;?&gt; clazz) {
+<b class="fc">&nbsp;        registerExtensionsFromExecutableParameters(registrar, ReflectionUtils.getDeclaredConstructor(clazz));</b>
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+<b class="fc">&nbsp;    static void registerExtensionsFromExecutableParameters(ExtensionRegistrar registrar, Executable executable) {</b>
+&nbsp;        Preconditions.notNull(registrar, &quot;ExtensionRegistrar must not be null&quot;);
+&nbsp;        Preconditions.notNull(executable, &quot;Executable must not be null&quot;);
+&nbsp;        AtomicInteger index = new AtomicInteger();
+&nbsp;        Stream var10000 = Arrays.stream(executable.getParameters()).map((parameter) -&gt; AnnotationUtils.findRepeatableAnnotations(parameter, index.getAndIncrement(), ExtendWith.class)).flatMap(ExtensionUtils::streamExtensionTypes);
+&nbsp;        Objects.requireNonNull(registrar);
+&nbsp;        var10000.forEach(registrar::registerExtension);
+&nbsp;    }
+&nbsp;
+&nbsp;    private static Stream&lt;Class&lt;? extends Extension&gt;&gt; streamExtensionTypes(AnnotatedElement annotatedElement) {
+&nbsp;        return streamExtensionTypes(AnnotationUtils.findRepeatableAnnotations(annotatedElement, ExtendWith.class));
+&nbsp;    }
+&nbsp;
+&nbsp;    private static Stream&lt;Class&lt;? extends Extension&gt;&gt; streamExtensionTypes(List&lt;ExtendWith&gt; extendWithAnnotations) {
+&nbsp;        return extendWithAnnotations.stream().map(ExtendWith::value).flatMap(Arrays::stream);
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    private static int getOrder(Field field) {</b>
+<b class="fc">&nbsp;        return (Integer)AnnotationUtils.findAnnotation(field, Order.class).map(Order::value).orElse(1073741823);</b>
+&nbsp;    }
+<b class="fc">&nbsp;}</b>
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-06-10 17:04</div>
+</div>
+</body>
+</html>

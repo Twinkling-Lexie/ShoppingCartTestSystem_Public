@@ -1,0 +1,285 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > EngineDiscoveryRequestResolver</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">org.junit.platform.engine.support.discovery</a>
+</div>
+
+<h1>Coverage Summary for Class: EngineDiscoveryRequestResolver (org.junit.platform.engine.support.discovery)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">EngineDiscoveryRequestResolver</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (5/5)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (12/12)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">EngineDiscoveryRequestResolver$Builder</td>
+<td class="coverageStat">
+  <span class="percent">
+    87.5%
+  </span>
+  <span class="absValue">
+    (7/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    85.7%
+  </span>
+  <span class="absValue">
+    (12/14)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">EngineDiscoveryRequestResolver$DefaultInitializationContext</td>
+<td class="coverageStat">
+  <span class="percent">
+    80%
+  </span>
+  <span class="absValue">
+    (4/5)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    90.9%
+  </span>
+  <span class="absValue">
+    (10/11)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">EngineDiscoveryRequestResolver$InitializationContext</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    88.9%
+  </span>
+  <span class="absValue">
+    (16/18)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    91.9%
+  </span>
+  <span class="absValue">
+    (34/37)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;//
+&nbsp;// Source code recreated from a .class file by IntelliJ IDEA
+&nbsp;// (powered by FernFlower decompiler)
+&nbsp;//
+&nbsp;
+&nbsp;package org.junit.platform.engine.support.discovery;
+&nbsp;
+&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.List;
+&nbsp;import java.util.function.Function;
+&nbsp;import java.util.function.Predicate;
+&nbsp;import java.util.stream.Collectors;
+&nbsp;import org.apiguardian.api.API;
+&nbsp;import org.apiguardian.api.API.Status;
+&nbsp;import org.junit.platform.commons.util.Preconditions;
+&nbsp;import org.junit.platform.engine.DiscoveryFilter;
+&nbsp;import org.junit.platform.engine.EngineDiscoveryRequest;
+&nbsp;import org.junit.platform.engine.Filter;
+&nbsp;import org.junit.platform.engine.TestDescriptor;
+&nbsp;import org.junit.platform.engine.discovery.ClassNameFilter;
+&nbsp;import org.junit.platform.engine.discovery.PackageNameFilter;
+&nbsp;
+&nbsp;@API(
+&nbsp;    status = Status.EXPERIMENTAL,
+&nbsp;    since = &quot;1.5&quot;
+&nbsp;)
+&nbsp;public class EngineDiscoveryRequestResolver&lt;T extends TestDescriptor&gt; {
+&nbsp;    private final List&lt;Function&lt;InitializationContext&lt;T&gt;, SelectorResolver&gt;&gt; resolverCreators;
+&nbsp;    private final List&lt;Function&lt;InitializationContext&lt;T&gt;, TestDescriptor.Visitor&gt;&gt; visitorCreators;
+&nbsp;
+&nbsp;    private EngineDiscoveryRequestResolver(List&lt;Function&lt;InitializationContext&lt;T&gt;, SelectorResolver&gt;&gt; resolverCreators, List&lt;Function&lt;InitializationContext&lt;T&gt;, TestDescriptor.Visitor&gt;&gt; visitorCreators) {
+&nbsp;        this.resolverCreators = new ArrayList(resolverCreators);
+&nbsp;        this.visitorCreators = new ArrayList(visitorCreators);
+&nbsp;    }
+&nbsp;
+&nbsp;    public void resolve(EngineDiscoveryRequest request, T engineDescriptor) {
+&nbsp;        Preconditions.notNull(request, &quot;request must not be null&quot;);
+&nbsp;        Preconditions.notNull(engineDescriptor, &quot;engineDescriptor must not be null&quot;);
+&nbsp;        InitializationContext&lt;T&gt; initializationContext = new DefaultInitializationContext&lt;T&gt;(request, engineDescriptor);
+&nbsp;        List&lt;SelectorResolver&gt; resolvers = this.&lt;SelectorResolver&gt;instantiate(this.resolverCreators, initializationContext);
+&nbsp;        List&lt;TestDescriptor.Visitor&gt; visitors = this.&lt;TestDescriptor.Visitor&gt;instantiate(this.visitorCreators, initializationContext);
+&nbsp;        (new EngineDiscoveryRequestResolution(request, engineDescriptor, resolvers, visitors)).run();
+&nbsp;    }
+&nbsp;
+&nbsp;    private &lt;R&gt; List&lt;R&gt; instantiate(List&lt;Function&lt;InitializationContext&lt;T&gt;, R&gt;&gt; creators, InitializationContext&lt;T&gt; context) {
+&nbsp;        return (List)creators.stream().map((creator) -&gt; creator.apply(context)).collect(Collectors.toCollection(ArrayList::new));
+&nbsp;    }
+&nbsp;
+&nbsp;    public static &lt;T extends TestDescriptor&gt; Builder&lt;T&gt; builder() {
+&nbsp;        return new Builder&lt;T&gt;();
+&nbsp;    }
+<b class="fc">&nbsp;</b>
+&nbsp;    @API(
+&nbsp;        status = Status.EXPERIMENTAL,
+&nbsp;        since = &quot;1.5&quot;
+&nbsp;    )
+&nbsp;    public static class Builder&lt;T extends TestDescriptor&gt; {
+<b class="fc">&nbsp;        private final List&lt;Function&lt;InitializationContext&lt;T&gt;, SelectorResolver&gt;&gt; resolverCreators;</b>
+<b class="fc">&nbsp;        private final List&lt;Function&lt;InitializationContext&lt;T&gt;, TestDescriptor.Visitor&gt;&gt; visitorCreators;</b>
+<b class="fc">&nbsp;</b>
+&nbsp;        private Builder() {
+&nbsp;            this.resolverCreators = new ArrayList();
+&nbsp;            this.visitorCreators = new ArrayList();
+&nbsp;        }
+&nbsp;
+&nbsp;        public Builder&lt;T&gt; addClassContainerSelectorResolver(Predicate&lt;Class&lt;?&gt;&gt; classFilter) {
+&nbsp;            Preconditions.notNull(classFilter, &quot;classFilter must not be null&quot;);
+&nbsp;            return this.addSelectorResolver((Function)((context) -&gt; new ClassContainerSelectorResolver(classFilter, context.getClassNameFilter())));
+&nbsp;        }
+&nbsp;
+&nbsp;        public Builder&lt;T&gt; addSelectorResolver(SelectorResolver resolver) {
+&nbsp;            Preconditions.notNull(resolver, &quot;resolver must not be null&quot;);
+&nbsp;            return this.addSelectorResolver((Function)((context) -&gt; resolver));
+&nbsp;        }
+&nbsp;
+&nbsp;        public Builder&lt;T&gt; addSelectorResolver(Function&lt;InitializationContext&lt;T&gt;, SelectorResolver&gt; resolverCreator) {
+&nbsp;            this.resolverCreators.add(resolverCreator);
+&nbsp;            return this;
+&nbsp;        }
+&nbsp;
+&nbsp;        public Builder&lt;T&gt; addTestDescriptorVisitor(Function&lt;InitializationContext&lt;T&gt;, TestDescriptor.Visitor&gt; visitorCreator) {
+&nbsp;            this.visitorCreators.add(visitorCreator);
+&nbsp;            return this;
+&nbsp;        }
+&nbsp;
+&nbsp;        public EngineDiscoveryRequestResolver&lt;T&gt; build() {
+&nbsp;            return new EngineDiscoveryRequestResolver&lt;T&gt;(this.resolverCreators, this.visitorCreators);
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    private static class DefaultInitializationContext&lt;T extends TestDescriptor&gt; implements InitializationContext&lt;T&gt; {
+&nbsp;        private final EngineDiscoveryRequest request;
+&nbsp;        private final T engineDescriptor;
+&nbsp;        private final Predicate&lt;String&gt; classNameFilter;
+&nbsp;
+&nbsp;        DefaultInitializationContext(EngineDiscoveryRequest request, T engineDescriptor) {
+&nbsp;            this.request = request;
+&nbsp;            this.engineDescriptor = engineDescriptor;
+&nbsp;            this.classNameFilter = this.buildClassNamePredicate(request);
+&nbsp;        }
+&nbsp;
+&nbsp;        private Predicate&lt;String&gt; buildClassNamePredicate(EngineDiscoveryRequest request) {
+&nbsp;            List&lt;DiscoveryFilter&lt;String&gt;&gt; filters = new ArrayList();
+&nbsp;            filters.addAll(request.getFiltersByType(ClassNameFilter.class));
+&nbsp;            filters.addAll(request.getFiltersByType(PackageNameFilter.class));
+&nbsp;            return Filter.composeFilters(filters).toPredicate();
+&nbsp;        }
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;        public EngineDiscoveryRequest getDiscoveryRequest() {</b>
+<b class="fc">&nbsp;            return this.request;</b>
+<b class="fc">&nbsp;        }</b>
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;        public T getEngineDescriptor() {</b>
+&nbsp;            return this.engineDescriptor;
+&nbsp;        }
+&nbsp;
+&nbsp;        public Predicate&lt;String&gt; getClassNameFilter() {
+<b class="fc">&nbsp;            return this.classNameFilter;</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.EXPERIMENTAL,
+&nbsp;        since = &quot;1.5&quot;
+&nbsp;    )
+&nbsp;    public interface InitializationContext&lt;T extends TestDescriptor&gt; {
+&nbsp;        EngineDiscoveryRequest getDiscoveryRequest();
+<b class="fc">&nbsp;</b>
+&nbsp;        T getEngineDescriptor();
+&nbsp;
+&nbsp;        Predicate&lt;String&gt; getClassNameFilter();
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-06-10 17:04</div>
+</div>
+</body>
+</html>

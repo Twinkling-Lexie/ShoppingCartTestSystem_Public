@@ -1,0 +1,187 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > DefaultJupiterConfiguration</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">org.junit.jupiter.engine.config</a>
+</div>
+
+<h1>Coverage Summary for Class: DefaultJupiterConfiguration (org.junit.jupiter.engine.config)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">DefaultJupiterConfiguration</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    76.9%
+  </span>
+  <span class="absValue">
+    (10/13)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    81%
+  </span>
+  <span class="absValue">
+    (17/21)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;//
+&nbsp;// Source code recreated from a .class file by IntelliJ IDEA
+&nbsp;// (powered by FernFlower decompiler)
+&nbsp;//
+&nbsp;
+&nbsp;package org.junit.jupiter.engine.config;
+&nbsp;
+&nbsp;import java.util.Optional;
+&nbsp;import java.util.function.Function;
+&nbsp;import java.util.function.Predicate;
+&nbsp;import org.apiguardian.api.API;
+&nbsp;import org.apiguardian.api.API.Status;
+&nbsp;import org.junit.jupiter.api.ClassOrderer;
+&nbsp;import org.junit.jupiter.api.DisplayNameGenerator;
+&nbsp;import org.junit.jupiter.api.MethodOrderer;
+&nbsp;import org.junit.jupiter.api.TestInstance;
+&nbsp;import org.junit.jupiter.api.TestInstance.Lifecycle;
+&nbsp;import org.junit.jupiter.api.extension.ExecutionCondition;
+&nbsp;import org.junit.jupiter.api.parallel.ExecutionMode;
+&nbsp;import org.junit.platform.commons.util.ClassNamePatternFilterUtils;
+&nbsp;import org.junit.platform.commons.util.Preconditions;
+&nbsp;import org.junit.platform.engine.ConfigurationParameters;
+&nbsp;
+&nbsp;@API(
+&nbsp;    status = Status.INTERNAL,
+&nbsp;    since = &quot;5.4&quot;
+&nbsp;)
+&nbsp;public class DefaultJupiterConfiguration implements JupiterConfiguration {
+&nbsp;    private static final EnumConfigurationParameterConverter&lt;ExecutionMode&gt; executionModeConverter = new EnumConfigurationParameterConverter(ExecutionMode.class, &quot;parallel execution mode&quot;);
+&nbsp;    private static final EnumConfigurationParameterConverter&lt;TestInstance.Lifecycle&gt; lifecycleConverter = new EnumConfigurationParameterConverter(TestInstance.Lifecycle.class, &quot;test instance lifecycle mode&quot;);
+&nbsp;    private static final InstantiatingConfigurationParameterConverter&lt;DisplayNameGenerator&gt; displayNameGeneratorConverter = new InstantiatingConfigurationParameterConverter(DisplayNameGenerator.class, &quot;display name generator&quot;);
+&nbsp;    private static final InstantiatingConfigurationParameterConverter&lt;MethodOrderer&gt; methodOrdererConverter = new InstantiatingConfigurationParameterConverter(MethodOrderer.class, &quot;method orderer&quot;);
+&nbsp;    private static final InstantiatingConfigurationParameterConverter&lt;ClassOrderer&gt; classOrdererConverter = new InstantiatingConfigurationParameterConverter(ClassOrderer.class, &quot;class orderer&quot;);
+&nbsp;    private final ConfigurationParameters configurationParameters;
+&nbsp;
+&nbsp;    public DefaultJupiterConfiguration(ConfigurationParameters configurationParameters) {
+&nbsp;        this.configurationParameters = (ConfigurationParameters)Preconditions.notNull(configurationParameters, &quot;ConfigurationParameters must not be null&quot;);
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public Optional&lt;String&gt; getRawConfigurationParameter(String key) {
+<b class="fc">&nbsp;        return this.configurationParameters.get(key);</b>
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    public &lt;T&gt; Optional&lt;T&gt; getRawConfigurationParameter(String key, Function&lt;String, T&gt; transformer) {</b>
+&nbsp;        return this.configurationParameters.get(key, transformer);
+&nbsp;    }
+<b class="fc">&nbsp;</b>
+&nbsp;    public boolean isParallelExecutionEnabled() {
+&nbsp;        return (Boolean)this.configurationParameters.getBoolean(&quot;junit.jupiter.execution.parallel.enabled&quot;).orElse(false);
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public boolean isExtensionAutoDetectionEnabled() {
+&nbsp;        return (Boolean)this.configurationParameters.getBoolean(&quot;junit.jupiter.extensions.autodetection.enabled&quot;).orElse(false);
+&nbsp;    }
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;    public ExecutionMode getDefaultExecutionMode() {</b>
+&nbsp;        return (ExecutionMode)executionModeConverter.get(this.configurationParameters, &quot;junit.jupiter.execution.parallel.mode.default&quot;, ExecutionMode.SAME_THREAD);
+&nbsp;    }
+&nbsp;
+&nbsp;    public ExecutionMode getDefaultClassesExecutionMode() {
+&nbsp;        return (ExecutionMode)executionModeConverter.get(this.configurationParameters, &quot;junit.jupiter.execution.parallel.mode.classes.default&quot;, this.getDefaultExecutionMode());
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public TestInstance.Lifecycle getDefaultTestInstanceLifecycle() {
+&nbsp;        return (TestInstance.Lifecycle)lifecycleConverter.get(this.configurationParameters, &quot;junit.jupiter.testinstance.lifecycle.default&quot;, Lifecycle.PER_METHOD);
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+&nbsp;    public Predicate&lt;ExecutionCondition&gt; getExecutionConditionFilter() {
+&nbsp;        return ClassNamePatternFilterUtils.excludeMatchingClasses((String)this.configurationParameters.get(&quot;junit.jupiter.conditions.deactivate&quot;).orElse((Object)null));
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    public DisplayNameGenerator getDefaultDisplayNameGenerator() {</b>
+&nbsp;        return (DisplayNameGenerator)displayNameGeneratorConverter.get(this.configurationParameters, &quot;junit.jupiter.displayname.generator.default&quot;).orElseGet(() -&gt; DisplayNameGenerator.getDisplayNameGenerator(DisplayNameGenerator.Standard.class));
+&nbsp;    }
+&nbsp;
+&nbsp;    public Optional&lt;MethodOrderer&gt; getDefaultTestMethodOrderer() {
+<b class="fc">&nbsp;        return methodOrdererConverter.get(this.configurationParameters, &quot;junit.jupiter.testmethod.order.default&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public Optional&lt;ClassOrderer&gt; getDefaultTestClassOrderer() {
+&nbsp;        return classOrdererConverter.get(this.configurationParameters, &quot;junit.jupiter.testclass.order.default&quot;);
+<b class="nc">&nbsp;    }</b>
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-06-10 21:54</div>
+</div>
+</body>
+</html>

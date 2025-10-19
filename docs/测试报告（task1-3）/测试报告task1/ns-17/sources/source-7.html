@@ -1,0 +1,189 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > FileSelector</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">org.junit.platform.engine.discovery</a>
+</div>
+
+<h1>Coverage Summary for Class: FileSelector (org.junit.platform.engine.discovery)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">FileSelector</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/15)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;//
+&nbsp;// Source code recreated from a .class file by IntelliJ IDEA
+&nbsp;// (powered by FernFlower decompiler)
+&nbsp;//
+&nbsp;
+&nbsp;package org.junit.platform.engine.discovery;
+&nbsp;
+&nbsp;import java.io.File;
+&nbsp;import java.nio.file.Path;
+&nbsp;import java.nio.file.Paths;
+&nbsp;import java.util.Objects;
+&nbsp;import java.util.Optional;
+&nbsp;import org.apiguardian.api.API;
+&nbsp;import org.apiguardian.api.API.Status;
+&nbsp;import org.junit.platform.commons.util.ToStringBuilder;
+&nbsp;import org.junit.platform.engine.DiscoverySelector;
+&nbsp;
+&nbsp;@API(
+&nbsp;    status = Status.STABLE,
+&nbsp;    since = &quot;1.0&quot;
+&nbsp;)
+&nbsp;public class FileSelector implements DiscoverySelector {
+&nbsp;    private final String path;
+&nbsp;    private final FilePosition position;
+&nbsp;
+&nbsp;    FileSelector(String path, FilePosition position) {
+&nbsp;        this.path = path;
+&nbsp;        this.position = position;
+&nbsp;    }
+&nbsp;
+&nbsp;    public File getFile() {
+&nbsp;        return new File(this.path);
+&nbsp;    }
+&nbsp;
+&nbsp;    public Path getPath() {
+&nbsp;        return Paths.get(this.path);
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getRawPath() {
+&nbsp;        return this.path;
+&nbsp;    }
+&nbsp;
+&nbsp;    public Optional&lt;FilePosition&gt; getPosition() {
+&nbsp;        return Optional.ofNullable(this.position);
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    @API(</b>
+<b class="nc">&nbsp;        status = Status.STABLE,</b>
+<b class="nc">&nbsp;        since = &quot;1.3&quot;</b>
+&nbsp;    )
+&nbsp;    public boolean equals(Object o) {
+&nbsp;        if (this == o) {
+&nbsp;            return true;
+&nbsp;        } else if (o != null &amp;&amp; this.getClass() == o.getClass()) {
+&nbsp;            FileSelector that = (FileSelector)o;
+&nbsp;            return Objects.equals(this.path, that.path) &amp;&amp; Objects.equals(this.position, that.position);
+&nbsp;        } else {
+&nbsp;            return false;
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;1.3&quot;
+&nbsp;    )
+&nbsp;    public int hashCode() {
+&nbsp;        return Objects.hash(new Object[]{this.path, this.position});
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    public String toString() {</b>
+&nbsp;        return (new ToStringBuilder(this)).append(&quot;path&quot;, this.path).append(&quot;position&quot;, this.position).toString();
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-06-10 17:04</div>
+</div>
+</body>
+</html>

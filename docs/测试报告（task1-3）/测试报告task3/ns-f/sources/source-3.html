@@ -1,0 +1,255 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > MutableExtensionRegistry</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">org.junit.jupiter.engine.extension</a>
+</div>
+
+<h1>Coverage Summary for Class: MutableExtensionRegistry (org.junit.jupiter.engine.extension)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">MutableExtensionRegistry</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (9/18)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    18.8%
+  </span>
+  <span class="absValue">
+    (3/16)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    57.4%
+  </span>
+  <span class="absValue">
+    (27/47)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;//
+&nbsp;// Source code recreated from a .class file by IntelliJ IDEA
+&nbsp;// (powered by FernFlower decompiler)
+&nbsp;//
+&nbsp;
+&nbsp;package org.junit.jupiter.engine.extension;
+&nbsp;
+&nbsp;import java.lang.reflect.Member;
+&nbsp;import java.lang.reflect.Method;
+&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.Arrays;
+&nbsp;import java.util.Collections;
+&nbsp;import java.util.LinkedHashSet;
+&nbsp;import java.util.List;
+&nbsp;import java.util.Objects;
+&nbsp;import java.util.ServiceLoader;
+&nbsp;import java.util.Set;
+&nbsp;import java.util.stream.Stream;
+&nbsp;import org.apiguardian.api.API;
+&nbsp;import org.apiguardian.api.API.Status;
+&nbsp;import org.junit.jupiter.api.extension.Extension;
+&nbsp;import org.junit.jupiter.engine.config.JupiterConfiguration;
+&nbsp;import org.junit.platform.commons.logging.Logger;
+&nbsp;import org.junit.platform.commons.logging.LoggerFactory;
+&nbsp;import org.junit.platform.commons.util.ClassLoaderUtils;
+&nbsp;import org.junit.platform.commons.util.Preconditions;
+&nbsp;import org.junit.platform.commons.util.ReflectionUtils;
+&nbsp;
+&nbsp;@API(
+&nbsp;    status = Status.INTERNAL,
+&nbsp;    since = &quot;5.5&quot;
+&nbsp;)
+&nbsp;public class MutableExtensionRegistry implements ExtensionRegistry, ExtensionRegistrar {
+&nbsp;    private static final Logger logger = LoggerFactory.getLogger(MutableExtensionRegistry.class);
+&nbsp;    private static final List&lt;Extension&gt; DEFAULT_EXTENSIONS = Collections.unmodifiableList(Arrays.asList(new DisabledCondition(), new TempDirectory(), new TimeoutExtension(), new RepeatedTestExtension(), new TestInfoParameterResolver(), new TestReporterParameterResolver()));
+&nbsp;    private final MutableExtensionRegistry parent;
+&nbsp;    private final Set&lt;Class&lt;? extends Extension&gt;&gt; registeredExtensionTypes = new LinkedHashSet();
+&nbsp;    private final List&lt;Extension&gt; registeredExtensions = new ArrayList();
+&nbsp;
+&nbsp;    public static MutableExtensionRegistry createRegistryWithDefaultExtensions(JupiterConfiguration configuration) {
+&nbsp;        MutableExtensionRegistry extensionRegistry = new MutableExtensionRegistry((MutableExtensionRegistry)null);
+&nbsp;        List var10000 = DEFAULT_EXTENSIONS;
+&nbsp;        Objects.requireNonNull(extensionRegistry);
+&nbsp;        var10000.forEach(extensionRegistry::registerDefaultExtension);
+&nbsp;        if (configuration.isExtensionAutoDetectionEnabled()) {
+&nbsp;            registerAutoDetectedExtensions(extensionRegistry);
+&nbsp;        }
+<b class="fc">&nbsp;</b>
+&nbsp;        return extensionRegistry;
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    private static void registerAutoDetectedExtensions(MutableExtensionRegistry extensionRegistry) {
+&nbsp;        ServiceLoader var10000 = ServiceLoader.load(Extension.class, ClassLoaderUtils.getDefaultClassLoader());
+&nbsp;        Objects.requireNonNull(extensionRegistry);
+&nbsp;        var10000.forEach(extensionRegistry::registerAutoDetectedExtension);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static MutableExtensionRegistry createRegistryFrom(MutableExtensionRegistry parentRegistry, Stream&lt;Class&lt;? extends Extension&gt;&gt; extensionTypes) {
+&nbsp;        Preconditions.notNull(parentRegistry, &quot;parentRegistry must not be null&quot;);
+&nbsp;        MutableExtensionRegistry registry = new MutableExtensionRegistry(parentRegistry);
+&nbsp;        Objects.requireNonNull(registry);
+&nbsp;        extensionTypes.forEach(registry::registerExtension);
+&nbsp;        return registry;
+&nbsp;    }
+&nbsp;
+&nbsp;    private MutableExtensionRegistry(MutableExtensionRegistry parent) {
+&nbsp;        this.parent = parent;
+&nbsp;    }
+&nbsp;
+&nbsp;    public &lt;E extends Extension&gt; Stream&lt;E&gt; stream(Class&lt;E&gt; extensionType) {
+&nbsp;        return this.parent == null ? this.streamLocal(extensionType) : Stream.concat(this.parent.stream(extensionType), this.streamLocal(extensionType));
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+<b class="fc">&nbsp;    private &lt;E extends Extension&gt; Stream&lt;E&gt; streamLocal(Class&lt;E&gt; extensionType) {</b>
+&nbsp;        Stream var10000 = this.registeredExtensions.stream();
+<b class="pc">&nbsp;        Objects.requireNonNull(extensionType);</b>
+<b class="nc">&nbsp;        var10000 = var10000.filter(extensionType::isInstance);</b>
+&nbsp;        Objects.requireNonNull(extensionType);
+&nbsp;        return var10000.map(extensionType::cast);
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public void registerExtension(Class&lt;? extends Extension&gt; extensionType) {
+&nbsp;        if (!this.isAlreadyRegistered(extensionType)) {
+<b class="nc">&nbsp;            this.registerLocalExtension((Extension)ReflectionUtils.newInstance(extensionType, new Object[0]));</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;    private boolean isAlreadyRegistered(Class&lt;? extends Extension&gt; extensionType) {
+&nbsp;        return this.registeredExtensionTypes.contains(extensionType) || this.parent != null &amp;&amp; this.parent.isAlreadyRegistered(extensionType);
+&nbsp;    }
+&nbsp;
+&nbsp;    public void registerExtension(Extension extension, Object source) {
+&nbsp;        Preconditions.notNull(source, &quot;source must not be null&quot;);
+&nbsp;        this.registerExtension(&quot;local&quot;, extension, source);
+&nbsp;    }
+&nbsp;
+&nbsp;    public void registerSyntheticExtension(Extension extension, Object source) {
+&nbsp;        this.registerExtension(&quot;synthetic&quot;, extension, source);
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+<b class="fc">&nbsp;    private void registerDefaultExtension(Extension extension) {</b>
+<b class="fc">&nbsp;        this.registerExtension(&quot;default&quot;, extension);</b>
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    private void registerAutoDetectedExtension(Extension extension) {
+&nbsp;        this.registerExtension(&quot;auto-detected&quot;, extension);
+&nbsp;    }
+<b class="fc">&nbsp;</b>
+&nbsp;    private void registerLocalExtension(Extension extension) {
+<b class="fc">&nbsp;        this.registerExtension(&quot;local&quot;, extension);</b>
+&nbsp;    }
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;    private void registerExtension(String category, Extension extension) {</b>
+&nbsp;        this.registerExtension(category, extension, (Object)null);
+&nbsp;    }
+&nbsp;
+&nbsp;    private void registerExtension(String category, Extension extension, Object source) {
+<b class="fc">&nbsp;        Preconditions.notBlank(category, &quot;category must not be null or blank&quot;);</b>
+<b class="fc">&nbsp;        Preconditions.notNull(extension, &quot;Extension must not be null&quot;);</b>
+&nbsp;        logger.trace(() -&gt; String.format(&quot;Registering %s extension [%s]%s&quot;, category, extension, this.buildSourceInfo(source)));
+<b class="fc">&nbsp;        this.registeredExtensions.add(extension);</b>
+&nbsp;        this.registeredExtensionTypes.add(extension.getClass());
+&nbsp;    }
+&nbsp;
+&nbsp;    private String buildSourceInfo(Object source) {
+&nbsp;        if (source == null) {
+&nbsp;            return &quot;&quot;;
+&nbsp;        } else {
+&nbsp;            if (source instanceof Member) {
+&nbsp;                Member member = (Member)source;
+&nbsp;                Object type = member instanceof Method ? &quot;method&quot; : &quot;field&quot;;
+&nbsp;                source = String.format(&quot;%s %s.%s&quot;, type, member.getDeclaringClass().getName(), member.getName());
+&nbsp;            }
+&nbsp;
+<b class="fc">&nbsp;            return &quot; from source [&quot; + source + &quot;]&quot;;</b>
+<b class="fc">&nbsp;        }</b>
+<b class="fc">&nbsp;    }</b>
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-06-10 21:54</div>
+</div>
+</body>
+</html>

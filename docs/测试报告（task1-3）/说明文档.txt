@@ -1,0 +1,10 @@
+请注意：
+1.ShoppingCartTestSystem.zip为设计的测试程序和测试用例的打包文件。
+
+2.Task1，Task2，Task3是分别对ShoppingCartCalculator的类建立的测试用例。
+
+因此文件中定义的其他类或接口覆盖并没有特别进行测试，
+主要关心对ShoppingCartCalculator类的测试。
+
+对ShoppingCartCalculator的类覆盖率、方法覆盖率、代码行覆盖率和分支覆盖率均可达到100%。
+

@@ -1,0 +1,289 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > JupiterTestDescriptor</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">org.junit.jupiter.engine.descriptor</a>
+</div>
+
+<h1>Coverage Summary for Class: JupiterTestDescriptor (org.junit.jupiter.engine.descriptor)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">JupiterTestDescriptor</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    43.8%
+  </span>
+  <span class="absValue">
+    (7/16)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    5%
+  </span>
+  <span class="absValue">
+    (1/20)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    33.3%
+  </span>
+  <span class="absValue">
+    (19/57)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;//
+&nbsp;// Source code recreated from a .class file by IntelliJ IDEA
+&nbsp;// (powered by FernFlower decompiler)
+&nbsp;//
+&nbsp;
+&nbsp;package org.junit.jupiter.engine.descriptor;
+&nbsp;
+&nbsp;import java.lang.reflect.AnnotatedElement;
+&nbsp;import java.util.Collections;
+&nbsp;import java.util.LinkedHashSet;
+&nbsp;import java.util.List;
+&nbsp;import java.util.Optional;
+&nbsp;import java.util.Set;
+&nbsp;import java.util.function.Supplier;
+&nbsp;import java.util.stream.Collectors;
+&nbsp;import org.apiguardian.api.API;
+&nbsp;import org.apiguardian.api.API.Status;
+&nbsp;import org.junit.jupiter.api.Tag;
+&nbsp;import org.junit.jupiter.api.extension.ConditionEvaluationResult;
+&nbsp;import org.junit.jupiter.api.extension.Extension;
+&nbsp;import org.junit.jupiter.api.parallel.Execution;
+&nbsp;import org.junit.jupiter.api.parallel.ExecutionMode;
+&nbsp;import org.junit.jupiter.api.parallel.ResourceAccessMode;
+&nbsp;import org.junit.jupiter.api.parallel.ResourceLock;
+&nbsp;import org.junit.jupiter.engine.config.JupiterConfiguration;
+&nbsp;import org.junit.jupiter.engine.execution.ConditionEvaluator;
+&nbsp;import org.junit.jupiter.engine.execution.JupiterEngineExecutionContext;
+&nbsp;import org.junit.jupiter.engine.extension.ExtensionRegistry;
+&nbsp;import org.junit.platform.commons.JUnitException;
+&nbsp;import org.junit.platform.commons.logging.Logger;
+&nbsp;import org.junit.platform.commons.logging.LoggerFactory;
+&nbsp;import org.junit.platform.commons.util.AnnotationUtils;
+&nbsp;import org.junit.platform.commons.util.ExceptionUtils;
+&nbsp;import org.junit.platform.commons.util.UnrecoverableExceptions;
+&nbsp;import org.junit.platform.engine.TestDescriptor;
+&nbsp;import org.junit.platform.engine.TestSource;
+&nbsp;import org.junit.platform.engine.TestTag;
+&nbsp;import org.junit.platform.engine.UniqueId;
+&nbsp;import org.junit.platform.engine.support.descriptor.AbstractTestDescriptor;
+&nbsp;import org.junit.platform.engine.support.hierarchical.ExclusiveResource;
+&nbsp;import org.junit.platform.engine.support.hierarchical.Node;
+&nbsp;import org.junit.platform.engine.support.hierarchical.ExclusiveResource.LockMode;
+&nbsp;import org.junit.platform.engine.support.hierarchical.Node.SkipResult;
+&nbsp;
+&nbsp;@API(
+&nbsp;    status = Status.INTERNAL,
+&nbsp;    since = &quot;5.0&quot;
+&nbsp;)
+&nbsp;public abstract class JupiterTestDescriptor extends AbstractTestDescriptor implements Node&lt;JupiterEngineExecutionContext&gt; {
+&nbsp;    private static final Logger logger = LoggerFactory.getLogger(JupiterTestDescriptor.class);
+&nbsp;    private static final ConditionEvaluator conditionEvaluator = new ConditionEvaluator();
+&nbsp;    final JupiterConfiguration configuration;
+&nbsp;
+&nbsp;    JupiterTestDescriptor(UniqueId uniqueId, AnnotatedElement element, Supplier&lt;String&gt; displayNameSupplier, TestSource source, JupiterConfiguration configuration) {
+&nbsp;        this(uniqueId, DisplayNameUtils.determineDisplayName(element, displayNameSupplier), source, configuration);
+&nbsp;    }
+&nbsp;
+&nbsp;    JupiterTestDescriptor(UniqueId uniqueId, String displayName, TestSource source, JupiterConfiguration configuration) {
+&nbsp;        super(uniqueId, displayName, source);
+&nbsp;        this.configuration = configuration;
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+<b class="fc">&nbsp;    static Set&lt;TestTag&gt; getTags(AnnotatedElement element) {</b>
+&nbsp;        return (Set)AnnotationUtils.findRepeatableAnnotations(element, Tag.class).stream().map(Tag::value).filter((tag) -&gt; {
+&nbsp;            boolean isValid = TestTag.isValid(tag);
+&nbsp;            if (!isValid) {
+&nbsp;                logger.warn(() -&gt; String.format(&quot;Configuration error: invalid tag syntax in @Tag(\&quot;%s\&quot;) declaration on [%s]. Tag will be ignored.&quot;, tag, element));
+&nbsp;            }
+<b class="fc">&nbsp;</b>
+&nbsp;            return isValid;
+&nbsp;        }).map(TestTag::create).collect(Collectors.collectingAndThen(Collectors.toCollection(LinkedHashSet::new), Collections::unmodifiableSet));
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    &lt;E extends Extension&gt; void invokeExecutionExceptionHandlers(Class&lt;E&gt; handlerType, ExtensionRegistry registry, Throwable throwable, ExceptionHandlerInvoker&lt;E&gt; handlerInvoker) {</b>
+<b class="fc">&nbsp;        this.invokeExecutionExceptionHandlers(registry.getReversedExtensions(handlerType), throwable, handlerInvoker);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private &lt;E extends Extension&gt; void invokeExecutionExceptionHandlers(List&lt;E&gt; exceptionHandlers, Throwable throwable, ExceptionHandlerInvoker&lt;E&gt; handlerInvoker) {
+&nbsp;        if (exceptionHandlers.isEmpty()) {
+&nbsp;            ExceptionUtils.throwAsUncheckedException(throwable);
+&nbsp;        }
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;        try {</b>
+<b class="fc">&nbsp;            handlerInvoker.invoke((Extension)exceptionHandlers.remove(0), throwable);</b>
+<b class="nc">&nbsp;        } catch (Throwable handledThrowable) {</b>
+<b class="nc">&nbsp;            UnrecoverableExceptions.rethrowIfUnrecoverable(handledThrowable);</b>
+&nbsp;            this.invokeExecutionExceptionHandlers(exceptionHandlers, handledThrowable, handlerInvoker);
+&nbsp;        }
+&nbsp;
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    public Node.ExecutionMode getExecutionMode() {</b>
+&nbsp;        Optional&lt;Node.ExecutionMode&gt; executionMode = this.getExplicitExecutionMode();
+&nbsp;        if (executionMode.isPresent()) {
+&nbsp;            return (Node.ExecutionMode)executionMode.get();
+<b class="nc">&nbsp;        } else {</b>
+&nbsp;            JupiterTestDescriptor jupiterParent;
+<b class="fc">&nbsp;            for(Optional&lt;TestDescriptor&gt; parent = this.getParent(); parent.isPresent() &amp;&amp; parent.get() instanceof JupiterTestDescriptor; parent = jupiterParent.getParent()) {</b>
+<b class="fc">&nbsp;                jupiterParent = (JupiterTestDescriptor)parent.get();</b>
+&nbsp;                executionMode = jupiterParent.getExplicitExecutionMode();
+&nbsp;                if (executionMode.isPresent()) {
+&nbsp;                    return (Node.ExecutionMode)executionMode.get();
+&nbsp;                }
+&nbsp;
+&nbsp;                executionMode = jupiterParent.getDefaultChildExecutionMode();
+&nbsp;                if (executionMode.isPresent()) {
+&nbsp;                    return (Node.ExecutionMode)executionMode.get();
+&nbsp;                }
+&nbsp;            }
+<b class="nc">&nbsp;</b>
+&nbsp;            return toExecutionMode(this.configuration.getDefaultExecutionMode());
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    Optional&lt;Node.ExecutionMode&gt; getExplicitExecutionMode() {
+&nbsp;        return Optional.empty();
+<b class="nc">&nbsp;    }</b>
+<b class="nc">&nbsp;</b>
+&nbsp;    Optional&lt;Node.ExecutionMode&gt; getDefaultChildExecutionMode() {
+&nbsp;        return Optional.empty();
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    Optional&lt;Node.ExecutionMode&gt; getExecutionModeFromAnnotation(AnnotatedElement element) {</b>
+&nbsp;        return AnnotationUtils.findAnnotation(element, Execution.class).map(Execution::value).map(JupiterTestDescriptor::toExecutionMode);
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+<b class="nc">&nbsp;    public static Node.ExecutionMode toExecutionMode(ExecutionMode mode) {</b>
+&nbsp;        switch (mode) {
+&nbsp;            case CONCURRENT:
+&nbsp;                return org.junit.platform.engine.support.hierarchical.Node.ExecutionMode.CONCURRENT;
+&nbsp;            case SAME_THREAD:
+&nbsp;                return org.junit.platform.engine.support.hierarchical.Node.ExecutionMode.SAME_THREAD;
+&nbsp;            default:
+&nbsp;                throw new JUnitException(&quot;Unknown ExecutionMode: &quot; + mode);
+<b class="nc">&nbsp;        }</b>
+<b class="nc">&nbsp;    }</b>
+<b class="nc">&nbsp;</b>
+&nbsp;    Set&lt;ExclusiveResource&gt; getExclusiveResourcesFromAnnotation(AnnotatedElement element) {
+<b class="nc">&nbsp;        return (Set)AnnotationUtils.findRepeatableAnnotations(element, ResourceLock.class).stream().map((resource) -&gt; new ExclusiveResource(resource.value(), toLockMode(resource.mode()))).collect(Collectors.toSet());</b>
+<b class="nc">&nbsp;    }</b>
+<b class="nc">&nbsp;</b>
+<b class="nc">&nbsp;    private static ExclusiveResource.LockMode toLockMode(ResourceAccessMode mode) {</b>
+<b class="nc">&nbsp;        switch (mode) {</b>
+<b class="nc">&nbsp;            case READ:</b>
+&nbsp;                return LockMode.READ;
+<b class="nc">&nbsp;            case READ_WRITE:</b>
+<b class="nc">&nbsp;                return LockMode.READ_WRITE;</b>
+<b class="nc">&nbsp;            default:</b>
+&nbsp;                throw new JUnitException(&quot;Unknown ResourceAccessMode: &quot; + mode);
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+&nbsp;    public Node.SkipResult shouldBeSkipped(JupiterEngineExecutionContext context) throws Exception {
+&nbsp;        context.getThrowableCollector().assertEmpty();
+&nbsp;        ConditionEvaluationResult evaluationResult = conditionEvaluator.evaluate(context.getExtensionRegistry(), context.getConfiguration(), context.getExtensionContext());
+<b class="nc">&nbsp;        return this.toSkipResult(evaluationResult);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private Node.SkipResult toSkipResult(ConditionEvaluationResult evaluationResult) {
+<b class="nc">&nbsp;        return evaluationResult.isDisabled() ? SkipResult.skip((String)evaluationResult.getReason().orElse(&quot;&lt;unknown&gt;&quot;)) : SkipResult.doNotSkip();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public abstract JupiterEngineExecutionContext prepare(JupiterEngineExecutionContext var1) throws Exception;
+&nbsp;
+<b class="nc">&nbsp;    public void cleanUp(JupiterEngineExecutionContext context) throws Exception {</b>
+<b class="nc">&nbsp;        context.close();</b>
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    @FunctionalInterface
+&nbsp;    interface ExceptionHandlerInvoker&lt;E extends Extension&gt; {
+&nbsp;        void invoke(E var1, Throwable var2) throws Throwable;
+<b class="nc">&nbsp;    }</b>
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-06-10 19:25</div>
+</div>
+</body>
+</html>

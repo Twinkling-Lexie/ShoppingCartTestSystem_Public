@@ -1,0 +1,377 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > NodeTestTask</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">org.junit.platform.engine.support.hierarchical</a>
+</div>
+
+<h1>Coverage Summary for Class: NodeTestTask (org.junit.platform.engine.support.hierarchical)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">NodeTestTask</td>
+<td class="coverageStat">
+  <span class="percent">
+    70%
+  </span>
+  <span class="absValue">
+    (14/20)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (10/20)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    77.4%
+  </span>
+  <span class="absValue">
+    (48/62)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">NodeTestTask$DefaultDynamicTestExecutor</td>
+<td class="coverageStat">
+  <span class="percent">
+    40%
+  </span>
+  <span class="absValue">
+    (2/5)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    25%
+  </span>
+  <span class="absValue">
+    (1/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    13%
+  </span>
+  <span class="absValue">
+    (3/23)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    64%
+  </span>
+  <span class="absValue">
+    (16/25)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    45.8%
+  </span>
+  <span class="absValue">
+    (11/24)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    60%
+  </span>
+  <span class="absValue">
+    (51/85)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;//
+&nbsp;// Source code recreated from a .class file by IntelliJ IDEA
+&nbsp;// (powered by FernFlower decompiler)
+&nbsp;//
+&nbsp;
+&nbsp;package org.junit.platform.engine.support.hierarchical;
+&nbsp;
+&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.List;
+&nbsp;import java.util.Map;
+&nbsp;import java.util.Objects;
+&nbsp;import java.util.Set;
+&nbsp;import java.util.concurrent.CancellationException;
+&nbsp;import java.util.concurrent.CompletableFuture;
+&nbsp;import java.util.concurrent.ConcurrentHashMap;
+&nbsp;import java.util.concurrent.ExecutionException;
+&nbsp;import java.util.concurrent.Future;
+&nbsp;import java.util.stream.Collectors;
+&nbsp;import org.junit.platform.commons.JUnitException;
+&nbsp;import org.junit.platform.commons.logging.Logger;
+&nbsp;import org.junit.platform.commons.logging.LoggerFactory;
+&nbsp;import org.junit.platform.commons.util.ExceptionUtils;
+&nbsp;import org.junit.platform.commons.util.Preconditions;
+&nbsp;import org.junit.platform.commons.util.UnrecoverableExceptions;
+&nbsp;import org.junit.platform.engine.EngineExecutionListener;
+&nbsp;import org.junit.platform.engine.TestDescriptor;
+&nbsp;import org.junit.platform.engine.TestExecutionResult;
+&nbsp;import org.junit.platform.engine.UniqueId;
+&nbsp;
+&nbsp;class NodeTestTask&lt;C extends EngineExecutionContext&gt; implements HierarchicalTestExecutorService.TestTask {
+&nbsp;    private static final Logger logger = LoggerFactory.getLogger(NodeTestTask.class);
+&nbsp;    private static final Runnable NOOP = () -&gt; {
+&nbsp;    };
+&nbsp;    private final NodeTestTaskContext taskContext;
+&nbsp;    private final TestDescriptor testDescriptor;
+&nbsp;    private final Node&lt;C&gt; node;
+&nbsp;    private final Runnable finalizer;
+&nbsp;    private C parentContext;
+&nbsp;    private C context;
+&nbsp;    private Node.SkipResult skipResult;
+&nbsp;    private boolean started;
+&nbsp;    private ThrowableCollector throwableCollector;
+<b class="nc">&nbsp;</b>
+&nbsp;    NodeTestTask(NodeTestTaskContext taskContext, TestDescriptor testDescriptor) {
+<b class="fc">&nbsp;        this(taskContext, testDescriptor, NOOP);</b>
+<b class="fc">&nbsp;    }</b>
+<b class="fc">&nbsp;</b>
+&nbsp;    NodeTestTask(NodeTestTaskContext taskContext, TestDescriptor testDescriptor, Runnable finalizer) {
+&nbsp;        this.taskContext = taskContext;
+&nbsp;        this.testDescriptor = testDescriptor;
+&nbsp;        this.node = NodeUtils.asNode(testDescriptor);
+&nbsp;        this.finalizer = finalizer;
+&nbsp;    }
+&nbsp;
+&nbsp;    public ResourceLock getResourceLock() {
+&nbsp;        return this.taskContext.getExecutionAdvisor().getResourceLock(this.testDescriptor);
+&nbsp;    }
+&nbsp;
+&nbsp;    public Node.ExecutionMode getExecutionMode() {
+&nbsp;        return (Node.ExecutionMode)this.taskContext.getExecutionAdvisor().getForcedExecutionMode(this.testDescriptor).orElse(this.node.getExecutionMode());
+&nbsp;    }
+<b class="fc">&nbsp;</b>
+&nbsp;    void setParentContext(C parentContext) {
+&nbsp;        this.parentContext = parentContext;
+<b class="fc">&nbsp;    }</b>
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;    public void execute() {</b>
+<b class="fc">&nbsp;        try {</b>
+<b class="fc">&nbsp;            this.throwableCollector = this.taskContext.getThrowableCollectorFactory().create();</b>
+&nbsp;            this.prepare();
+&nbsp;            if (this.throwableCollector.isEmpty()) {
+&nbsp;                this.checkWhetherSkipped();
+&nbsp;            }
+<b class="nc">&nbsp;</b>
+&nbsp;            if (this.throwableCollector.isEmpty() &amp;&amp; !this.skipResult.isSkipped()) {
+&nbsp;                this.executeRecursively();
+&nbsp;            }
+&nbsp;
+<b class="nc">&nbsp;            if (this.context != null) {</b>
+&nbsp;                this.cleanUp();
+&nbsp;            }
+&nbsp;
+<b class="fc">&nbsp;            this.reportCompletion();</b>
+&nbsp;        } finally {
+&nbsp;            if (Thread.interrupted()) {
+&nbsp;                logger.debug(() -&gt; String.format(&quot;Execution of TestDescriptor with display name [%s] and unique ID [%s] failed to clear the &#39;interrupted status&#39; flag for the current thread. JUnit has cleared the flag, but you may wish to investigate why the flag was not cleared by user code.&quot;, this.testDescriptor.getDisplayName(), this.testDescriptor.getUniqueId()));
+&nbsp;            }
+&nbsp;
+<b class="fc">&nbsp;            this.finalizer.run();</b>
+<b class="fc">&nbsp;        }</b>
+<b class="pc">&nbsp;</b>
+<b class="fc">&nbsp;        this.context = null;</b>
+&nbsp;    }
+<b class="pc">&nbsp;</b>
+<b class="fc">&nbsp;    private void prepare() {</b>
+&nbsp;        this.throwableCollector.execute(() -&gt; this.context = this.node.prepare(this.parentContext));
+<b class="pc">&nbsp;        this.parentContext = null;</b>
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+<b class="fc">&nbsp;    private void checkWhetherSkipped() {</b>
+&nbsp;        this.throwableCollector.execute(() -&gt; this.skipResult = this.node.shouldBeSkipped(this.context));
+&nbsp;    }
+&nbsp;
+&nbsp;    private void executeRecursively() {
+&nbsp;        this.taskContext.getListener().executionStarted(this.testDescriptor);
+<b class="pc">&nbsp;        this.started = true;</b>
+<b class="nc">&nbsp;        this.throwableCollector.execute(() -&gt; this.node.around(this.context, (ctx) -&gt; {</b>
+&nbsp;                this.context = ctx;
+&nbsp;                this.throwableCollector.execute(() -&gt; {
+&nbsp;                    List&lt;NodeTestTask&lt;C&gt;&gt; children = (List)this.testDescriptor.getChildren().stream().map((descriptor) -&gt; new NodeTestTask(this.taskContext, descriptor)).collect(Collectors.toCollection(ArrayList::new));
+&nbsp;                    this.context = this.node.before(this.context);
+<b class="nc">&nbsp;                    Node.DynamicTestExecutor dynamicTestExecutor = new DefaultDynamicTestExecutor();</b>
+&nbsp;                    this.context = this.node.execute(this.context, dynamicTestExecutor);
+<b class="fc">&nbsp;                    if (!children.isEmpty()) {</b>
+&nbsp;                        children.forEach((child) -&gt; child.setParentContext(this.context));
+&nbsp;                        this.taskContext.getExecutorService().invokeAll(children);
+&nbsp;                    }
+&nbsp;
+<b class="fc">&nbsp;                    ThrowableCollector var10000 = this.throwableCollector;</b>
+&nbsp;                    Objects.requireNonNull(dynamicTestExecutor);
+&nbsp;                    var10000.execute(dynamicTestExecutor::awaitFinished);
+&nbsp;                });
+<b class="fc">&nbsp;                this.throwableCollector.execute(() -&gt; this.node.after(this.context));</b>
+&nbsp;            }));
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    private void cleanUp() {</b>
+&nbsp;        this.throwableCollector.execute(() -&gt; this.node.cleanUp(this.context));
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    private void reportCompletion() {</b>
+&nbsp;        if (this.throwableCollector.isEmpty() &amp;&amp; this.skipResult.isSkipped()) {
+&nbsp;            try {
+&nbsp;                this.node.nodeSkipped(this.context, this.testDescriptor, this.skipResult);
+<b class="fc">&nbsp;            } catch (Throwable throwable) {</b>
+<b class="fc">&nbsp;                UnrecoverableExceptions.rethrowIfUnrecoverable(throwable);</b>
+&nbsp;                logger.debug(throwable, () -&gt; String.format(&quot;Failed to invoke nodeSkipped() on Node %s&quot;, this.testDescriptor.getUniqueId()));
+<b class="fc">&nbsp;            }</b>
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;            this.taskContext.getListener().executionSkipped(this.testDescriptor, (String)this.skipResult.getReason().orElse(&quot;&lt;unknown&gt;&quot;));</b>
+<b class="fc">&nbsp;        } else {</b>
+&nbsp;            if (!this.started) {
+<b class="fc">&nbsp;                this.taskContext.getListener().executionStarted(this.testDescriptor);</b>
+<b class="fc">&nbsp;            }</b>
+<b class="fc">&nbsp;</b>
+&nbsp;            try {
+&nbsp;                this.node.nodeFinished(this.context, this.testDescriptor, this.throwableCollector.toTestExecutionResult());
+<b class="fc">&nbsp;            } catch (Throwable throwable) {</b>
+&nbsp;                UnrecoverableExceptions.rethrowIfUnrecoverable(throwable);
+<b class="fc">&nbsp;                logger.debug(throwable, () -&gt; String.format(&quot;Failed to invoke nodeFinished() on Node %s&quot;, this.testDescriptor.getUniqueId()));</b>
+<b class="fc">&nbsp;            }</b>
+&nbsp;
+<b class="fc">&nbsp;            this.taskContext.getListener().executionFinished(this.testDescriptor, this.throwableCollector.toTestExecutionResult());</b>
+<b class="fc">&nbsp;            this.throwableCollector = null;</b>
+<b class="fc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    private class DefaultDynamicTestExecutor implements Node.DynamicTestExecutor {</b>
+&nbsp;        private final Map&lt;UniqueId, DynamicTaskState&gt; unfinishedTasks;
+&nbsp;
+<b class="fc">&nbsp;        private DefaultDynamicTestExecutor() {</b>
+&nbsp;            this.unfinishedTasks = new ConcurrentHashMap();
+&nbsp;        }
+&nbsp;
+&nbsp;        public void execute(TestDescriptor testDescriptor) {
+&nbsp;            this.execute(testDescriptor, NodeTestTask.this.taskContext.getListener());
+<b class="fc">&nbsp;        }</b>
+&nbsp;
+&nbsp;        public Future&lt;?&gt; execute(TestDescriptor testDescriptor, EngineExecutionListener executionListener) {
+&nbsp;            Preconditions.notNull(testDescriptor, &quot;testDescriptor must not be null&quot;);
+<b class="pc">&nbsp;            Preconditions.notNull(executionListener, &quot;executionListener must not be null&quot;);</b>
+&nbsp;            executionListener.dynamicTestRegistered(testDescriptor);
+<b class="nc">&nbsp;            Set&lt;ExclusiveResource&gt; exclusiveResources = NodeUtils.asNode(testDescriptor).getExclusiveResources();</b>
+&nbsp;            if (!exclusiveResources.isEmpty()) {
+&nbsp;                executionListener.executionStarted(testDescriptor);
+<b class="nc">&nbsp;                String message = &quot;Dynamic test descriptors must not declare exclusive resources: &quot; + exclusiveResources;</b>
+<b class="nc">&nbsp;                executionListener.executionFinished(testDescriptor, TestExecutionResult.failed(new JUnitException(message)));</b>
+<b class="nc">&nbsp;                return CompletableFuture.completedFuture((Object)null);</b>
+&nbsp;            } else {
+<b class="nc">&nbsp;                UniqueId uniqueId = testDescriptor.getUniqueId();</b>
+&nbsp;                NodeTestTask&lt;C&gt; nodeTestTask = new NodeTestTask&lt;C&gt;(NodeTestTask.this.taskContext.withListener(executionListener), testDescriptor, () -&gt; this.unfinishedTasks.remove(uniqueId));
+&nbsp;                nodeTestTask.setParentContext(NodeTestTask.this.context);
+<b class="pc">&nbsp;                this.unfinishedTasks.put(uniqueId, NodeTestTask.DynamicTaskState.unscheduled());</b>
+&nbsp;                Future&lt;Void&gt; future = NodeTestTask.this.taskContext.getExecutorService().submit(nodeTestTask);
+<b class="nc">&nbsp;                this.unfinishedTasks.computeIfPresent(uniqueId, (__, state) -&gt; NodeTestTask.DynamicTaskState.scheduled(future));</b>
+&nbsp;                return future;
+&nbsp;            }
+<b class="fc">&nbsp;        }</b>
+&nbsp;
+&nbsp;        public void awaitFinished() throws InterruptedException {
+<b class="nc">&nbsp;            for(DynamicTaskState state : this.unfinishedTasks.values()) {</b>
+<b class="nc">&nbsp;                try {</b>
+<b class="nc">&nbsp;                    state.awaitFinished();</b>
+&nbsp;                } catch (CancellationException var4) {
+<b class="fc">&nbsp;                } catch (ExecutionException e) {</b>
+<b class="fc">&nbsp;                    ExceptionUtils.throwAsUncheckedException(e.getCause());</b>
+&nbsp;                }
+&nbsp;            }
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @FunctionalInterface
+<b class="nc">&nbsp;    private interface DynamicTaskState {</b>
+&nbsp;        DynamicTaskState UNSCHEDULED = () -&gt; {
+&nbsp;        };
+&nbsp;
+&nbsp;        static DynamicTaskState unscheduled() {
+<b class="nc">&nbsp;            return UNSCHEDULED;</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;
+<b class="nc">&nbsp;        static DynamicTaskState scheduled(Future&lt;Void&gt; future) {</b>
+<b class="nc">&nbsp;            Objects.requireNonNull(future);</b>
+<b class="nc">&nbsp;            return future::get;</b>
+<b class="nc">&nbsp;        }</b>
+<b class="nc">&nbsp;</b>
+<b class="nc">&nbsp;        void awaitFinished() throws CancellationException, ExecutionException, InterruptedException;</b>
+<b class="nc">&nbsp;    }</b>
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-06-10 21:54</div>
+</div>
+</body>
+</html>

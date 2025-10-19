@@ -1,0 +1,180 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > DefaultTestInstances</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">org.junit.jupiter.engine.execution</a>
+</div>
+
+<h1>Coverage Summary for Class: DefaultTestInstances (org.junit.jupiter.engine.execution)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">DefaultTestInstances</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    57.1%
+  </span>
+  <span class="absValue">
+    (4/7)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    31.2%
+  </span>
+  <span class="absValue">
+    (5/16)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;//
+&nbsp;// Source code recreated from a .class file by IntelliJ IDEA
+&nbsp;// (powered by FernFlower decompiler)
+&nbsp;//
+&nbsp;
+&nbsp;package org.junit.jupiter.engine.execution;
+&nbsp;
+&nbsp;import java.util.ArrayList;
+&nbsp;import java.util.Collections;
+&nbsp;import java.util.List;
+&nbsp;import java.util.ListIterator;
+&nbsp;import java.util.Optional;
+&nbsp;import org.apiguardian.api.API;
+&nbsp;import org.apiguardian.api.API.Status;
+&nbsp;import org.junit.jupiter.api.extension.TestInstances;
+&nbsp;import org.junit.platform.commons.util.Preconditions;
+&nbsp;
+&nbsp;@API(
+&nbsp;    status = Status.INTERNAL,
+&nbsp;    since = &quot;5.4&quot;
+&nbsp;)
+&nbsp;public class DefaultTestInstances implements TestInstances {
+&nbsp;    private final List&lt;Object&gt; instances;
+&nbsp;
+&nbsp;    public static DefaultTestInstances of(Object instance) {
+&nbsp;        return new DefaultTestInstances(Collections.singletonList(instance));
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    public static DefaultTestInstances of(TestInstances testInstances, Object instance) {</b>
+&nbsp;        List&lt;Object&gt; allInstances = new ArrayList(testInstances.getAllInstances());
+&nbsp;        allInstances.add(instance);
+&nbsp;        return new DefaultTestInstances(Collections.unmodifiableList(allInstances));
+<b class="nc">&nbsp;    }</b>
+<b class="nc">&nbsp;</b>
+<b class="nc">&nbsp;    private DefaultTestInstances(List&lt;Object&gt; instances) {</b>
+&nbsp;        this.instances = (List)Preconditions.notEmpty(instances, &quot;instances must not be empty&quot;);
+&nbsp;    }
+&nbsp;
+&nbsp;    public Object getInnermostInstance() {
+<b class="fc">&nbsp;        return this.instances.get(this.instances.size() - 1);</b>
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public List&lt;Object&gt; getEnclosingInstances() {
+&nbsp;        return this.instances.subList(0, this.instances.size() - 1);
+&nbsp;    }
+<b class="fc">&nbsp;</b>
+&nbsp;    public List&lt;Object&gt; getAllInstances() {
+&nbsp;        return this.instances;
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    public &lt;T&gt; Optional&lt;T&gt; findInstance(Class&lt;T&gt; requiredType) {</b>
+&nbsp;        Preconditions.notNull(requiredType, &quot;requiredType must not be null&quot;);
+&nbsp;        ListIterator&lt;Object&gt; iterator = this.instances.listIterator(this.instances.size());
+&nbsp;
+&nbsp;        while(iterator.hasPrevious()) {
+<b class="fc">&nbsp;            Object instance = iterator.previous();</b>
+&nbsp;            if (requiredType.isInstance(instance)) {
+&nbsp;                return Optional.of(requiredType.cast(instance));
+&nbsp;            }
+&nbsp;        }
+<b class="nc">&nbsp;</b>
+<b class="nc">&nbsp;        return Optional.empty();</b>
+<b class="nc">&nbsp;    }</b>
+<b class="nc">&nbsp;}</b>
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-06-10 21:54</div>
+</div>
+</body>
+</html>

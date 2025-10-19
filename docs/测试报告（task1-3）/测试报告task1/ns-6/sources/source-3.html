@@ -1,0 +1,1792 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > Assertions</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">org.junit.jupiter.api</a>
+</div>
+
+<h1>Coverage Summary for Class: Assertions (org.junit.jupiter.api)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">Assertions</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0.7%
+  </span>
+  <span class="absValue">
+    (2/291)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0.7%
+  </span>
+  <span class="absValue">
+    (2/296)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;//
+&nbsp;// Source code recreated from a .class file by IntelliJ IDEA
+&nbsp;// (powered by FernFlower decompiler)
+&nbsp;//
+&nbsp;
+&nbsp;package org.junit.jupiter.api;
+&nbsp;
+&nbsp;import java.time.Duration;
+&nbsp;import java.util.Collection;
+&nbsp;import java.util.List;
+&nbsp;import java.util.function.BooleanSupplier;
+&nbsp;import java.util.function.Supplier;
+&nbsp;import java.util.stream.Stream;
+&nbsp;import org.apiguardian.api.API;
+&nbsp;import org.apiguardian.api.API.Status;
+&nbsp;import org.junit.jupiter.api.function.Executable;
+&nbsp;import org.junit.jupiter.api.function.ThrowingSupplier;
+&nbsp;import org.opentest4j.MultipleFailuresError;
+&nbsp;
+&nbsp;@API(
+&nbsp;    status = Status.STABLE,
+&nbsp;    since = &quot;5.0&quot;
+&nbsp;)
+&nbsp;public class Assertions {
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.3&quot;
+&nbsp;    )
+&nbsp;    protected Assertions() {
+&nbsp;    }
+&nbsp;
+&nbsp;    public static &lt;V&gt; V fail() {
+&nbsp;        AssertionUtils.fail();
+&nbsp;        return null;
+&nbsp;    }
+&nbsp;
+&nbsp;    public static &lt;V&gt; V fail(String message) {
+&nbsp;        AssertionUtils.fail(message);
+&nbsp;        return null;
+&nbsp;    }
+&nbsp;
+&nbsp;    public static &lt;V&gt; V fail(String message, Throwable cause) {
+&nbsp;        AssertionUtils.fail(message, cause);
+&nbsp;        return null;
+&nbsp;    }
+&nbsp;
+&nbsp;    public static &lt;V&gt; V fail(Throwable cause) {
+&nbsp;        AssertionUtils.fail(cause);
+&nbsp;        return null;
+&nbsp;    }
+&nbsp;
+&nbsp;    public static &lt;V&gt; V fail(Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertionUtils.fail(messageSupplier);
+&nbsp;        return null;
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertTrue(boolean condition) {
+&nbsp;        AssertTrue.assertTrue(condition);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertTrue(boolean condition, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertTrue.assertTrue(condition, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertTrue(BooleanSupplier booleanSupplier) {
+&nbsp;        AssertTrue.assertTrue(booleanSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertTrue(BooleanSupplier booleanSupplier, String message) {
+&nbsp;        AssertTrue.assertTrue(booleanSupplier, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertTrue(boolean condition, String message) {
+&nbsp;        AssertTrue.assertTrue(condition, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertTrue(BooleanSupplier booleanSupplier, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertTrue.assertTrue(booleanSupplier, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertFalse(boolean condition) {
+&nbsp;        AssertFalse.assertFalse(condition);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertFalse(boolean condition, String message) {
+&nbsp;        AssertFalse.assertFalse(condition, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertFalse(boolean condition, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertFalse.assertFalse(condition, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertFalse(BooleanSupplier booleanSupplier) {
+&nbsp;        AssertFalse.assertFalse(booleanSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertFalse(BooleanSupplier booleanSupplier, String message) {
+&nbsp;        AssertFalse.assertFalse(booleanSupplier, message);
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public static void assertFalse(BooleanSupplier booleanSupplier, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertFalse.assertFalse(booleanSupplier, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertNull(Object actual) {
+&nbsp;        AssertNull.assertNull(actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertNull(Object actual, String message) {
+&nbsp;        AssertNull.assertNull(actual, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertNull(Object actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertNull.assertNull(actual, messageSupplier);
+<b class="nc">&nbsp;    }</b>
+<b class="nc">&nbsp;</b>
+&nbsp;    public static void assertNotNull(Object actual) {
+&nbsp;        AssertNotNull.assertNotNull(actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertNotNull(Object actual, String message) {
+&nbsp;        AssertNotNull.assertNotNull(actual, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertNotNull(Object actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertNotNull.assertNotNull(actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(short expected, short actual) {
+&nbsp;        AssertEquals.assertEquals(expected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(short expected, Short actual) {
+<b class="nc">&nbsp;        AssertEquals.assertEquals(expected, actual);</b>
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public static void assertEquals(Short expected, short actual) {
+&nbsp;        AssertEquals.assertEquals(expected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertEquals(Short expected, Short actual) {
+<b class="nc">&nbsp;        AssertEquals.assertEquals(expected, actual);</b>
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public static void assertEquals(short expected, short actual, String message) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(short expected, Short actual, String message) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, message);
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    public static void assertEquals(Short expected, short actual, String message) {</b>
+<b class="nc">&nbsp;        AssertEquals.assertEquals(expected, actual, message);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertEquals(Short expected, Short actual, String message) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, message);
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    public static void assertEquals(short expected, short actual, Supplier&lt;String&gt; messageSupplier) {</b>
+<b class="nc">&nbsp;        AssertEquals.assertEquals(expected, actual, messageSupplier);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(short expected, Short actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(Short expected, short actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, messageSupplier);
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertEquals(Short expected, Short actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, messageSupplier);
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public static void assertEquals(byte expected, byte actual) {
+&nbsp;        AssertEquals.assertEquals(expected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(byte expected, Byte actual) {
+<b class="nc">&nbsp;        AssertEquals.assertEquals(expected, actual);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(Byte expected, byte actual) {
+&nbsp;        AssertEquals.assertEquals(expected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+<b class="nc">&nbsp;        status = Status.STABLE,</b>
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertEquals(Byte expected, Byte actual) {
+&nbsp;        AssertEquals.assertEquals(expected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(byte expected, byte actual, String message) {
+<b class="nc">&nbsp;        AssertEquals.assertEquals(expected, actual, message);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(byte expected, Byte actual, String message) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(Byte expected, byte actual, String message) {
+<b class="nc">&nbsp;        AssertEquals.assertEquals(expected, actual, message);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertEquals(Byte expected, Byte actual, String message) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, message);
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public static void assertEquals(byte expected, byte actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(byte expected, Byte actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, messageSupplier);
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public static void assertEquals(Byte expected, byte actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+<b class="nc">&nbsp;        since = &quot;5.4&quot;</b>
+&nbsp;    )
+&nbsp;    public static void assertEquals(Byte expected, Byte actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(int expected, int actual) {
+<b class="nc">&nbsp;        AssertEquals.assertEquals(expected, actual);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(int expected, Integer actual) {
+&nbsp;        AssertEquals.assertEquals(expected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(Integer expected, int actual) {
+<b class="nc">&nbsp;        AssertEquals.assertEquals(expected, actual);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertEquals(Integer expected, Integer actual) {
+<b class="nc">&nbsp;        AssertEquals.assertEquals(expected, actual);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(int expected, int actual, String message) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(int expected, Integer actual, String message) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, message);
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public static void assertEquals(Integer expected, int actual, String message) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+<b class="nc">&nbsp;        since = &quot;5.4&quot;</b>
+&nbsp;    )
+&nbsp;    public static void assertEquals(Integer expected, Integer actual, String message) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(int expected, int actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, messageSupplier);
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public static void assertEquals(int expected, Integer actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(Integer expected, int actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, messageSupplier);
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertEquals(Integer expected, Integer actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, messageSupplier);
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+&nbsp;    public static void assertEquals(long expected, long actual) {
+&nbsp;        AssertEquals.assertEquals(expected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(long expected, Long actual) {
+&nbsp;        AssertEquals.assertEquals(expected, actual);
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+&nbsp;    public static void assertEquals(Long expected, long actual) {
+&nbsp;        AssertEquals.assertEquals(expected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+<b class="nc">&nbsp;    public static void assertEquals(Long expected, Long actual) {</b>
+&nbsp;        AssertEquals.assertEquals(expected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(long expected, long actual, String message) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, message);
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+&nbsp;    public static void assertEquals(long expected, Long actual, String message) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(Long expected, long actual, String message) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, message);
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertEquals(Long expected, Long actual, String message) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, message);
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    public static void assertEquals(long expected, long actual, Supplier&lt;String&gt; messageSupplier) {</b>
+&nbsp;        AssertEquals.assertEquals(expected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(long expected, Long actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    public static void assertEquals(Long expected, long actual, Supplier&lt;String&gt; messageSupplier) {</b>
+&nbsp;        AssertEquals.assertEquals(expected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+<b class="nc">&nbsp;    public static void assertEquals(Long expected, Long actual, Supplier&lt;String&gt; messageSupplier) {</b>
+&nbsp;        AssertEquals.assertEquals(expected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(float expected, float actual) {
+&nbsp;        AssertEquals.assertEquals(expected, actual);
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    public static void assertEquals(float expected, Float actual) {</b>
+&nbsp;        AssertEquals.assertEquals(expected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(Float expected, float actual) {
+&nbsp;        AssertEquals.assertEquals(expected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+<b class="nc">&nbsp;    )</b>
+&nbsp;    public static void assertEquals(Float expected, Float actual) {
+&nbsp;        AssertEquals.assertEquals(expected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(float expected, float actual, String message) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, message);
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+&nbsp;    public static void assertEquals(float expected, Float actual, String message) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(Float expected, float actual, String message) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, message);
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertEquals(Float expected, Float actual, String message) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, message);
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+&nbsp;    public static void assertEquals(float expected, float actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(float expected, Float actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(Float expected, float actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, messageSupplier);
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertEquals(Float expected, Float actual, Supplier&lt;String&gt; messageSupplier) {
+<b class="nc">&nbsp;        AssertEquals.assertEquals(expected, actual, messageSupplier);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(float expected, float actual, float delta) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, delta);
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    public static void assertEquals(float expected, float actual, float delta, String message) {</b>
+&nbsp;        AssertEquals.assertEquals(expected, actual, delta, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(float expected, float actual, float delta, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, delta, messageSupplier);
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+&nbsp;    public static void assertEquals(double expected, double actual) {
+&nbsp;        AssertEquals.assertEquals(expected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(double expected, Double actual) {
+&nbsp;        AssertEquals.assertEquals(expected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(Double expected, double actual) {
+<b class="nc">&nbsp;        AssertEquals.assertEquals(expected, actual);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertEquals(Double expected, Double actual) {
+<b class="nc">&nbsp;        AssertEquals.assertEquals(expected, actual);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(double expected, double actual, String message) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(double expected, Double actual, String message) {
+<b class="nc">&nbsp;        AssertEquals.assertEquals(expected, actual, message);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(Double expected, double actual, String message) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+<b class="nc">&nbsp;        status = Status.STABLE,</b>
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertEquals(Double expected, Double actual, String message) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(double expected, double actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    public static void assertEquals(double expected, Double actual, Supplier&lt;String&gt; messageSupplier) {</b>
+&nbsp;        AssertEquals.assertEquals(expected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(Double expected, double actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    @API(</b>
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertEquals(Double expected, Double actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    public static void assertEquals(double expected, double actual, double delta) {</b>
+&nbsp;        AssertEquals.assertEquals(expected, actual, delta);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(double expected, double actual, double delta, String message) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, delta, message);
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    public static void assertEquals(double expected, double actual, double delta, Supplier&lt;String&gt; messageSupplier) {</b>
+&nbsp;        AssertEquals.assertEquals(expected, actual, delta, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(char expected, char actual) {
+&nbsp;        AssertEquals.assertEquals(expected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(char expected, Character actual) {
+&nbsp;        AssertEquals.assertEquals(expected, actual);
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+&nbsp;    public static void assertEquals(Character expected, char actual) {
+&nbsp;        AssertEquals.assertEquals(expected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+<b class="nc">&nbsp;        since = &quot;5.4&quot;</b>
+&nbsp;    )
+&nbsp;    public static void assertEquals(Character expected, Character actual) {
+&nbsp;        AssertEquals.assertEquals(expected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(char expected, char actual, String message) {
+<b class="nc">&nbsp;        AssertEquals.assertEquals(expected, actual, message);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(char expected, Character actual, String message) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, message);
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    public static void assertEquals(Character expected, char actual, String message) {</b>
+&nbsp;        AssertEquals.assertEquals(expected, actual, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertEquals(Character expected, Character actual, String message) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, message);
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public static void assertEquals(char expected, char actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(char expected, Character actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, messageSupplier);
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public static void assertEquals(Character expected, char actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+<b class="nc">&nbsp;        since = &quot;5.4&quot;</b>
+&nbsp;    )
+&nbsp;    public static void assertEquals(Character expected, Character actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(Object expected, Object actual) {
+&nbsp;        AssertEquals.assertEquals(expected, actual);
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public static void assertEquals(Object expected, Object actual, String message) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertEquals(Object expected, Object actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertEquals.assertEquals(expected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertArrayEquals(boolean[] expected, boolean[] actual) {
+<b class="nc">&nbsp;        AssertArrayEquals.assertArrayEquals(expected, actual);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertArrayEquals(boolean[] expected, boolean[] actual, String message) {
+&nbsp;        AssertArrayEquals.assertArrayEquals(expected, actual, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertArrayEquals(boolean[] expected, boolean[] actual, Supplier&lt;String&gt; messageSupplier) {
+<b class="nc">&nbsp;        AssertArrayEquals.assertArrayEquals(expected, actual, messageSupplier);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertArrayEquals(char[] expected, char[] actual) {
+&nbsp;        AssertArrayEquals.assertArrayEquals(expected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertArrayEquals(char[] expected, char[] actual, String message) {
+<b class="nc">&nbsp;        AssertArrayEquals.assertArrayEquals(expected, actual, message);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertArrayEquals(char[] expected, char[] actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertArrayEquals.assertArrayEquals(expected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertArrayEquals(byte[] expected, byte[] actual) {
+<b class="nc">&nbsp;        AssertArrayEquals.assertArrayEquals(expected, actual);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertArrayEquals(byte[] expected, byte[] actual, String message) {
+&nbsp;        AssertArrayEquals.assertArrayEquals(expected, actual, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertArrayEquals(byte[] expected, byte[] actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertArrayEquals.assertArrayEquals(expected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    public static void assertArrayEquals(short[] expected, short[] actual) {</b>
+&nbsp;        AssertArrayEquals.assertArrayEquals(expected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertArrayEquals(short[] expected, short[] actual, String message) {
+&nbsp;        AssertArrayEquals.assertArrayEquals(expected, actual, message);
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+&nbsp;    public static void assertArrayEquals(short[] expected, short[] actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertArrayEquals.assertArrayEquals(expected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertArrayEquals(int[] expected, int[] actual) {
+&nbsp;        AssertArrayEquals.assertArrayEquals(expected, actual);
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public static void assertArrayEquals(int[] expected, int[] actual, String message) {
+&nbsp;        AssertArrayEquals.assertArrayEquals(expected, actual, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertArrayEquals(int[] expected, int[] actual, Supplier&lt;String&gt; messageSupplier) {
+<b class="nc">&nbsp;        AssertArrayEquals.assertArrayEquals(expected, actual, messageSupplier);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertArrayEquals(long[] expected, long[] actual) {
+&nbsp;        AssertArrayEquals.assertArrayEquals(expected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertArrayEquals(long[] expected, long[] actual, String message) {
+&nbsp;        AssertArrayEquals.assertArrayEquals(expected, actual, message);
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+&nbsp;    public static void assertArrayEquals(long[] expected, long[] actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertArrayEquals.assertArrayEquals(expected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertArrayEquals(float[] expected, float[] actual) {
+&nbsp;        AssertArrayEquals.assertArrayEquals(expected, actual);
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+&nbsp;    public static void assertArrayEquals(float[] expected, float[] actual, String message) {
+&nbsp;        AssertArrayEquals.assertArrayEquals(expected, actual, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertArrayEquals(float[] expected, float[] actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertArrayEquals.assertArrayEquals(expected, actual, messageSupplier);
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+&nbsp;    public static void assertArrayEquals(float[] expected, float[] actual, float delta) {
+&nbsp;        AssertArrayEquals.assertArrayEquals(expected, actual, delta);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertArrayEquals(float[] expected, float[] actual, float delta, String message) {
+&nbsp;        AssertArrayEquals.assertArrayEquals(expected, actual, delta, message);
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+&nbsp;    public static void assertArrayEquals(float[] expected, float[] actual, float delta, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertArrayEquals.assertArrayEquals(expected, actual, delta, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertArrayEquals(double[] expected, double[] actual) {
+&nbsp;        AssertArrayEquals.assertArrayEquals(expected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertArrayEquals(double[] expected, double[] actual, String message) {
+&nbsp;        AssertArrayEquals.assertArrayEquals(expected, actual, message);
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public static void assertArrayEquals(double[] expected, double[] actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertArrayEquals.assertArrayEquals(expected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertArrayEquals(double[] expected, double[] actual, double delta) {
+&nbsp;        AssertArrayEquals.assertArrayEquals(expected, actual, delta);
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public static void assertArrayEquals(double[] expected, double[] actual, double delta, String message) {
+&nbsp;        AssertArrayEquals.assertArrayEquals(expected, actual, delta, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertArrayEquals(double[] expected, double[] actual, double delta, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertArrayEquals.assertArrayEquals(expected, actual, delta, messageSupplier);
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public static void assertArrayEquals(Object[] expected, Object[] actual) {
+&nbsp;        AssertArrayEquals.assertArrayEquals(expected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertArrayEquals(Object[] expected, Object[] actual, String message) {
+&nbsp;        AssertArrayEquals.assertArrayEquals(expected, actual, message);
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public static void assertArrayEquals(Object[] expected, Object[] actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertArrayEquals.assertArrayEquals(expected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertIterableEquals(Iterable&lt;?&gt; expected, Iterable&lt;?&gt; actual) {
+&nbsp;        AssertIterableEquals.assertIterableEquals(expected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertIterableEquals(Iterable&lt;?&gt; expected, Iterable&lt;?&gt; actual, String message) {
+<b class="nc">&nbsp;        AssertIterableEquals.assertIterableEquals(expected, actual, message);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertIterableEquals(Iterable&lt;?&gt; expected, Iterable&lt;?&gt; actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertIterableEquals.assertIterableEquals(expected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertLinesMatch(List&lt;String&gt; expectedLines, List&lt;String&gt; actualLines) {
+&nbsp;        AssertLinesMatch.assertLinesMatch(expectedLines, actualLines);
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public static void assertLinesMatch(List&lt;String&gt; expectedLines, List&lt;String&gt; actualLines, String message) {
+&nbsp;        AssertLinesMatch.assertLinesMatch(expectedLines, actualLines, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertLinesMatch(List&lt;String&gt; expectedLines, List&lt;String&gt; actualLines, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertLinesMatch.assertLinesMatch(expectedLines, actualLines, messageSupplier);
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+&nbsp;    public static void assertLinesMatch(Stream&lt;String&gt; expectedLines, Stream&lt;String&gt; actualLines) {
+&nbsp;        AssertLinesMatch.assertLinesMatch(expectedLines, actualLines);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertLinesMatch(Stream&lt;String&gt; expectedLines, Stream&lt;String&gt; actualLines, String message) {
+&nbsp;        AssertLinesMatch.assertLinesMatch(expectedLines, actualLines, message);
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    public static void assertLinesMatch(Stream&lt;String&gt; expectedLines, Stream&lt;String&gt; actualLines, Supplier&lt;String&gt; messageSupplier) {</b>
+&nbsp;        AssertLinesMatch.assertLinesMatch(expectedLines, actualLines, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(byte unexpected, byte actual) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual);
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    @API(</b>
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(byte unexpected, Byte actual) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+<b class="nc">&nbsp;        since = &quot;5.4&quot;</b>
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(Byte unexpected, byte actual) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+<b class="nc">&nbsp;    public static void assertNotEquals(Byte unexpected, Byte actual) {</b>
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(byte unexpected, byte actual, String message) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, message);
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(byte unexpected, Byte actual, String message) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+<b class="nc">&nbsp;    )</b>
+&nbsp;    public static void assertNotEquals(Byte unexpected, byte actual, String message) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(Byte unexpected, Byte actual, String message) {
+<b class="nc">&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, message);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(byte unexpected, byte actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, messageSupplier);
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(byte unexpected, Byte actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+<b class="nc">&nbsp;        status = Status.STABLE,</b>
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(Byte unexpected, byte actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(Byte unexpected, Byte actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, messageSupplier);
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(short unexpected, short actual) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual);
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(short unexpected, Short actual) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+<b class="nc">&nbsp;        status = Status.STABLE,</b>
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(Short unexpected, short actual) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+<b class="nc">&nbsp;    )</b>
+&nbsp;    public static void assertNotEquals(Short unexpected, Short actual) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+<b class="nc">&nbsp;    public static void assertNotEquals(short unexpected, short actual, String message) {</b>
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(short unexpected, Short actual, String message) {
+<b class="nc">&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, message);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(Short unexpected, short actual, String message) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, message);
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(Short unexpected, Short actual, String message) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+<b class="nc">&nbsp;        since = &quot;5.4&quot;</b>
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(short unexpected, short actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+<b class="nc">&nbsp;    public static void assertNotEquals(short unexpected, Short actual, Supplier&lt;String&gt; messageSupplier) {</b>
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(Short unexpected, short actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, messageSupplier);
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(Short unexpected, Short actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    @API(</b>
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(int unexpected, int actual) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(int unexpected, Integer actual) {
+<b class="nc">&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(Integer unexpected, int actual) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual);
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(Integer unexpected, Integer actual) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+<b class="nc">&nbsp;        status = Status.STABLE,</b>
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(int unexpected, int actual, String message) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+<b class="nc">&nbsp;    )</b>
+&nbsp;    public static void assertNotEquals(int unexpected, Integer actual, String message) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(Integer unexpected, int actual, String message) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, message);
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    @API(</b>
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(Integer unexpected, Integer actual, String message) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+<b class="nc">&nbsp;        status = Status.STABLE,</b>
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(int unexpected, int actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+<b class="nc">&nbsp;    )</b>
+&nbsp;    public static void assertNotEquals(int unexpected, Integer actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(Integer unexpected, int actual, Supplier&lt;String&gt; messageSupplier) {
+<b class="nc">&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, messageSupplier);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+<b class="nc">&nbsp;    public static void assertNotEquals(Integer unexpected, Integer actual, Supplier&lt;String&gt; messageSupplier) {</b>
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+<b class="nc">&nbsp;    )</b>
+&nbsp;    public static void assertNotEquals(long unexpected, long actual) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+<b class="nc">&nbsp;        since = &quot;5.4&quot;</b>
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(long unexpected, Long actual) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+<b class="nc">&nbsp;    public static void assertNotEquals(Long unexpected, long actual) {</b>
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+<b class="nc">&nbsp;    public static void assertNotEquals(Long unexpected, Long actual) {</b>
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+<b class="nc">&nbsp;    public static void assertNotEquals(long unexpected, long actual, String message) {</b>
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+<b class="nc">&nbsp;    public static void assertNotEquals(long unexpected, Long actual, String message) {</b>
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(Long unexpected, long actual, String message) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, message);
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(Long unexpected, Long actual, String message) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, message);
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(long unexpected, long actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, messageSupplier);
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(long unexpected, Long actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, messageSupplier);
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(Long unexpected, long actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+<b class="nc">&nbsp;        since = &quot;5.4&quot;</b>
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(Long unexpected, Long actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+<b class="nc">&nbsp;    public static void assertNotEquals(float unexpected, float actual) {</b>
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(float unexpected, Float actual) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual);
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(Float unexpected, float actual) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+<b class="nc">&nbsp;        since = &quot;5.4&quot;</b>
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(Float unexpected, Float actual) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+<b class="nc">&nbsp;    public static void assertNotEquals(float unexpected, float actual, String message) {</b>
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(float unexpected, Float actual, String message) {
+<b class="nc">&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, message);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(Float unexpected, float actual, String message) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, message);
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(Float unexpected, Float actual, String message) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, message);
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(float unexpected, float actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, messageSupplier);
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(float unexpected, Float actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    @API(</b>
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(Float unexpected, float actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    @API(</b>
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(Float unexpected, Float actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+<b class="nc">&nbsp;        status = Status.STABLE,</b>
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(float unexpected, float actual, float delta) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, delta);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+<b class="nc">&nbsp;        since = &quot;5.4&quot;</b>
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(float unexpected, float actual, float delta, String message) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, delta, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+<b class="nc">&nbsp;        since = &quot;5.4&quot;</b>
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(float unexpected, float actual, float delta, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, delta, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+<b class="nc">&nbsp;    )</b>
+&nbsp;    public static void assertNotEquals(double unexpected, double actual) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+<b class="nc">&nbsp;    public static void assertNotEquals(double unexpected, Double actual) {</b>
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+<b class="nc">&nbsp;    public static void assertNotEquals(Double unexpected, double actual) {</b>
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(Double unexpected, Double actual) {
+<b class="nc">&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(double unexpected, double actual, String message) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, message);
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(double unexpected, Double actual, String message) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, message);
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(Double unexpected, double actual, String message) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, message);
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(Double unexpected, Double actual, String message) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, message);
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    @API(</b>
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(double unexpected, double actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+<b class="nc">&nbsp;        status = Status.STABLE,</b>
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(double unexpected, Double actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+<b class="nc">&nbsp;    )</b>
+&nbsp;    public static void assertNotEquals(Double unexpected, double actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(Double unexpected, Double actual, Supplier&lt;String&gt; messageSupplier) {
+<b class="nc">&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, messageSupplier);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(double unexpected, double actual, double delta) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, delta);
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(double unexpected, double actual, double delta, String message) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, delta, message);
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    @API(</b>
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(double unexpected, double actual, double delta, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, delta, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+<b class="nc">&nbsp;    )</b>
+&nbsp;    public static void assertNotEquals(char unexpected, char actual) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+<b class="nc">&nbsp;    public static void assertNotEquals(char unexpected, Character actual) {</b>
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(Character unexpected, char actual) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual);
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(Character unexpected, Character actual) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual);
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    @API(</b>
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(char unexpected, char actual, String message) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+<b class="nc">&nbsp;        status = Status.STABLE,</b>
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(char unexpected, Character actual, String message) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+<b class="nc">&nbsp;    )</b>
+&nbsp;    public static void assertNotEquals(Character unexpected, char actual, String message) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(Character unexpected, Character actual, String message) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, message);
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(char unexpected, char actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+<b class="nc">&nbsp;    )</b>
+&nbsp;    public static void assertNotEquals(char unexpected, Character actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(Character unexpected, char actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+<b class="nc">&nbsp;        status = Status.STABLE,</b>
+&nbsp;        since = &quot;5.4&quot;
+&nbsp;    )
+&nbsp;    public static void assertNotEquals(Character unexpected, Character actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertNotEquals(Object unexpected, Object actual) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertNotEquals(Object unexpected, Object actual, String message) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, message);
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+&nbsp;    public static void assertNotEquals(Object unexpected, Object actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertNotEquals.assertNotEquals(unexpected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertSame(Object expected, Object actual) {
+&nbsp;        AssertSame.assertSame(expected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertSame(Object expected, Object actual, String message) {
+&nbsp;        AssertSame.assertSame(expected, actual, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertSame(Object expected, Object actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertSame.assertSame(expected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertNotSame(Object unexpected, Object actual) {
+&nbsp;        AssertNotSame.assertNotSame(unexpected, actual);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertNotSame(Object unexpected, Object actual, String message) {
+&nbsp;        AssertNotSame.assertNotSame(unexpected, actual, message);
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+&nbsp;    public static void assertNotSame(Object unexpected, Object actual, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertNotSame.assertNotSame(unexpected, actual, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertAll(Executable... executables) throws MultipleFailuresError {
+&nbsp;        AssertAll.assertAll(executables);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertAll(String heading, Executable... executables) throws MultipleFailuresError {
+&nbsp;        AssertAll.assertAll(heading, executables);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertAll(Collection&lt;Executable&gt; executables) throws MultipleFailuresError {
+&nbsp;        AssertAll.assertAll(executables);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertAll(String heading, Collection&lt;Executable&gt; executables) throws MultipleFailuresError {
+&nbsp;        AssertAll.assertAll(heading, executables);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertAll(Stream&lt;Executable&gt; executables) throws MultipleFailuresError {
+&nbsp;        AssertAll.assertAll(executables);
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+&nbsp;    public static void assertAll(String heading, Stream&lt;Executable&gt; executables) throws MultipleFailuresError {
+&nbsp;        AssertAll.assertAll(heading, executables);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.EXPERIMENTAL,
+&nbsp;        since = &quot;5.8&quot;
+&nbsp;    )
+&nbsp;    public static &lt;T extends Throwable&gt; T assertThrowsExactly(Class&lt;T&gt; expectedType, Executable executable) {
+&nbsp;        return (T)AssertThrowsExactly.assertThrowsExactly(expectedType, executable);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.EXPERIMENTAL,
+&nbsp;        since = &quot;5.8&quot;
+&nbsp;    )
+&nbsp;    public static &lt;T extends Throwable&gt; T assertThrowsExactly(Class&lt;T&gt; expectedType, Executable executable, String message) {
+&nbsp;        return (T)AssertThrowsExactly.assertThrowsExactly(expectedType, executable, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.EXPERIMENTAL,
+&nbsp;        since = &quot;5.8&quot;
+&nbsp;    )
+<b class="nc">&nbsp;    public static &lt;T extends Throwable&gt; T assertThrowsExactly(Class&lt;T&gt; expectedType, Executable executable, Supplier&lt;String&gt; messageSupplier) {</b>
+&nbsp;        return (T)AssertThrowsExactly.assertThrowsExactly(expectedType, executable, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static &lt;T extends Throwable&gt; T assertThrows(Class&lt;T&gt; expectedType, Executable executable) {
+&nbsp;        return (T)AssertThrows.assertThrows(expectedType, executable);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static &lt;T extends Throwable&gt; T assertThrows(Class&lt;T&gt; expectedType, Executable executable, String message) {
+&nbsp;        return (T)AssertThrows.assertThrows(expectedType, executable, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static &lt;T extends Throwable&gt; T assertThrows(Class&lt;T&gt; expectedType, Executable executable, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        return (T)AssertThrows.assertThrows(expectedType, executable, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.2&quot;
+&nbsp;    )
+&nbsp;    public static void assertDoesNotThrow(Executable executable) {
+&nbsp;        AssertDoesNotThrow.assertDoesNotThrow(executable);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.2&quot;
+&nbsp;    )
+&nbsp;    public static void assertDoesNotThrow(Executable executable, String message) {
+&nbsp;        AssertDoesNotThrow.assertDoesNotThrow(executable, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.2&quot;
+&nbsp;    )
+&nbsp;    public static void assertDoesNotThrow(Executable executable, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertDoesNotThrow.assertDoesNotThrow(executable, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.2&quot;
+&nbsp;    )
+&nbsp;    public static &lt;T&gt; T assertDoesNotThrow(ThrowingSupplier&lt;T&gt; supplier) {
+&nbsp;        return (T)AssertDoesNotThrow.assertDoesNotThrow(supplier);
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.2&quot;
+&nbsp;    )
+&nbsp;    public static &lt;T&gt; T assertDoesNotThrow(ThrowingSupplier&lt;T&gt; supplier, String message) {
+&nbsp;        return (T)AssertDoesNotThrow.assertDoesNotThrow(supplier, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;5.2&quot;
+&nbsp;    )
+<b class="nc">&nbsp;    public static &lt;T&gt; T assertDoesNotThrow(ThrowingSupplier&lt;T&gt; supplier, Supplier&lt;String&gt; messageSupplier) {</b>
+&nbsp;        return (T)AssertDoesNotThrow.assertDoesNotThrow(supplier, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertTimeout(Duration timeout, Executable executable) {
+&nbsp;        AssertTimeout.assertTimeout(timeout, executable);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertTimeout(Duration timeout, Executable executable, String message) {
+&nbsp;        AssertTimeout.assertTimeout(timeout, executable, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertTimeout(Duration timeout, Executable executable, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertTimeout.assertTimeout(timeout, executable, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static &lt;T&gt; T assertTimeout(Duration timeout, ThrowingSupplier&lt;T&gt; supplier) {
+<b class="nc">&nbsp;        return (T)AssertTimeout.assertTimeout(timeout, supplier);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public static &lt;T&gt; T assertTimeout(Duration timeout, ThrowingSupplier&lt;T&gt; supplier, String message) {
+&nbsp;        return (T)AssertTimeout.assertTimeout(timeout, supplier, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static &lt;T&gt; T assertTimeout(Duration timeout, ThrowingSupplier&lt;T&gt; supplier, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        return (T)AssertTimeout.assertTimeout(timeout, supplier, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertTimeoutPreemptively(Duration timeout, Executable executable) {
+&nbsp;        AssertTimeout.assertTimeoutPreemptively(timeout, executable);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertTimeoutPreemptively(Duration timeout, Executable executable, String message) {
+<b class="nc">&nbsp;        AssertTimeout.assertTimeoutPreemptively(timeout, executable, message);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public static void assertTimeoutPreemptively(Duration timeout, Executable executable, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        AssertTimeout.assertTimeoutPreemptively(timeout, executable, messageSupplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static &lt;T&gt; T assertTimeoutPreemptively(Duration timeout, ThrowingSupplier&lt;T&gt; supplier) {
+&nbsp;        return (T)AssertTimeout.assertTimeoutPreemptively(timeout, supplier);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static &lt;T&gt; T assertTimeoutPreemptively(Duration timeout, ThrowingSupplier&lt;T&gt; supplier, String message) {
+&nbsp;        return (T)AssertTimeout.assertTimeoutPreemptively(timeout, supplier, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static &lt;T&gt; T assertTimeoutPreemptively(Duration timeout, ThrowingSupplier&lt;T&gt; supplier, Supplier&lt;String&gt; messageSupplier) {
+&nbsp;        return (T)AssertTimeout.assertTimeoutPreemptively(timeout, supplier, messageSupplier);
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+&nbsp;    @API(
+&nbsp;        status = Status.EXPERIMENTAL,
+&nbsp;        since = &quot;5.8&quot;
+&nbsp;    )
+&nbsp;    public static &lt;T&gt; T assertInstanceOf(Class&lt;T&gt; expectedType, Object actualValue) {
+&nbsp;        return (T)AssertInstanceOf.assertInstanceOf(expectedType, actualValue);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.EXPERIMENTAL,
+&nbsp;        since = &quot;5.8&quot;
+&nbsp;    )
+&nbsp;    public static &lt;T&gt; T assertInstanceOf(Class&lt;T&gt; expectedType, Object actualValue, String message) {
+&nbsp;        return (T)AssertInstanceOf.assertInstanceOf(expectedType, actualValue, message);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.EXPERIMENTAL,
+&nbsp;        since = &quot;5.8&quot;
+&nbsp;    )
+<b class="nc">&nbsp;    public static &lt;T&gt; T assertInstanceOf(Class&lt;T&gt; expectedType, Object actualValue, Supplier&lt;String&gt; messageSupplier) {</b>
+&nbsp;        return (T)AssertInstanceOf.assertInstanceOf(expectedType, actualValue, messageSupplier);
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-06-10 17:04</div>
+</div>
+</body>
+</html>

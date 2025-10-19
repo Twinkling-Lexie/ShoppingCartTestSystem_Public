@@ -1,0 +1,237 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > ClassSource</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">org.junit.platform.engine.support.descriptor</a>
+</div>
+
+<h1>Coverage Summary for Class: ClassSource (org.junit.platform.engine.support.descriptor)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">ClassSource</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    17.6%
+  </span>
+  <span class="absValue">
+    (3/17)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/12)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    15%
+  </span>
+  <span class="absValue">
+    (6/40)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;//
+&nbsp;// Source code recreated from a .class file by IntelliJ IDEA
+&nbsp;// (powered by FernFlower decompiler)
+&nbsp;//
+&nbsp;
+&nbsp;package org.junit.platform.engine.support.descriptor;
+&nbsp;
+&nbsp;import java.net.URI;
+&nbsp;import java.util.Objects;
+&nbsp;import java.util.Optional;
+&nbsp;import org.apiguardian.api.API;
+&nbsp;import org.apiguardian.api.API.Status;
+&nbsp;import org.junit.platform.commons.PreconditionViolationException;
+&nbsp;import org.junit.platform.commons.util.Preconditions;
+&nbsp;import org.junit.platform.commons.util.ReflectionUtils;
+&nbsp;import org.junit.platform.commons.util.ToStringBuilder;
+&nbsp;import org.junit.platform.engine.TestSource;
+&nbsp;
+&nbsp;@API(
+&nbsp;    status = Status.STABLE,
+&nbsp;    since = &quot;1.0&quot;
+&nbsp;)
+&nbsp;public class ClassSource implements TestSource {
+&nbsp;    private static final long serialVersionUID = 1L;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;1.8&quot;
+&nbsp;    )
+&nbsp;    public static final String CLASS_SCHEME = &quot;class&quot;;
+&nbsp;    private final String className;
+&nbsp;    private final FilePosition filePosition;
+&nbsp;    private Class&lt;?&gt; javaClass;
+&nbsp;
+&nbsp;    public static ClassSource from(String className) {
+&nbsp;        return new ClassSource(className);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static ClassSource from(String className, FilePosition filePosition) {
+&nbsp;        return new ClassSource(className, filePosition);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static ClassSource from(Class&lt;?&gt; javaClass) {
+&nbsp;        return new ClassSource(javaClass);
+&nbsp;    }
+&nbsp;
+&nbsp;    public static ClassSource from(Class&lt;?&gt; javaClass, FilePosition filePosition) {
+&nbsp;        return new ClassSource(javaClass, filePosition);
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;1.8&quot;
+&nbsp;    )
+&nbsp;    public static ClassSource from(URI uri) {
+&nbsp;        Preconditions.notNull(uri, &quot;URI must not be null&quot;);
+&nbsp;        Preconditions.condition(&quot;class&quot;.equals(uri.getScheme()), () -&gt; &quot;URI [&quot; + uri + &quot;] must have [&quot; + &quot;class&quot; + &quot;] scheme&quot;);
+&nbsp;        String className = uri.getSchemeSpecificPart();
+&nbsp;        FilePosition filePosition = null;
+&nbsp;        int indexOfQuery = className.indexOf(63);
+&nbsp;        if (indexOfQuery &gt;= 0) {
+&nbsp;            filePosition = (FilePosition)FilePosition.fromQuery(className.substring(indexOfQuery + 1)).orElse((Object)null);
+<b class="nc">&nbsp;            className = className.substring(0, indexOfQuery);</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        return from(className, filePosition);
+&nbsp;    }
+&nbsp;
+&nbsp;    private ClassSource(String className) {
+&nbsp;        this(className, (FilePosition)null);
+&nbsp;    }
+&nbsp;
+&nbsp;    private ClassSource(String className, FilePosition filePosition) {
+<b class="nc">&nbsp;        this.className = Preconditions.notBlank(className, &quot;Class name must not be null or blank&quot;);</b>
+&nbsp;        this.filePosition = filePosition;
+&nbsp;    }
+&nbsp;
+&nbsp;    private ClassSource(Class&lt;?&gt; javaClass) {
+&nbsp;        this((Class)javaClass, (FilePosition)null);
+&nbsp;    }
+&nbsp;
+&nbsp;    private ClassSource(Class&lt;?&gt; javaClass, FilePosition filePosition) {
+<b class="fc">&nbsp;        this.javaClass = (Class)Preconditions.notNull(javaClass, &quot;Class must not be null&quot;);</b>
+&nbsp;        this.className = this.javaClass.getName();
+&nbsp;        this.filePosition = filePosition;
+&nbsp;    }
+&nbsp;
+&nbsp;    public final String getClassName() {
+&nbsp;        return this.className;
+&nbsp;    }
+&nbsp;
+&nbsp;    public final Class&lt;?&gt; getJavaClass() {
+&nbsp;        if (this.javaClass == null) {
+<b class="nc">&nbsp;            this.javaClass = (Class)ReflectionUtils.tryToLoadClass(this.className).getOrThrow((cause) -&gt; new PreconditionViolationException(&quot;Could not load class with name: &quot; + this.className, cause));</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        return this.javaClass;
+&nbsp;    }
+&nbsp;
+&nbsp;    public final Optional&lt;FilePosition&gt; getPosition() {
+&nbsp;        return Optional.ofNullable(this.filePosition);
+&nbsp;    }
+&nbsp;
+&nbsp;    public boolean equals(Object o) {
+&nbsp;        if (this == o) {
+&nbsp;            return true;
+&nbsp;        } else if (o != null &amp;&amp; this.getClass() == o.getClass()) {
+&nbsp;            ClassSource that = (ClassSource)o;
+&nbsp;            return Objects.equals(this.className, that.className) &amp;&amp; Objects.equals(this.filePosition, that.filePosition);
+&nbsp;        } else {
+&nbsp;            return false;
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    public int hashCode() {
+&nbsp;        return Objects.hash(new Object[]{this.className, this.filePosition});
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+<b class="nc">&nbsp;    public String toString() {</b>
+<b class="nc">&nbsp;        return (new ToStringBuilder(this)).append(&quot;className&quot;, this.className).append(&quot;filePosition&quot;, this.filePosition).toString();</b>
+&nbsp;    }
+<b class="nc">&nbsp;}</b>
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-06-10 19:25</div>
+</div>
+</body>
+</html>

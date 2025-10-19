@@ -1,0 +1,199 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > ShoppingCartCalculatorTest_Task2</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">&lt;empty package name&gt;</a>
+</div>
+
+<h1>Coverage Summary for Class: ShoppingCartCalculatorTest_Task2 (&lt;empty package name&gt;)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">ShoppingCartCalculatorTest_Task2</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/29)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;import org.junit.jupiter.api.BeforeEach;
+&nbsp;import org.junit.jupiter.api.Test;
+&nbsp;import static org.junit.jupiter.api.Assertions.*;
+&nbsp;
+<b class="nc">&nbsp;public class ShoppingCartCalculatorTest_Task2 {</b>
+&nbsp;
+&nbsp;    private ShoppingCartCalculator cart;
+&nbsp;    private Product discountProduct;
+&nbsp;    private Product noDiscountProduct;
+&nbsp;    private Product freeProduct;
+&nbsp;
+&nbsp;    @BeforeEach
+&nbsp;    public void setUp() {
+<b class="nc">&nbsp;        cart = new ShoppingCartCalculator();</b>
+<b class="nc">&nbsp;        discountProduct = new Product(&quot;001&quot;, &quot;Pen&quot;, 10.0, true);</b>
+<b class="nc">&nbsp;        noDiscountProduct = new Product(&quot;002&quot;, &quot;Notebook&quot;, 20.0, false);</b>
+<b class="nc">&nbsp;        freeProduct = new Product(&quot;003&quot;, &quot;Free&quot;, 0.0, false);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * 主路径1：正常结账流程，商品有折扣，支付成功（WeChat）
+&nbsp;     * 反复添加商品
+&nbsp;     * 路径：开始 → for循环 → 判断折扣 → 计算total → 判断四条件成立 → pay()成功 → 清空购物车 → 成功返回
+&nbsp;     */
+&nbsp;    @Test
+&nbsp;    public void testCheckout_Discounted_WeChat_Success() {
+<b class="nc">&nbsp;        cart.addItem(discountProduct, 1); // 1 x 10 = 9.0</b>
+<b class="nc">&nbsp;        cart.addItem(discountProduct, 2);</b>
+<b class="nc">&nbsp;        PaymentMethod payment = new WeChatPayment(100);</b>
+<b class="nc">&nbsp;        boolean result = cart.checkout(payment);</b>
+<b class="nc">&nbsp;        assertTrue(result);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * 主路径2：正常结账流程，商品无折扣，支付成功（CreditCard）
+&nbsp;     * 路径：开始 → for循环 → 判断无折扣 → 计算total → 判断四条件成立 → pay()成功 → 清空购物车 → 成功返回
+&nbsp;     */
+&nbsp;    @Test
+&nbsp;    public void testCheckout_NoDiscount_CreditCard_Success() {
+<b class="nc">&nbsp;        cart.addItem(noDiscountProduct, 1); // 1 x 20 = 20.0</b>
+<b class="nc">&nbsp;        PaymentMethod payment = new CreditCardPayment(100);</b>
+<b class="nc">&nbsp;        boolean result = cart.checkout(payment);</b>
+<b class="nc">&nbsp;        assertTrue(result);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * 主路径3：支付失败（WeChat）
+&nbsp;     * 路径：开始 → for循环 → 判断折扣/无折扣 → 计算total → 判断四条件成立 → pay()失败 → 打印失败 → 返回false
+&nbsp;     */
+&nbsp;    @Test
+&nbsp;    public void testCheckout_PaymentFails() {
+<b class="nc">&nbsp;        cart.addItem(noDiscountProduct, 1); // 20.0</b>
+<b class="nc">&nbsp;        PaymentMethod payment = new WeChatPayment(10); // 不够</b>
+<b class="nc">&nbsp;        boolean result = cart.checkout(payment);</b>
+<b class="nc">&nbsp;        assertFalse(result);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * 主路径4：paymentMethod == null
+&nbsp;     * 路径：开始 → for循环 → 判断折扣 → 计算total → 条件不成立（null）→ 失败返回
+&nbsp;     */
+&nbsp;    @Test
+&nbsp;    public void testCheckout_NullPaymentMethod() {
+<b class="nc">&nbsp;        cart.addItem(noDiscountProduct, 1);</b>
+<b class="nc">&nbsp;        boolean result = cart.checkout(null);</b>
+<b class="nc">&nbsp;        assertFalse(result);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * 主路径5：购物车中有免费物品，total = 0
+&nbsp;     * 路径：开始 → for循环不执行 → total==0 → fail
+&nbsp;     */
+&nbsp;    @Test
+&nbsp;    public void testCheckout_EmptyCart() {
+<b class="nc">&nbsp;        cart.addItem(freeProduct, 1);</b>
+<b class="nc">&nbsp;        PaymentMethod payment = new WeChatPayment(100);</b>
+<b class="nc">&nbsp;        boolean result = cart.checkout(payment);</b>
+<b class="nc">&nbsp;        assertFalse(result);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * 主路径6：购物车为空
+&nbsp;     * 路径：开始 → for循环不执行 → total==0 → fail
+&nbsp;     */
+&nbsp;    @Test
+&nbsp;    public void test_CheckoutWithEmptyCart_ShouldFail() {
+&nbsp;        ShoppingCartCalculator cart;
+<b class="nc">&nbsp;        cart = new ShoppingCartCalculator();</b>
+<b class="nc">&nbsp;        PaymentMethod payment = new WeChatPayment(100);</b>
+&nbsp;        // 不添加任何商品
+<b class="nc">&nbsp;        boolean result = cart.checkout(payment);</b>
+&nbsp;
+<b class="nc">&nbsp;        assertFalse(result); // 应该失败，因为购物车是空的</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-06-10 21:54</div>
+</div>
+</body>
+</html>

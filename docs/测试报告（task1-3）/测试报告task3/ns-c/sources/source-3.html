@@ -1,0 +1,167 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > ClassOrderingVisitor</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">org.junit.jupiter.engine.discovery</a>
+</div>
+
+<h1>Coverage Summary for Class: ClassOrderingVisitor (org.junit.jupiter.engine.discovery)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">ClassOrderingVisitor</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    60%
+  </span>
+  <span class="absValue">
+    (6/10)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    25%
+  </span>
+  <span class="absValue">
+    (1/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    78.3%
+  </span>
+  <span class="absValue">
+    (18/23)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;//
+&nbsp;// Source code recreated from a .class file by IntelliJ IDEA
+&nbsp;// (powered by FernFlower decompiler)
+&nbsp;//
+&nbsp;
+&nbsp;package org.junit.jupiter.engine.discovery;
+&nbsp;
+&nbsp;import java.lang.reflect.AnnotatedElement;
+&nbsp;import java.util.List;
+&nbsp;import java.util.function.Consumer;
+&nbsp;import org.junit.jupiter.api.ClassOrderer;
+&nbsp;import org.junit.jupiter.api.TestClassOrder;
+&nbsp;import org.junit.jupiter.engine.config.JupiterConfiguration;
+&nbsp;import org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor;
+&nbsp;import org.junit.jupiter.engine.descriptor.JupiterEngineDescriptor;
+&nbsp;import org.junit.platform.commons.util.AnnotationUtils;
+&nbsp;import org.junit.platform.commons.util.ReflectionUtils;
+&nbsp;import org.junit.platform.engine.TestDescriptor;
+&nbsp;
+&nbsp;class ClassOrderingVisitor extends AbstractOrderingVisitor&lt;JupiterEngineDescriptor, ClassBasedTestDescriptor, DefaultClassDescriptor&gt; {
+&nbsp;    private final JupiterConfiguration configuration;
+&nbsp;
+&nbsp;    ClassOrderingVisitor(JupiterConfiguration configuration) {
+&nbsp;        this.configuration = configuration;
+&nbsp;    }
+&nbsp;
+&nbsp;    public void visit(TestDescriptor testDescriptor) {
+&nbsp;        ClassOrderer globalClassOrderer = (ClassOrderer)this.configuration.getDefaultTestClassOrderer().orElse((Object)null);
+&nbsp;        this.doWithMatchingDescriptor(JupiterEngineDescriptor.class, testDescriptor, (descriptor) -&gt; this.orderContainedClasses(descriptor, globalClassOrderer), (descriptor) -&gt; &quot;Failed to order classes&quot;);
+&nbsp;    }
+&nbsp;
+&nbsp;    private void orderContainedClasses(JupiterEngineDescriptor jupiterEngineDescriptor, ClassOrderer classOrderer) {
+&nbsp;        this.orderChildrenTestDescriptors(jupiterEngineDescriptor, ClassBasedTestDescriptor.class, DefaultClassDescriptor::new, this.createDescriptorWrapperOrderer(classOrderer));
+<b class="fc">&nbsp;    }</b>
+<b class="fc">&nbsp;</b>
+&nbsp;    protected AbstractOrderingVisitor&lt;JupiterEngineDescriptor, ClassBasedTestDescriptor, DefaultClassDescriptor&gt;.DescriptorWrapperOrderer getDescriptorWrapperOrderer(AbstractOrderingVisitor&lt;JupiterEngineDescriptor, ClassBasedTestDescriptor, DefaultClassDescriptor&gt;.DescriptorWrapperOrderer inheritedDescriptorWrapperOrderer, AbstractAnnotatedDescriptorWrapper&lt;?&gt; descriptorWrapper) {
+&nbsp;        AnnotatedElement annotatedElement = descriptorWrapper.getAnnotatedElement();
+&nbsp;        return (AbstractOrderingVisitor.DescriptorWrapperOrderer)AnnotationUtils.findAnnotation(annotatedElement, TestClassOrder.class).map(TestClassOrder::value).map((x$0) -&gt; (ClassOrderer)ReflectionUtils.newInstance(x$0, new Object[0])).map(this::createDescriptorWrapperOrderer).orElse(inheritedDescriptorWrapperOrderer);
+&nbsp;    }
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;    private AbstractOrderingVisitor&lt;JupiterEngineDescriptor, ClassBasedTestDescriptor, DefaultClassDescriptor&gt;.DescriptorWrapperOrderer createDescriptorWrapperOrderer(ClassOrderer classOrderer) {</b>
+<b class="fc">&nbsp;        Consumer&lt;List&lt;DefaultClassDescriptor&gt;&gt; orderingAction = classOrderer == null ? null : (classDescriptors) -&gt; classOrderer.orderClasses(new DefaultClassOrdererContext(classDescriptors, this.configuration));</b>
+<b class="nc">&nbsp;        AbstractOrderingVisitor.MessageGenerator descriptorsAddedMessageGenerator = (number) -&gt; String.format(&quot;ClassOrderer [%s] added %s ClassDescriptor(s) which will be ignored.&quot;, nullSafeToString(classOrderer), number);</b>
+&nbsp;        AbstractOrderingVisitor.MessageGenerator descriptorsRemovedMessageGenerator = (number) -&gt; String.format(&quot;ClassOrderer [%s] removed %s ClassDescriptor(s) which will be retained with arbitrary ordering.&quot;, nullSafeToString(classOrderer), number);
+&nbsp;        return new AbstractOrderingVisitor.DescriptorWrapperOrderer(this, orderingAction, descriptorsAddedMessageGenerator, descriptorsRemovedMessageGenerator);
+&nbsp;    }
+<b class="fc">&nbsp;</b>
+&nbsp;    private static String nullSafeToString(ClassOrderer classOrderer) {
+&nbsp;        return classOrderer != null ? classOrderer.getClass().getName() : &quot;&lt;unknown&gt;&quot;;
+&nbsp;    }
+<b class="fc">&nbsp;}</b>
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-06-10 21:54</div>
+</div>
+</body>
+</html>

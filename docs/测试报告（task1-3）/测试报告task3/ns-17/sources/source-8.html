@@ -1,0 +1,242 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > MethodSelector</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">org.junit.platform.engine.discovery</a>
+</div>
+
+<h1>Coverage Summary for Class: MethodSelector (org.junit.platform.engine.discovery)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">MethodSelector</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    33.3%
+  </span>
+  <span class="absValue">
+    (6/18)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    12.5%
+  </span>
+  <span class="absValue">
+    (2/16)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    26.9%
+  </span>
+  <span class="absValue">
+    (14/52)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;//
+&nbsp;// Source code recreated from a .class file by IntelliJ IDEA
+&nbsp;// (powered by FernFlower decompiler)
+&nbsp;//
+&nbsp;
+&nbsp;package org.junit.platform.engine.discovery;
+&nbsp;
+&nbsp;import java.lang.reflect.Method;
+&nbsp;import java.util.Objects;
+&nbsp;import org.apiguardian.api.API;
+&nbsp;import org.apiguardian.api.API.Status;
+&nbsp;import org.junit.platform.commons.PreconditionViolationException;
+&nbsp;import org.junit.platform.commons.util.ClassUtils;
+&nbsp;import org.junit.platform.commons.util.ReflectionUtils;
+&nbsp;import org.junit.platform.commons.util.StringUtils;
+&nbsp;import org.junit.platform.commons.util.ToStringBuilder;
+&nbsp;import org.junit.platform.engine.DiscoverySelector;
+&nbsp;
+&nbsp;@API(
+&nbsp;    status = Status.STABLE,
+&nbsp;    since = &quot;1.0&quot;
+&nbsp;)
+&nbsp;public class MethodSelector implements DiscoverySelector {
+&nbsp;    private final String className;
+&nbsp;    private final String methodName;
+&nbsp;    private final String methodParameterTypes;
+&nbsp;    private Class&lt;?&gt; javaClass;
+&nbsp;    private Method javaMethod;
+&nbsp;
+&nbsp;    MethodSelector(String className, String methodName) {
+&nbsp;        this(className, methodName, &quot;&quot;);
+&nbsp;    }
+&nbsp;
+&nbsp;    MethodSelector(String className, String methodName, String methodParameterTypes) {
+&nbsp;        this.className = className;
+&nbsp;        this.methodName = methodName;
+&nbsp;        this.methodParameterTypes = methodParameterTypes;
+&nbsp;    }
+&nbsp;
+&nbsp;    MethodSelector(Class&lt;?&gt; javaClass, String methodName) {
+&nbsp;        this(javaClass, methodName, &quot;&quot;);
+&nbsp;    }
+&nbsp;
+&nbsp;    MethodSelector(Class&lt;?&gt; javaClass, String methodName, String methodParameterTypes) {
+&nbsp;        this.javaClass = javaClass;
+&nbsp;        this.className = javaClass.getName();
+&nbsp;        this.methodName = methodName;
+&nbsp;        this.methodParameterTypes = methodParameterTypes;
+&nbsp;    }
+&nbsp;
+&nbsp;    MethodSelector(Class&lt;?&gt; javaClass, Method method) {
+&nbsp;        this.javaClass = javaClass;
+&nbsp;        this.className = javaClass.getName();
+&nbsp;        this.javaMethod = method;
+&nbsp;        this.methodName = method.getName();
+&nbsp;        this.methodParameterTypes = ClassUtils.nullSafeToString(method.getParameterTypes());
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getClassName() {
+&nbsp;        return this.className;
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getMethodName() {
+<b class="nc">&nbsp;        return this.methodName;</b>
+&nbsp;    }
+&nbsp;
+<b class="nc">&nbsp;    public String getMethodParameterTypes() {</b>
+<b class="nc">&nbsp;        return this.methodParameterTypes;</b>
+<b class="nc">&nbsp;    }</b>
+<b class="nc">&nbsp;</b>
+&nbsp;    public Class&lt;?&gt; getJavaClass() {
+&nbsp;        this.lazyLoadJavaClass();
+&nbsp;        return this.javaClass;
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public Method getJavaMethod() {
+<b class="nc">&nbsp;        this.lazyLoadJavaMethod();</b>
+<b class="nc">&nbsp;        return this.javaMethod;</b>
+<b class="nc">&nbsp;    }</b>
+<b class="nc">&nbsp;</b>
+<b class="nc">&nbsp;    private void lazyLoadJavaClass() {</b>
+&nbsp;        if (this.javaClass == null) {
+&nbsp;            this.javaClass = (Class)ReflectionUtils.tryToLoadClass(this.className).getOrThrow((cause) -&gt; new PreconditionViolationException(&quot;Could not load class with name: &quot; + this.className, cause));
+<b class="fc">&nbsp;        }</b>
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;    }</b>
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;    private void lazyLoadJavaMethod() {</b>
+<b class="fc">&nbsp;        this.lazyLoadJavaClass();</b>
+&nbsp;        if (this.javaMethod == null) {
+&nbsp;            if (StringUtils.isNotBlank(this.methodParameterTypes)) {
+&nbsp;                this.javaMethod = (Method)ReflectionUtils.findMethod(this.javaClass, this.methodName, this.methodParameterTypes).orElseThrow(() -&gt; new PreconditionViolationException(String.format(&quot;Could not find method with name [%s] and parameter types [%s] in class [%s].&quot;, this.methodName, this.methodParameterTypes, this.javaClass.getName())));
+&nbsp;            } else {
+&nbsp;                this.javaMethod = (Method)ReflectionUtils.findMethod(this.javaClass, this.methodName, new Class[0]).orElseThrow(() -&gt; new PreconditionViolationException(String.format(&quot;Could not find method with name [%s] in class [%s].&quot;, this.methodName, this.javaClass.getName())));
+&nbsp;            }
+<b class="nc">&nbsp;        }</b>
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;1.3&quot;
+<b class="nc">&nbsp;    )</b>
+&nbsp;    public boolean equals(Object o) {
+&nbsp;        if (this == o) {
+&nbsp;            return true;
+&nbsp;        } else if (o != null &amp;&amp; this.getClass() == o.getClass()) {
+&nbsp;            MethodSelector that = (MethodSelector)o;
+&nbsp;            return Objects.equals(this.className, that.className) &amp;&amp; Objects.equals(this.methodName, that.methodName) &amp;&amp; Objects.equals(this.methodParameterTypes, that.methodParameterTypes);
+&nbsp;        } else {
+&nbsp;            return false;
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    @API(
+&nbsp;        status = Status.STABLE,
+&nbsp;        since = &quot;1.3&quot;
+&nbsp;    )
+&nbsp;    public int hashCode() {
+&nbsp;        return Objects.hash(new Object[]{this.className, this.methodName, this.methodParameterTypes});
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    public String toString() {
+&nbsp;        return (new ToStringBuilder(this)).append(&quot;className&quot;, this.className).append(&quot;methodName&quot;, this.methodName).append(&quot;methodParameterTypes&quot;, this.methodParameterTypes).toString();
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-06-10 21:54</div>
+</div>
+</body>
+</html>

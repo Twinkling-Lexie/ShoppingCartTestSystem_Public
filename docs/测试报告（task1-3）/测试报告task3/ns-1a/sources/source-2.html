@@ -1,0 +1,362 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > EngineDiscoveryRequestResolution</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">org.junit.platform.engine.support.discovery</a>
+</div>
+
+<h1>Coverage Summary for Class: EngineDiscoveryRequestResolution (org.junit.platform.engine.support.discovery)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">EngineDiscoveryRequestResolution</td>
+<td class="coverageStat">
+  <span class="percent">
+    91.7%
+  </span>
+  <span class="absValue">
+    (11/12)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    41.7%
+  </span>
+  <span class="absValue">
+    (15/36)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    67.9%
+  </span>
+  <span class="absValue">
+    (53/78)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">EngineDiscoveryRequestResolution$DefaultContext</td>
+<td class="coverageStat">
+  <span class="percent">
+    66.7%
+  </span>
+  <span class="absValue">
+    (4/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    33.3%
+  </span>
+  <span class="absValue">
+    (4/12)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    44.4%
+  </span>
+  <span class="absValue">
+    (12/27)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    83.3%
+  </span>
+  <span class="absValue">
+    (15/18)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    39.6%
+  </span>
+  <span class="absValue">
+    (19/48)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    61.9%
+  </span>
+  <span class="absValue">
+    (65/105)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;//
+&nbsp;// Source code recreated from a .class file by IntelliJ IDEA
+&nbsp;// (powered by FernFlower decompiler)
+&nbsp;//
+&nbsp;
+&nbsp;package org.junit.platform.engine.support.discovery;
+&nbsp;
+&nbsp;import java.util.ArrayDeque;
+&nbsp;import java.util.HashMap;
+&nbsp;import java.util.LinkedHashMap;
+&nbsp;import java.util.List;
+&nbsp;import java.util.Map;
+&nbsp;import java.util.Objects;
+&nbsp;import java.util.Optional;
+&nbsp;import java.util.Queue;
+&nbsp;import java.util.Set;
+&nbsp;import java.util.function.Function;
+&nbsp;import java.util.function.Supplier;
+&nbsp;import java.util.stream.Collectors;
+&nbsp;import org.junit.platform.commons.JUnitException;
+&nbsp;import org.junit.platform.commons.util.CollectionUtils;
+&nbsp;import org.junit.platform.commons.util.UnrecoverableExceptions;
+&nbsp;import org.junit.platform.engine.DiscoverySelector;
+&nbsp;import org.junit.platform.engine.EngineDiscoveryListener;
+&nbsp;import org.junit.platform.engine.EngineDiscoveryRequest;
+&nbsp;import org.junit.platform.engine.SelectorResolutionResult;
+&nbsp;import org.junit.platform.engine.TestDescriptor;
+&nbsp;import org.junit.platform.engine.UniqueId;
+&nbsp;import org.junit.platform.engine.discovery.ClassSelector;
+&nbsp;import org.junit.platform.engine.discovery.ClasspathResourceSelector;
+&nbsp;import org.junit.platform.engine.discovery.ClasspathRootSelector;
+&nbsp;import org.junit.platform.engine.discovery.DirectorySelector;
+&nbsp;import org.junit.platform.engine.discovery.FileSelector;
+&nbsp;import org.junit.platform.engine.discovery.MethodSelector;
+&nbsp;import org.junit.platform.engine.discovery.ModuleSelector;
+&nbsp;import org.junit.platform.engine.discovery.NestedClassSelector;
+&nbsp;import org.junit.platform.engine.discovery.NestedMethodSelector;
+&nbsp;import org.junit.platform.engine.discovery.PackageSelector;
+&nbsp;import org.junit.platform.engine.discovery.UniqueIdSelector;
+&nbsp;import org.junit.platform.engine.discovery.UriSelector;
+&nbsp;import org.junit.platform.engine.support.discovery.SelectorResolver.Match;
+&nbsp;import org.junit.platform.engine.support.discovery.SelectorResolver.Resolution;
+&nbsp;
+&nbsp;class EngineDiscoveryRequestResolution {
+&nbsp;    private final EngineDiscoveryRequest request;
+&nbsp;    private final SelectorResolver.Context defaultContext;
+&nbsp;    private final List&lt;SelectorResolver&gt; resolvers;
+&nbsp;    private final List&lt;TestDescriptor.Visitor&gt; visitors;
+&nbsp;    private final TestDescriptor engineDescriptor;
+&nbsp;    private final Map&lt;DiscoverySelector, SelectorResolver.Resolution&gt; resolvedSelectors = new LinkedHashMap();
+&nbsp;    private final Map&lt;UniqueId, SelectorResolver.Match&gt; resolvedUniqueIds = new LinkedHashMap();
+&nbsp;    private final Queue&lt;DiscoverySelector&gt; remainingSelectors = new ArrayDeque();
+&nbsp;    private final Map&lt;DiscoverySelector, SelectorResolver.Context&gt; contextBySelector = new HashMap();
+&nbsp;
+&nbsp;    EngineDiscoveryRequestResolution(EngineDiscoveryRequest request, TestDescriptor engineDescriptor, List&lt;SelectorResolver&gt; resolvers, List&lt;TestDescriptor.Visitor&gt; visitors) {
+&nbsp;        this.request = request;
+<b class="fc">&nbsp;        this.engineDescriptor = engineDescriptor;</b>
+&nbsp;        this.resolvers = resolvers;
+&nbsp;        this.visitors = visitors;
+&nbsp;        this.defaultContext = new DefaultContext((TestDescriptor)null);
+&nbsp;        this.resolvedUniqueIds.put(engineDescriptor.getUniqueId(), Match.exact(engineDescriptor));
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    void run() {</b>
+<b class="fc">&nbsp;        this.remainingSelectors.addAll(this.request.getSelectorsByType(DiscoverySelector.class));</b>
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;        while(!this.remainingSelectors.isEmpty()) {</b>
+&nbsp;            this.resolveCompletely((DiscoverySelector)this.remainingSelectors.poll());
+&nbsp;        }
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;        List var10000 = this.visitors;</b>
+<b class="fc">&nbsp;        TestDescriptor var10001 = this.engineDescriptor;</b>
+<b class="fc">&nbsp;        Objects.requireNonNull(var10001);</b>
+<b class="fc">&nbsp;        var10000.forEach(var10001::accept);</b>
+<b class="fc">&nbsp;    }</b>
+<b class="fc">&nbsp;</b>
+&nbsp;    private void resolveCompletely(DiscoverySelector selector) {
+&nbsp;        EngineDiscoveryListener discoveryListener = this.request.getDiscoveryListener();
+&nbsp;        UniqueId engineId = this.engineDescriptor.getUniqueId();
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;        try {</b>
+<b class="fc">&nbsp;            Optional&lt;SelectorResolver.Resolution&gt; result = this.resolve(selector);</b>
+&nbsp;            if (result.isPresent()) {
+<b class="fc">&nbsp;                discoveryListener.selectorProcessed(engineId, selector, SelectorResolutionResult.resolved());</b>
+&nbsp;                this.enqueueAdditionalSelectors((SelectorResolver.Resolution)result.get());
+&nbsp;            } else {
+&nbsp;                discoveryListener.selectorProcessed(engineId, selector, SelectorResolutionResult.unresolved());
+<b class="fc">&nbsp;            }</b>
+<b class="fc">&nbsp;        } catch (Throwable t) {</b>
+&nbsp;            UnrecoverableExceptions.rethrowIfUnrecoverable(t);
+<b class="fc">&nbsp;            discoveryListener.selectorProcessed(engineId, selector, SelectorResolutionResult.failed(t));</b>
+<b class="pc">&nbsp;        }</b>
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    private void enqueueAdditionalSelectors(SelectorResolver.Resolution resolution) {
+<b class="nc">&nbsp;        this.remainingSelectors.addAll(resolution.getSelectors());</b>
+&nbsp;        resolution.getMatches().stream().filter(SelectorResolver.Match::isExact).forEach((match) -&gt; {
+&nbsp;            Set&lt;? extends DiscoverySelector&gt; childSelectors = match.expand();
+&nbsp;            if (!childSelectors.isEmpty()) {
+<b class="nc">&nbsp;                this.remainingSelectors.addAll(childSelectors);</b>
+<b class="nc">&nbsp;                DefaultContext context = new DefaultContext(match.getTestDescriptor());</b>
+&nbsp;                childSelectors.forEach((selector) -&gt; this.contextBySelector.put(selector, context));
+&nbsp;            }
+&nbsp;
+&nbsp;        });
+<b class="fc">&nbsp;    }</b>
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;    private Optional&lt;SelectorResolver.Resolution&gt; resolve(DiscoverySelector selector) {</b>
+<b class="fc">&nbsp;        if (this.resolvedSelectors.containsKey(selector)) {</b>
+<b class="fc">&nbsp;            return Optional.of((SelectorResolver.Resolution)this.resolvedSelectors.get(selector));</b>
+<b class="fc">&nbsp;        } else {</b>
+<b class="fc">&nbsp;            return selector instanceof UniqueIdSelector ? this.resolveUniqueId((UniqueIdSelector)selector) : this.resolve(selector, (resolver) -&gt; {</b>
+&nbsp;                SelectorResolver.Context context = this.getContext(selector);
+&nbsp;                if (selector instanceof ClasspathResourceSelector) {
+&nbsp;                    return resolver.resolve((ClasspathResourceSelector)selector, context);
+&nbsp;                } else if (selector instanceof ClasspathRootSelector) {
+&nbsp;                    return resolver.resolve((ClasspathRootSelector)selector, context);
+<b class="pc">&nbsp;                } else if (selector instanceof ClassSelector) {</b>
+<b class="nc">&nbsp;                    return resolver.resolve((ClassSelector)selector, context);</b>
+&nbsp;                } else if (selector instanceof NestedClassSelector) {
+<b class="pc">&nbsp;                    return resolver.resolve((NestedClassSelector)selector, context);</b>
+<b class="nc">&nbsp;                } else if (selector instanceof DirectorySelector) {</b>
+&nbsp;                    return resolver.resolve((DirectorySelector)selector, context);
+<b class="fc">&nbsp;                } else if (selector instanceof FileSelector) {</b>
+<b class="fc">&nbsp;                    return resolver.resolve((FileSelector)selector, context);</b>
+<b class="pc">&nbsp;                } else if (selector instanceof MethodSelector) {</b>
+<b class="nc">&nbsp;                    return resolver.resolve((MethodSelector)selector, context);</b>
+&nbsp;                } else if (selector instanceof NestedMethodSelector) {
+<b class="pc">&nbsp;                    return resolver.resolve((NestedMethodSelector)selector, context);</b>
+<b class="nc">&nbsp;                } else if (selector instanceof ModuleSelector) {</b>
+&nbsp;                    return resolver.resolve((ModuleSelector)selector, context);
+<b class="fc">&nbsp;                } else if (selector instanceof PackageSelector) {</b>
+<b class="fc">&nbsp;                    return resolver.resolve((PackageSelector)selector, context);</b>
+&nbsp;                } else {
+<b class="pc">&nbsp;                    return selector instanceof UriSelector ? resolver.resolve((UriSelector)selector, context) : resolver.resolve(selector, context);</b>
+<b class="nc">&nbsp;                }</b>
+&nbsp;            });
+<b class="pc">&nbsp;        }</b>
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+<b class="pc">&nbsp;    private Optional&lt;SelectorResolver.Resolution&gt; resolveUniqueId(UniqueIdSelector selector) {</b>
+<b class="nc">&nbsp;        UniqueId uniqueId = selector.getUniqueId();</b>
+&nbsp;        if (this.resolvedUniqueIds.containsKey(uniqueId)) {
+<b class="pc">&nbsp;            return Optional.of(Resolution.match((SelectorResolver.Match)this.resolvedUniqueIds.get(uniqueId)));</b>
+<b class="fc">&nbsp;        } else {</b>
+&nbsp;            return !uniqueId.hasPrefix(this.engineDescriptor.getUniqueId()) ? Optional.empty() : this.resolve(selector, (resolver) -&gt; resolver.resolve(selector, this.getContext(selector)));
+<b class="nc">&nbsp;        }</b>
+<b class="nc">&nbsp;    }</b>
+&nbsp;
+<b class="nc">&nbsp;    private SelectorResolver.Context getContext(DiscoverySelector selector) {</b>
+<b class="nc">&nbsp;        return (SelectorResolver.Context)this.contextBySelector.getOrDefault(selector, this.defaultContext);</b>
+&nbsp;    }
+<b class="nc">&nbsp;</b>
+<b class="nc">&nbsp;    private Optional&lt;SelectorResolver.Resolution&gt; resolve(DiscoverySelector selector, Function&lt;SelectorResolver, SelectorResolver.Resolution&gt; resolutionFunction) {</b>
+&nbsp;        return this.resolvers.stream().map(resolutionFunction).filter(SelectorResolver.Resolution::isResolved).findFirst().map((resolution) -&gt; {
+<b class="nc">&nbsp;            this.contextBySelector.remove(selector);</b>
+<b class="nc">&nbsp;            this.resolvedSelectors.put(selector, resolution);</b>
+&nbsp;            resolution.getMatches().forEach((match) -&gt; this.resolvedUniqueIds.put(match.getTestDescriptor().getUniqueId(), match));
+<b class="nc">&nbsp;            return resolution;</b>
+&nbsp;        });
+&nbsp;    }
+&nbsp;
+&nbsp;    private class DefaultContext implements SelectorResolver.Context {
+<b class="nc">&nbsp;        private final TestDescriptor parent;</b>
+<b class="nc">&nbsp;</b>
+<b class="nc">&nbsp;        DefaultContext(TestDescriptor parent) {</b>
+&nbsp;            this.parent = parent;
+<b class="nc">&nbsp;        }</b>
+<b class="nc">&nbsp;</b>
+&nbsp;        public &lt;T extends TestDescriptor&gt; Optional&lt;T&gt; addToParent(Function&lt;TestDescriptor, Optional&lt;T&gt;&gt; creator) {
+<b class="nc">&nbsp;            return this.parent != null ? this.createAndAdd(this.parent, creator) : this.createAndAdd(EngineDiscoveryRequestResolution.this.engineDescriptor, creator);</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        public &lt;T extends TestDescriptor&gt; Optional&lt;T&gt; addToParent(Supplier&lt;DiscoverySelector&gt; parentSelectorSupplier, Function&lt;TestDescriptor, Optional&lt;T&gt;&gt; creator) {
+<b class="fc">&nbsp;            return this.parent != null ? this.createAndAdd(this.parent, creator) : this.resolve((DiscoverySelector)parentSelectorSupplier.get()).flatMap((parent) -&gt; this.createAndAdd(parent, creator));</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        public Optional&lt;TestDescriptor&gt; resolve(DiscoverySelector selector) {
+&nbsp;            return EngineDiscoveryRequestResolution.this.resolve(selector).map(SelectorResolver.Resolution::getMatches).flatMap((matches) -&gt; {
+&nbsp;                if (matches.size() &gt; 1) {
+<b class="fc">&nbsp;                    String stringRepresentation = (String)matches.stream().map(SelectorResolver.Match::getTestDescriptor).map(Objects::toString).collect(Collectors.joining(&quot;, &quot;));</b>
+<b class="fc">&nbsp;                    throw new JUnitException(&quot;Selector &quot; + selector + &quot; did not yield unique test descriptor: &quot; + stringRepresentation);</b>
+<b class="fc">&nbsp;                } else {</b>
+<b class="fc">&nbsp;                    return matches.size() == 1 ? Optional.of(((SelectorResolver.Match)CollectionUtils.getOnlyElement(matches)).getTestDescriptor()) : Optional.empty();</b>
+<b class="fc">&nbsp;                }</b>
+<b class="fc">&nbsp;            });</b>
+<b class="fc">&nbsp;        }</b>
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;        private &lt;T extends TestDescriptor&gt; Optional&lt;T&gt; createAndAdd(TestDescriptor parent, Function&lt;TestDescriptor, Optional&lt;T&gt;&gt; creator) {</b>
+<b class="fc">&nbsp;            Optional&lt;T&gt; child = (Optional)creator.apply(parent);</b>
+&nbsp;            if (child.isPresent()) {
+&nbsp;                UniqueId uniqueId = ((TestDescriptor)child.get()).getUniqueId();
+&nbsp;                if (EngineDiscoveryRequestResolution.this.resolvedUniqueIds.containsKey(uniqueId)) {
+&nbsp;                    return Optional.of(((SelectorResolver.Match)EngineDiscoveryRequestResolution.this.resolvedUniqueIds.get(uniqueId)).getTestDescriptor());
+&nbsp;                }
+&nbsp;
+&nbsp;                parent.addChild((TestDescriptor)child.get());
+&nbsp;            }
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;            return child;</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-06-10 21:54</div>
+</div>
+</body>
+</html>

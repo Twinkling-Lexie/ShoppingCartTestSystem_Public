@@ -1,0 +1,228 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > AbstractTestDescriptor</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">org.junit.platform.engine.support.descriptor</a>
+</div>
+
+<h1>Coverage Summary for Class: AbstractTestDescriptor (org.junit.platform.engine.support.descriptor)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">AbstractTestDescriptor</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    68.8%
+  </span>
+  <span class="absValue">
+    (11/16)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    43.6%
+  </span>
+  <span class="absValue">
+    (17/39)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;//
+&nbsp;// Source code recreated from a .class file by IntelliJ IDEA
+&nbsp;// (powered by FernFlower decompiler)
+&nbsp;//
+&nbsp;
+&nbsp;package org.junit.platform.engine.support.descriptor;
+&nbsp;
+&nbsp;import java.util.Collections;
+&nbsp;import java.util.LinkedHashSet;
+&nbsp;import java.util.Optional;
+&nbsp;import java.util.Set;
+&nbsp;import org.apiguardian.api.API;
+&nbsp;import org.apiguardian.api.API.Status;
+&nbsp;import org.junit.platform.commons.util.Preconditions;
+&nbsp;import org.junit.platform.engine.TestDescriptor;
+&nbsp;import org.junit.platform.engine.TestSource;
+&nbsp;import org.junit.platform.engine.TestTag;
+&nbsp;import org.junit.platform.engine.UniqueId;
+&nbsp;
+&nbsp;@API(
+&nbsp;    status = Status.STABLE,
+&nbsp;    since = &quot;1.0&quot;
+&nbsp;)
+&nbsp;public abstract class AbstractTestDescriptor implements TestDescriptor {
+&nbsp;    private final UniqueId uniqueId;
+&nbsp;    private final String displayName;
+&nbsp;    private final TestSource source;
+&nbsp;    private TestDescriptor parent;
+&nbsp;    protected final Set&lt;TestDescriptor&gt; children;
+&nbsp;
+&nbsp;    protected AbstractTestDescriptor(UniqueId uniqueId, String displayName) {
+&nbsp;        this(uniqueId, displayName, (TestSource)null);
+&nbsp;    }
+&nbsp;
+&nbsp;    protected AbstractTestDescriptor(UniqueId uniqueId, String displayName, TestSource source) {
+&nbsp;        this.children = Collections.synchronizedSet(new LinkedHashSet(16));
+&nbsp;        this.uniqueId = (UniqueId)Preconditions.notNull(uniqueId, &quot;UniqueId must not be null&quot;);
+&nbsp;        this.displayName = Preconditions.notBlank(displayName, &quot;displayName must not be null or blank&quot;);
+&nbsp;        this.source = source;
+&nbsp;    }
+&nbsp;
+&nbsp;    public final UniqueId getUniqueId() {
+&nbsp;        return this.uniqueId;
+&nbsp;    }
+&nbsp;
+&nbsp;    public final String getDisplayName() {
+&nbsp;        return this.displayName;
+&nbsp;    }
+&nbsp;
+&nbsp;    public Set&lt;TestTag&gt; getTags() {
+&nbsp;        return Collections.emptySet();
+&nbsp;    }
+&nbsp;
+&nbsp;    public Optional&lt;TestSource&gt; getSource() {
+&nbsp;        return Optional.ofNullable(this.source);
+&nbsp;    }
+&nbsp;
+&nbsp;    public final Optional&lt;TestDescriptor&gt; getParent() {
+<b class="fc">&nbsp;        return Optional.ofNullable(this.parent);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public final void setParent(TestDescriptor parent) {
+&nbsp;        this.parent = parent;
+&nbsp;    }
+&nbsp;
+&nbsp;    public final Set&lt;? extends TestDescriptor&gt; getChildren() {
+&nbsp;        return Collections.unmodifiableSet(this.children);
+&nbsp;    }
+&nbsp;
+&nbsp;    public void addChild(TestDescriptor child) {
+&nbsp;        Preconditions.notNull(child, &quot;child must not be null&quot;);
+<b class="fc">&nbsp;        child.setParent(this);</b>
+&nbsp;        this.children.add(child);
+&nbsp;    }
+&nbsp;
+&nbsp;    public void removeChild(TestDescriptor child) {
+&nbsp;        Preconditions.notNull(child, &quot;child must not be null&quot;);
+&nbsp;        this.children.remove(child);
+&nbsp;        child.setParent((TestDescriptor)null);
+&nbsp;    }
+&nbsp;
+&nbsp;    public void removeFromHierarchy() {
+&nbsp;        Preconditions.condition(!this.isRoot(), &quot;cannot remove the root of a hierarchy&quot;);
+&nbsp;        this.parent.removeChild(this);
+&nbsp;        this.children.forEach((child) -&gt; child.setParent((TestDescriptor)null));
+&nbsp;        this.children.clear();
+<b class="fc">&nbsp;    }</b>
+<b class="fc">&nbsp;</b>
+<b class="fc">&nbsp;    public Optional&lt;? extends TestDescriptor&gt; findByUniqueId(UniqueId uniqueId) {</b>
+<b class="fc">&nbsp;        Preconditions.notNull(uniqueId, &quot;UniqueId must not be null&quot;);</b>
+&nbsp;        return this.getUniqueId().equals(uniqueId) ? Optional.of(this) : (Optional)this.children.stream().map((child) -&gt; child.findByUniqueId(uniqueId)).filter(Optional::isPresent).findAny().orElse(Optional.empty());
+&nbsp;    }
+&nbsp;
+&nbsp;    public final int hashCode() {
+<b class="fc">&nbsp;        return this.uniqueId.hashCode();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public final boolean equals(Object other) {
+&nbsp;        if (other == null) {
+<b class="fc">&nbsp;            return false;</b>
+&nbsp;        } else if (this.getClass() != other.getClass()) {
+&nbsp;            return false;
+&nbsp;        } else {
+&nbsp;            TestDescriptor that = (TestDescriptor)other;
+<b class="fc">&nbsp;            return this.getUniqueId().equals(that.getUniqueId());</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    public String toString() {
+<b class="fc">&nbsp;        return this.getClass().getSimpleName() + &quot;: &quot; + this.getUniqueId();</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-06-10 19:25</div>
+</div>
+</body>
+</html>

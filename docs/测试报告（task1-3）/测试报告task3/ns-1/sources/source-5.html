@@ -1,0 +1,179 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > ShoppingCartCalculatorTest_Task1</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">&lt;empty package name&gt;</a>
+</div>
+
+<h1>Coverage Summary for Class: ShoppingCartCalculatorTest_Task1 (&lt;empty package name&gt;)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">ShoppingCartCalculatorTest_Task1</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/28)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;import org.junit.jupiter.api.BeforeEach;
+&nbsp;import org.junit.jupiter.api.Test;
+&nbsp;import static org.junit.jupiter.api.Assertions.*;
+&nbsp;
+<b class="nc">&nbsp;public class ShoppingCartCalculatorTest_Task1 {</b>
+&nbsp;
+&nbsp;    private ShoppingCartCalculator cart;
+&nbsp;    private Product discountedProduct;
+&nbsp;    private Product nonDiscountedProduct;
+&nbsp;
+&nbsp;    @BeforeEach
+&nbsp;    public void setUp() {
+<b class="nc">&nbsp;        cart = new ShoppingCartCalculator();</b>
+<b class="nc">&nbsp;        discountedProduct = new Product(&quot;001&quot;, &quot;DiscountedPen&quot;, 100.0, true);</b>
+<b class="nc">&nbsp;        nonDiscountedProduct = new Product(&quot;002&quot;, &quot;RegularPen&quot;, 100.0, false);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    // T1: 打折商品 + 微信支付 =&gt; 成功
+&nbsp;    @Test
+&nbsp;    public void test_Discounted_WeChatPay_Success() {
+<b class="nc">&nbsp;        cart.addItem(discountedProduct, 1);</b>
+<b class="nc">&nbsp;        cart.addItem(discountedProduct, 2); // 总价 300 * 0.9 = 270 &lt; 600</b>
+&nbsp;//        boolean result = cart.checkout(weChatPay(600));
+<b class="nc">&nbsp;        boolean result = cart.checkout(new WeChatPayment(600));</b>
+<b class="nc">&nbsp;        assertTrue(result);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    // T2: 非打折商品 + 信用卡支付 =&gt; 成功
+&nbsp;    @Test
+&nbsp;    public void test_NonDiscounted_CreditCardPay_Success() {
+<b class="nc">&nbsp;        cart.addItem(nonDiscountedProduct, 1); // 100</b>
+<b class="nc">&nbsp;        boolean result = cart.checkout(new CreditCardPayment(150));</b>
+<b class="nc">&nbsp;        assertTrue(result);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    // T3: 非打折商品 + 0元商品 =&gt; total = 0 =&gt; 失败
+&nbsp;    @Test
+&nbsp;    public void test_ZeroTotal_Fail() {
+<b class="nc">&nbsp;        Product freeProduct = new Product(&quot;003&quot;, &quot;FreeItem&quot;, 0.0, false);</b>
+<b class="nc">&nbsp;        cart.addItem(freeProduct, 1);</b>
+<b class="nc">&nbsp;        boolean result = cart.checkout(new CreditCardPayment(10));</b>
+<b class="nc">&nbsp;        assertFalse(result);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    // T4: 非打折商品 + 打折商品 + 总价超过存款 =&gt; 失败
+&nbsp;    @Test
+&nbsp;    public void test_TotalExceedsLimit_Fail() {
+<b class="nc">&nbsp;        Product expensiveProduct = new Product(&quot;004&quot;, &quot;Luxury&quot;, 11000.0, false);</b>
+<b class="nc">&nbsp;        cart.addItem(expensiveProduct, 1);</b>
+<b class="nc">&nbsp;        Product ProductEarring = new Product(&quot;005&quot;, &quot;Ear-ring&quot;, 100.0, true);</b>
+<b class="nc">&nbsp;        cart.addItem(ProductEarring, 1);</b>
+<b class="nc">&nbsp;        boolean result = cart.checkout(new CreditCardPayment(10000));</b>
+<b class="nc">&nbsp;        assertFalse(result);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    // T5: 支付方式为 null =&gt; 失败
+&nbsp;    @Test
+&nbsp;    public void test_NullPaymentMethod_Fail() {
+<b class="nc">&nbsp;        cart.addItem(nonDiscountedProduct, 1);</b>
+<b class="nc">&nbsp;        boolean result = cart.checkout(null);</b>
+<b class="nc">&nbsp;        assertFalse(result);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    // T6：cart.cartItems中不含内容--购物车中没有商品 =&gt; 失败
+&nbsp;    @Test
+&nbsp;    public void test_CheckoutWithEmptyCart_ShouldFail() {
+&nbsp;        ShoppingCartCalculator cart;
+<b class="nc">&nbsp;        cart = new ShoppingCartCalculator();</b>
+<b class="nc">&nbsp;        PaymentMethod payment = new WeChatPayment(100);</b>
+&nbsp;        // 不添加任何商品
+<b class="nc">&nbsp;        boolean result = cart.checkout(payment);</b>
+&nbsp;
+<b class="nc">&nbsp;        assertFalse(result); // 应该失败，因为购物车是空的</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-06-10 21:54</div>
+</div>
+</body>
+</html>

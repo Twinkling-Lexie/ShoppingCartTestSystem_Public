@@ -1,0 +1,172 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > EnumConfigurationParameterConverter</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">org.junit.jupiter.engine.config</a>
+</div>
+
+<h1>Coverage Summary for Class: EnumConfigurationParameterConverter (org.junit.jupiter.engine.config)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">EnumConfigurationParameterConverter</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    80%
+  </span>
+  <span class="absValue">
+    (4/5)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (1/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    52.9%
+  </span>
+  <span class="absValue">
+    (9/17)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;//
+&nbsp;// Source code recreated from a .class file by IntelliJ IDEA
+&nbsp;// (powered by FernFlower decompiler)
+&nbsp;//
+&nbsp;
+&nbsp;package org.junit.jupiter.engine.config;
+&nbsp;
+&nbsp;import java.util.Locale;
+&nbsp;import java.util.Objects;
+&nbsp;import java.util.Optional;
+&nbsp;import java.util.function.Function;
+&nbsp;import org.apiguardian.api.API;
+&nbsp;import org.apiguardian.api.API.Status;
+&nbsp;import org.junit.platform.commons.logging.Logger;
+&nbsp;import org.junit.platform.commons.logging.LoggerFactory;
+&nbsp;import org.junit.platform.commons.util.Preconditions;
+&nbsp;import org.junit.platform.engine.ConfigurationParameters;
+&nbsp;
+&nbsp;@API(
+&nbsp;    status = Status.INTERNAL,
+&nbsp;    since = &quot;5.8&quot;
+&nbsp;)
+&nbsp;public class EnumConfigurationParameterConverter&lt;E extends Enum&lt;E&gt;&gt; {
+&nbsp;    private static final Logger logger = LoggerFactory.getLogger(EnumConfigurationParameterConverter.class);
+&nbsp;    private final Class&lt;E&gt; enumType;
+&nbsp;    private final String enumDisplayName;
+&nbsp;
+&nbsp;    public EnumConfigurationParameterConverter(Class&lt;E&gt; enumType, String enumDisplayName) {
+&nbsp;        this.enumType = enumType;
+&nbsp;        this.enumDisplayName = enumDisplayName;
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    E get(ConfigurationParameters configParams, String key, E defaultValue) {
+&nbsp;        Preconditions.notNull(configParams, &quot;ConfigurationParameters must not be null&quot;);
+&nbsp;        Objects.requireNonNull(configParams);
+<b class="fc">&nbsp;        return (E)this.get(key, configParams::get, defaultValue);</b>
+<b class="fc">&nbsp;    }</b>
+<b class="fc">&nbsp;</b>
+&nbsp;    public E get(String key, Function&lt;String, Optional&lt;String&gt;&gt; lookup, E defaultValue) {
+&nbsp;        Optional&lt;String&gt; value = (Optional)lookup.apply(key);
+&nbsp;        if (value.isPresent()) {
+<b class="fc">&nbsp;            String constantName = null;</b>
+&nbsp;
+<b class="fc">&nbsp;            try {</b>
+&nbsp;                constantName = ((String)value.get()).trim().toUpperCase(Locale.ROOT);
+&nbsp;                E result = Enum.valueOf(this.enumType, constantName);
+&nbsp;                logger.config(() -&gt; String.format(&quot;Using %s &#39;%s&#39; set via the &#39;%s&#39; configuration parameter.&quot;, this.enumDisplayName, result, key));
+&nbsp;                return result;
+<b class="fc">&nbsp;            } catch (Exception var8) {</b>
+&nbsp;                logger.warn(() -&gt; String.format(&quot;Invalid %s &#39;%s&#39; set via the &#39;%s&#39; configuration parameter. Falling back to the %s default value.&quot;, this.enumDisplayName, constantName, key, defaultValue.name()));
+<b class="pc">&nbsp;            }</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;
+<b class="nc">&nbsp;        return defaultValue;</b>
+<b class="nc">&nbsp;    }</b>
+<b class="nc">&nbsp;}</b>
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-06-10 21:54</div>
+</div>
+</body>
+</html>
